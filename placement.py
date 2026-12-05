@@ -4,7 +4,7 @@ This world always writes the Multiworld format. That file names this
 slot, the seed, and version information which the randomizer embeds as a
 slot block that the client uses to log in:
 
-    "format": 2, "apworldVersion": "0.2.8", "player": "YourName", "seed": 1
+    "format": 2, "apworldVersion": "0.2.9", "player": "YourName", "seed": 1
 
 apworldVersion is world_version from archipelago.json. player is this slot's
 login name, kept whole. It is not the shortened player on a remote placement.
@@ -216,6 +216,7 @@ _GAME_SETTING_KEYS = (
     "startingHealth",
     "startingMana",
     "startingGold",
+    "gameplayShoulderEquipment",
 )
 
 
@@ -452,6 +453,7 @@ def _game_settings(settings: LogicSettings) -> dict:
         "startingHealth": settings.starting_health,
         "startingMana": settings.starting_mana,
         "startingGold": settings.starting_gold,
+        "gameplayShoulderEquipment": settings.gameplay_shoulder_equipment,
     }
     if set(game_settings) != set(_GAME_SETTING_KEYS):
         raise PlacementError("gameSettings keys drifted from the randomizer reader.")

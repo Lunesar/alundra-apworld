@@ -6,6 +6,10 @@ Player pages are `docs/setup_en.md` and `docs/en_Alundra.md`. The address map is
 
 ## Quality of life
 
+- [x] Cycle equipped items and weapons with the shoulder buttons during gameplay.
+
+  Gameplay Shoulder Equipment, default on. L1/R1 cycle the equipped item and L2/R2 cycle the equipped weapon, following the pause-menu grid in row-major order and skipping empty slots. Start still opens the pause menu. While paused, L1/R1/L2/R2 still switch the two status screens. The placement file records `gameplayShoulderEquipment`.
+
 - [x] Ship the world as `alundra.apworld`.
 
   An `.apworld` is a zip. The file name is all lowercase. Inside it, a folder of that same name holds the world: `alundra/__init__.py`, the other modules, `docs/`, `data/`, and `patcher/`. The folder name comes from `worlds/alundra`, the link used for development. This checkout is `alundra-apworld`.

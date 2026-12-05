@@ -10,6 +10,8 @@ Defeat Melzas. The client sends the goal when the ending loads, after the fight.
 
 With the default settings, weapons, armor, and spells are progressive, boots stay separate items, all seven crests are in the pool, and the Lake Shrine seals start open. The crests lead to the fight. Checks on the shrine that need the bow, the flail, or the Spring Bean are still in the world. A new game starts with the dagger, cloth armor, and short boots.
 
+During gameplay, L1 and R1 cycle the equipped item and L2 and R2 cycle the equipped weapon. The order is the pause-menu grid: L moves left, R moves right, and the right end of a row continues at the left of the next row. Empty slots are skipped. Start still opens the pause menu. While paused, L1, R1, L2, and R2 still switch the two status screens. Gameplay Shoulder Equipment turns this off.
+
 Crests past the crest count are already on their pedestals.
 
 ## Checks

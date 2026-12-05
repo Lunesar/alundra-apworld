@@ -51,6 +51,7 @@ class LogicSettings:
     starting_mana: int = 0
     starting_gold: int = 0
     allow_spoiler_log: bool = True
+    gameplay_shoulder_equipment: bool = True
     # vanilla, full_variety, or randomized. Full variety keeps every healing
     # item purchasable on the shelves that restock and fills the other shelves
     # from the pool. Randomized fills every one of those shelves.

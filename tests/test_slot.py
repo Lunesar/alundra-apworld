@@ -61,7 +61,7 @@ class SlotBlockTests(unittest.TestCase):
         self.assertIsNone(parse_slot_block(bytes(unterminated)))
 
     def test_world_pins_randomizer_1_3_8(self) -> None:
-        self.assertEqual(pinned_randomizer_version(), "1.3.8")
+        self.assertEqual(pinned_randomizer_version(), "1.3.9")
 
     def test_room_seed_must_be_the_embedded_seed(self) -> None:
         self.assertTrue(room_seed_matches(7, {"seed": 7}))

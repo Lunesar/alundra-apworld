@@ -548,6 +548,7 @@ class AlundraWorld(World):
                 starting_mana=int(options.starting_mana),
                 starting_gold=int(options.starting_gold),
                 allow_spoiler_log=bool(options.allow_spoiler_log),
+                gameplay_shoulder_equipment=bool(options.gameplay_shoulder_equipment),
                 restocking_shop_items=options.restocking_shop_items.current_key,
                 fixed_item_sources=tuple(fixed),
                 non_progression_locations=tuple(sorted(non_progression)),

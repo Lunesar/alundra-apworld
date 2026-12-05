@@ -78,10 +78,20 @@ class PlacementTests(unittest.TestCase):
         self.assertEqual(document["apworldVersion"], apworld_version())
         self.assertEqual(document["player"], "YourName")
         self.assertTrue(all(isinstance(value, int) for value in document["placements"].values()))
+        self.assertTrue(document["gameSettings"]["gameplayShoulderEquipment"])
         self.assertEqual(
             sum(document["randomizerSettings"]["itemsDistribution"].values()),
             len(GAME_DATA.sources),
         )
+
+    def test_gameplay_shoulder_equipment_can_be_turned_off(self) -> None:
+        document = build_placement_document(
+            LogicSettings(gameplay_shoulder_equipment=False),
+            _native_placements(),
+            list(REQUIRED_STARTING_ITEMS),
+            player="YourName",
+        )
+        self.assertFalse(document["gameSettings"]["gameplayShoulderEquipment"])
 
     def test_multiworld_file_records_slot_identity(self) -> None:
         placements = _native_placements()
@@ -111,7 +121,7 @@ class PlacementTests(unittest.TestCase):
         )
         self.assertEqual(document["format"], FORMAT_MULTIWORLD)
         self.assertEqual(document["apworldVersion"], apworld_version())
-        self.assertEqual(apworld_version(), "0.2.8")
+        self.assertEqual(apworld_version(), "0.2.9")
         # The login name is kept whole. The disc line on the placement is not.
         self.assertEqual(document["player"], "Néstor\\Room")
         self.assertEqual(document["seed"], 7)

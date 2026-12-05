@@ -120,6 +120,18 @@ class AllowSpoilerLog(Toggle):
     default = 1
 
 
+class GameplayShoulderEquipment(Toggle):
+    """During gameplay, L1 and R1 cycle the equipped item and L2 and R2 cycle the equipped weapon.
+
+    Order follows the pause-menu grid: L moves left, R moves right, and the right
+    end of a row continues at the left of the next row. Empty slots are skipped.
+    Start still opens the pause menu. While paused, L1 and R1 still switch the
+    two status screens.
+    """
+    display_name = "Gameplay Shoulder Equipment"
+    default = 1
+
+
 class FixedItemSources(OptionDict):
     """Locations that always contain one item. Keys are location names, values are item names.
 
@@ -223,6 +235,7 @@ class AlundraOptions(PerGameCommonOptions):
     restocking_shop_items: RestockingShopItems
     shop_hints: ShopHints
     hint_lurvy_repair: HintLurvyRepair
+    gameplay_shoulder_equipment: GameplayShoulderEquipment
 
 
 option_groups = [
@@ -248,5 +261,6 @@ option_groups = [
         StartingMana,
         StartingGold,
         AllowSpoilerLog,
+        GameplayShoulderEquipment,
     ]),
 ]

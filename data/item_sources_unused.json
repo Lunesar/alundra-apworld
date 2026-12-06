@@ -1,0 +1,207 @@
+[
+    {
+        "name": "Nadia's Shop: Unbuyable slot",
+        "nodeId": "nadia_shop",
+        "address": "",
+        "spriteAddress": "3A6785E",
+        "priceAddress": [
+            "",
+            ""
+        ],
+        "vanillaItem": "Silver Armor"
+    },
+    {
+        "id": 292,
+        "name": "Tarn's Manor: Chest in underground pillars room",
+        "nodeId": "tarn_manor",
+        "address": "1BA5CFE",
+        "vanillaItem": "Key",
+        "eventCode": 260
+    },
+    {
+        "id": 293,
+        "name": "Coal Mine: Lyman's dead body",
+        "nodeId": "coal_mine",
+        "address": "EF2FE4",
+        "vanillaItem": "Key",
+        "eventCode": 674
+    },
+    {
+        "id": 294,
+        "name": "Coal Mine: Jaylen's dead body",
+        "nodeId": "coal_mine",
+        "address": "FB7FF1",
+        "vanillaItem": "Key",
+        "eventCode": 1637
+    },
+    {
+        "id": 295,
+        "name": "Coal Mine: Chest near Zane's dead body",
+        "nodeId": "coal_mine",
+        "address": "F7455E",
+        "vanillaItem": "Key",
+        "eventCode": 185
+    },
+    {
+        "id": 296,
+        "name": "Ancient Shrine: Falling chest in room with symbols in grass",
+        "nodeId": "ancient_shrine",
+        "address": "82EF9E",
+        "vanillaItem": "Key",
+        "eventCode": 643
+    },
+    {
+        "id": 297,
+        "name": "Coastal Cave: First key chest",
+        "nodeId": "coastal_cave",
+        "address": "1126532",
+        "vanillaItem": "Key",
+        "eventCode": 273
+    },
+    {
+        "id": 298,
+        "name": "Coastal Cave: Second key chest",
+        "nodeId": "coastal_cave",
+        "address": "1192076",
+        "vanillaItem": "Key",
+        "eventCode": 301
+    },
+    {
+        "id": 299,
+        "name": "Coastal Cave: Third key chest",
+        "nodeId": "coastal_cave",
+        "address": "11CE2FE",
+        "vanillaItem": "Key",
+        "eventCode": 304
+    },
+    {
+        "name": "Coastal Cave: Right boss reward chest",
+        "nodeId": "coastal_cave",
+        "address": "127B1A2",
+        "vanillaItem": "Nothing"
+    },
+    {
+        "id": 300,
+        "name": "Tower of the Great Tree (2F): Chest behind gate",
+        "nodeId": "great_tree_tower",
+        "address": "2243826",
+        "vanillaItem": "Key",
+        "eventCode": 493
+    },
+    {
+        "id": 301,
+        "name": "Tower of the Great Tree (Branches): Chest in locked shack",
+        "nodeId": "great_tree_tower",
+        "address": "232A1D6",
+        "vanillaItem": "Elevator Key",
+        "eventCode": 464
+    },
+    {
+        "id": 302,
+        "name": "Lars Crypt: First key chest",
+        "nodeId": "lars_crypt",
+        "address": "6BA6EE",
+        "vanillaItem": "Key",
+        "eventCode": 623
+    },
+    {
+        "id": 303,
+        "name": "Magyscar: First key chest",
+        "nodeId": "magyscar",
+        "address": "14AE43A",
+        "vanillaItem": "Key",
+        "eventCode": 833
+    },
+    {
+        "id": 304,
+        "name": "Magyscar: Second key chest",
+        "nodeId": "magyscar_behind_bomb_or_fire_wand",
+        "address": "151BCA6",
+        "vanillaItem": "Key",
+        "eventCode": 840
+    },
+    {
+        "id": 305,
+        "name": "Magyscar: Third key chest",
+        "nodeId": "magyscar_behind_bomb_or_fire_wand",
+        "address": "15C1FF6",
+        "vanillaItem": "Key",
+        "eventCode": 851
+    },
+    {
+        "id": 306,
+        "name": "Magyscar: Fourth key chest",
+        "nodeId": "magyscar_behind_bomb",
+        "address": "155500A",
+        "vanillaItem": "Key",
+        "eventCode": 842
+    },
+    {
+        "id": 307,
+        "name": "Magyscar: Last key chest",
+        "nodeId": "magyscar_behind_bomb",
+        "address": "165C4B6",
+        "vanillaItem": "Key",
+        "eventCode": 880
+    },
+    {
+        "name": "Magyscar: Left boss reward chest",
+        "nodeId": "magyscar_behind_bomb",
+        "address": "1683DDE",
+        "vanillaItem": "Nothing"
+    },
+    {
+        "id": 308,
+        "name": "Reptile Lair: First key chest",
+        "nodeId": "reptile_lair_behind_flail",
+        "address": "134C7AE",
+        "vanillaItem": "Key",
+        "eventCode": 748
+    },
+    {
+        "id": 309,
+        "name": "Reptile Lair: Second key chest",
+        "nodeId": "reptile_lair_behind_flail",
+        "address": [
+            "1443366",
+            "5932366"
+        ],
+        "vanillaItem": "Key",
+        "eventCode": 775
+    },
+    {
+        "id": 310,
+        "name": "Torla Mountain: Left chest in checkpoint teleporter room",
+        "nodeId": "torla_mountain",
+        "address": "60B048A",
+        "vanillaItem": "Key",
+        "eventCode": 1480
+    },
+    {
+        "id": 311,
+        "name": "Nirude's Lair: Left elevated chest in entrance room",
+        "nodeId": "nirude_lair",
+        "address": "5BF183E",
+        "vanillaItem": "Key",
+        "eventCode": 1240
+    },
+    {
+        "id": 312,
+        "name": "Nirude's Lair: Chest inside left hand room",
+        "nodeId": "nirude_lair",
+        "address": "5C56ADA",
+        "vanillaItem": "Key",
+        "eventCode": 1272
+    },
+    {
+        "id": 313,
+        "name": "Nirude's Lair: Miniboss chest reward",
+        "nodeId": "nirude_lair",
+        "address": "5B8355E",
+        "vanillaItem": "Key",
+        "eventCode": 1288
+    },
+    {
+        "name": "Miming follower giving 50 Gilder after Nirude"
+    }
+]

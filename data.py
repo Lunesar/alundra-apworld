@@ -4,12 +4,13 @@ Those files are copies of the Alundra randomizer's logic data. The two
 repositories must not diverge. Edit the files in the randomizer, then copy
 them here. Do not edit the copies in this repository.
 
-    src/game/data/item.json          -> data/item.json
-    src/model/data/item_source.json  -> data/item_source.json
-    src/model/data/world_node.json   -> data/world_node.json
-    src/model/data/world_path.json   -> data/world_path.json
-    src/model/data/world_region.json -> data/world_region.json
-    src/model/data/hint_source.json  -> data/hint_source.json
+    src/game/data/item.json                 -> data/item.json
+    src/model/data/item_source.json         -> data/item_source.json
+    src/model/data/item_sources_unused.json -> data/item_sources_unused.json
+    src/model/data/world_node.json          -> data/world_node.json
+    src/model/data/world_path.json          -> data/world_path.json
+    src/model/data/world_region.json        -> data/world_region.json
+    src/model/data/hint_source.json         -> data/hint_source.json
 """
 
 from __future__ import annotations
@@ -223,6 +224,9 @@ class GameData:
     item_by_name: dict[str, ItemRecord]
     item_by_id: dict[int, ItemRecord]
     sources: tuple[ItemSourceRecord, ...]
+    # Tracked vanilla chests from item_sources_unused.json. Not shuffled, not
+    # in the pool, and not used for hints. The client still watches them.
+    vanilla_checks: tuple[ItemSourceRecord, ...]
     source_by_id: dict[int, ItemSourceRecord]
     source_by_pretty_name: dict[str, ItemSourceRecord]
     nodes: dict[str, NodeRecord]
@@ -430,6 +434,61 @@ def _parse_item_sources(
     return tuple(sources), source_by_id, source_by_pretty_name
 
 
+def _parse_vanilla_checks(
+    unused_json,
+    nodes: dict[str, NodeRecord],
+    item_by_name: dict[str, ItemRecord],
+    source_by_id: dict[int, ItemSourceRecord],
+    source_by_pretty_name: dict[str, ItemSourceRecord],
+) -> tuple[ItemSourceRecord, ...]:
+    # Rows with an id are tracked checks. Other unused rows stay notes.
+    if not isinstance(unused_json, list):
+        raise AlundraDataError("item_sources_unused.json must be a list.")
+    checks: list[ItemSourceRecord] = []
+    for entry in unused_json:
+        if not isinstance(entry, dict) or "id" not in entry:
+            continue
+        label = str(entry.get("name", "<unnamed>"))
+        _reject_unknown("unused item source", label, set(entry), _SOURCE_KEYS)
+        source_id = entry.get("id")
+        if not isinstance(source_id, int) or isinstance(source_id, bool) or source_id <= 0:
+            raise AlundraDataError(f"Unused item source '{label}' needs a positive integer id.")
+        node_id = entry.get("nodeId")
+        if node_id not in nodes:
+            raise AlundraDataError(f"Unused item source '{label}' is in unknown node '{node_id}'.")
+        vanilla = entry.get("vanillaItem")
+        if vanilla not in item_by_name:
+            raise AlundraDataError(
+                f"Unused item source '{label}' needs a known vanilla item to lock in place."
+            )
+        event_code = entry.get("eventCode")
+        if not isinstance(event_code, int) or isinstance(event_code, bool) or event_code < 0:
+            raise AlundraDataError(
+                f"Unused item source '{label}' eventCode must be a non-negative integer."
+            )
+        pretty = f"{label} ({vanilla})"
+        source = ItemSourceRecord(
+            id=source_id,
+            name=label,
+            pretty_name=pretty,
+            node_id=node_id,
+            vanilla_item=vanilla,
+            forbid_precious=False,
+            has_price=False,
+            has_merrick=False,
+            region_name=nodes[node_id].region_name,
+            event_code=event_code,
+        )
+        if source_id in source_by_id:
+            raise AlundraDataError(f"Duplicate item source id {source_id}.")
+        if pretty in source_by_pretty_name:
+            raise AlundraDataError(f"Duplicate item source name '{pretty}'.")
+        source_by_id[source_id] = source
+        source_by_pretty_name[pretty] = source
+        checks.append(source)
+    return tuple(checks)
+
+
 def _parse_paths(
     paths_json,
     nodes: dict[str, NodeRecord],
@@ -494,6 +553,10 @@ def load_game_data() -> GameData:
     sources, source_by_id, source_by_pretty_name = _parse_item_sources(
         _load_json("item_source.json"), nodes, item_by_name,
     )
+    vanilla_checks = _parse_vanilla_checks(
+        _load_json("item_sources_unused.json"), nodes, item_by_name,
+        source_by_id, source_by_pretty_name,
+    )
     paths = _parse_paths(_load_json("world_path.json"), nodes, item_by_name)
     hint_sources = _parse_hint_sources(_load_json("hint_source.json"), nodes)
     _check_builtin_references(item_by_name, source_by_pretty_name, nodes)
@@ -502,6 +565,7 @@ def load_game_data() -> GameData:
         item_by_name=item_by_name,
         item_by_id={item.in_game_id: item for item in items},
         sources=sources,
+        vanilla_checks=vanilla_checks,
         source_by_id=source_by_id,
         source_by_pretty_name=source_by_pretty_name,
         nodes=nodes,
@@ -525,6 +589,7 @@ def item_name_to_id_map(game_data: GameData) -> dict[str, int]:
 
 def location_sources(game_data: GameData) -> tuple[ItemSourceRecord, ...]:
     # forbidPreciousItems sources are filled, then left out of the location list.
+    # Vanilla unused checks are tracked separately and are not fill locations.
     return tuple(source for source in game_data.sources if not source.forbid_precious)
 
 
@@ -538,12 +603,15 @@ def restocking_shop_sources(game_data: GameData) -> tuple[ItemSourceRecord, ...]
 
 
 def location_name_to_id_map(game_data: GameData) -> dict[str, int]:
-    return {source.pretty_name: source.id for source in location_sources(game_data)}
+    names = {source.pretty_name: source.id for source in location_sources(game_data)}
+    for source in game_data.vanilla_checks:
+        names[source.pretty_name] = source.id
+    return names
 
 
 def location_groups(game_data: GameData) -> dict[str, set[str]]:
     grouped: dict[str, set[str]] = {}
-    for source in location_sources(game_data):
+    for source in (*location_sources(game_data), *game_data.vanilla_checks):
         grouped.setdefault(source.region_name, set()).add(source.pretty_name)
     return grouped
 

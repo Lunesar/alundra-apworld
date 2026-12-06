@@ -51,7 +51,7 @@ from alundra.checks import (
     shop_hint_locations,
     speaker_hints_outstanding,
 )
-from alundra.data import GAME_DATA, LOCATION_NAME_TO_ID
+from alundra.data import GAME_DATA, LOCATION_NAME_TO_ID, location_sources
 from alundra.receive import REQUESTED_MAP
 
 
@@ -59,7 +59,7 @@ class CheckTests(unittest.TestCase):
     def test_lutas_house_is_present_and_rows_match_sources(self) -> None:
         expected = [
             (source.pretty_name, source.id, source.event_code)
-            for source in GAME_DATA.sources
+            for source in (*GAME_DATA.sources, *GAME_DATA.vanilla_checks)
             if source.event_code is not None and not source.forbid_precious
         ]
         self.assertEqual(
@@ -256,6 +256,25 @@ class CheckTests(unittest.TestCase):
             counts[check.event_code] = counts.get(check.event_code, 0) + 1
         shared = {code: count for code, count in counts.items() if count != 1}
         self.assertEqual(shared, {0x0046: 2, 0x0510: 2})
+
+    def test_dungeon_keys_are_watched_and_not_hinted(self) -> None:
+        # Unused key chests stay out of the fill. The client still watches them.
+        fill_ids = {source.id for source in location_sources(GAME_DATA)}
+        shuffled_ids = {source.id for source in GAME_DATA.sources}
+        watched = {check.location_id: check for check in LOCATION_CHECKS}
+        self.assertEqual(len(GAME_DATA.vanilla_checks), 22)
+        self.assertEqual(GAME_DATA.vanilla_checks[0].id, 292)
+        self.assertEqual(GAME_DATA.vanilla_checks[-1].id, 313)
+        for source in GAME_DATA.vanilla_checks:
+            self.assertIn(source.vanilla_item, ("Key", "Elevator Key"), source.pretty_name)
+            self.assertIsNotNone(source.event_code, source.pretty_name)
+            self.assertIn(source.id, watched, source.pretty_name)
+            self.assertEqual(watched[source.id].event_code, source.event_code)
+            self.assertEqual(watched[source.id].name, source.pretty_name)
+            self.assertIn(source.pretty_name, LOCATION_NAME_TO_ID)
+            self.assertNotIn(source.id, fill_ids, source.pretty_name)
+            self.assertNotIn(source.id, shuffled_ids, source.pretty_name)
+        self._assert_shared_codes()
 
     def test_open_chest_is_the_low_bit(self) -> None:
         lutas = next(row for row in LOCATION_CHECKS if row.location_id == 1)

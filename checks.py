@@ -3,9 +3,10 @@
 # A taken check is one bit in the event-flag array. The bit index is the event
 # code passed to FlagOn, stored on the item source as eventCode.
 # LOCATION_CHECKS is every loaded source that has one and does not set
-# forbidPreciousItems. Those codes stay on the source. The watcher does not
-# read them. The watcher reads the bytes this table names and does not need a
-# new code path for a chest.
+# forbidPreciousItems, plus vanilla checks that have an id. Those codes stay
+# on the source. The watcher does not read them. The watcher reads the bytes
+# this table names and does not need a new code path for a chest. Unused key
+# chests are not shuffled and are not used for hints.
 #
 # The goal is not a chest. Beating Melzas leads back to the Lake Shrine, and
 # the shrine scene calls opcode 0xBB. When the loaded map is not 477, that
@@ -75,7 +76,7 @@ class LocationCheck:
 
 def _checks_from_sources() -> tuple[LocationCheck, ...]:
     checks: list[LocationCheck] = []
-    for source in GAME_DATA.sources:
+    for source in (*GAME_DATA.sources, *GAME_DATA.vanilla_checks):
         if source.event_code is None or source.forbid_precious:
             continue
         checks.append(LocationCheck(source.pretty_name, source.id, source.event_code))

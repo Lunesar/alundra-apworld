@@ -167,6 +167,9 @@ class AlundraWorld(World):
     location_name_to_id = LOCATION_NAME_TO_ID
     item_name_groups = ITEM_NAME_GROUPS
     location_name_groups = LOCATION_NAME_GROUPS
+    hint_blacklist = frozenset(
+        {source.pretty_name for source in GAME_DATA.vanilla_checks} | {"Key", "Elevator Key"}
+    )
 
     origin_region_name = SPAWN_NODE
     topology_present = True
@@ -207,7 +210,7 @@ class AlundraWorld(World):
         return regions
 
     def _add_source_locations(self, regions: dict[str, Region]) -> None:
-        for source in GAME_DATA.sources:
+        for source in (*GAME_DATA.sources, *GAME_DATA.vanilla_checks):
             region = regions[source.node_id]
             location = AlundraLocation(self.player, source.pretty_name, source.id, region)
             location.source_id = source.id
@@ -266,6 +269,14 @@ class AlundraWorld(World):
             location = self.multiworld.get_location(pretty_name, self.player)
             location.place_locked_item(self.create_item(item_name))
 
+        for source in GAME_DATA.vanilla_checks:
+            if source.vanilla_item is None:
+                raise RuntimeError(
+                    f"Vanilla check '{source.pretty_name}' has no vanilla item to lock."
+                )
+            location = self.multiworld.get_location(source.pretty_name, self.player)
+            location.place_locked_item(self.create_item(source.vanilla_item))
+
         # The same shelves the pool closed. A full-variety roll is already stored.
         locks = self._settings.restock_locks or ()
         for pretty_name, item_name in locks:
@@ -278,8 +289,11 @@ class AlundraWorld(World):
         self.multiworld.completion_condition[self.player] = (
             lambda state: state.has(DEFEAT_MELZAS, self.player)
         )
+        vanilla_ids = {source.id for source in GAME_DATA.vanilla_checks}
         for location in self.multiworld.get_locations(self.player):
             if location.address is None:
+                continue
+            if location.address in vanilla_ids:
                 continue
             source = GAME_DATA.source_by_id[location.address]
             location.item_rule = self._item_rule_for(source)
@@ -357,9 +371,10 @@ class AlundraWorld(World):
         # this sweep matches the sphere list written for the room.
         spheres = self._accessibility_spheres()
         placements: dict[int, int | OutsidePlacement] = {}
+        vanilla_ids = {source.id for source in GAME_DATA.vanilla_checks}
         for location in self.multiworld.get_locations(self.player):
             source_id = getattr(location, "source_id", None)
-            if source_id is None:
+            if source_id is None or source_id in vanilla_ids:
                 continue
             item = location.item
             if item is None:
@@ -464,7 +479,10 @@ class AlundraWorld(World):
             spoiler_handle.write("  (none)\n")
 
     def extend_hint_information(self, hint_data: dict[int, dict[int, str]]) -> None:
-        hint_data[self.player] = {source.id: source.region_name for source in GAME_DATA.sources}
+        hint_data[self.player] = {
+            source.id: source.region_name
+            for source in (*GAME_DATA.sources, *GAME_DATA.vanilla_checks)
+        }
 
     def create_item(self, name: str) -> AlundraItem:
         try:

@@ -8,7 +8,7 @@ Player pages are `docs/setup_en.md` and `docs/en_Alundra.md`. The address map is
 
 - [x] Cycle equipped items and weapons with the shoulder buttons during gameplay.
 
-  Gameplay Shoulder Equipment, default on. L1/R1 cycle the equipped item and L2/R2 cycle the equipped weapon, following the pause-menu grid in row-major order and skipping empty slots. Start still opens the pause menu. While paused, L1/R1/L2/R2 still switch the two status screens. The placement file records `gameplayShoulderEquipment`.
+  Gameplay Shoulder Equipment, default on. L1/R1 cycle the equipped item and L2/R2 cycle the equipped weapon, following the pause-menu grid in row-major order and skipping empty slots. Start still opens the pause menu. While paused, L1/R1/L2/R2 still switch the two status screens. The placement file and a 1.4.0 permalink record `gameplayShoulderEquipment`.
 
 - [x] Ship the world as `alundra.apworld`.
 

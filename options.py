@@ -10,7 +10,8 @@ from Options import Choice, OptionDict, OptionGroup, OptionSet, PerGameCommonOpt
 from .data import (
     DEFAULT_FIXED_LOCATIONS,
     DEFAULT_NON_PROGRESSION_LOCATIONS,
-    LOCATION_NAME_TO_ID,
+    GAME_DATA,
+    location_sources,
 )
 
 
@@ -139,7 +140,7 @@ class FixedItemSources(OptionDict):
     the 50 Gilded Falcon trade, matching the randomizer preset.
     """
     display_name = "Fixed Item Sources"
-    valid_keys = set(LOCATION_NAME_TO_ID)
+    valid_keys = {source.pretty_name for source in location_sources(GAME_DATA)}
     default = dict(DEFAULT_FIXED_LOCATIONS)
 
 
@@ -150,7 +151,7 @@ class ItemSourcesWithoutProgression(OptionSet):
     40 and 45 falcon trades.
     """
     display_name = "Item Sources Without Progression"
-    valid_keys = set(LOCATION_NAME_TO_ID)
+    valid_keys = {source.pretty_name for source in location_sources(GAME_DATA)}
     default = set(DEFAULT_NON_PROGRESSION_LOCATIONS)
 
 

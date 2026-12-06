@@ -490,6 +490,7 @@ def search_world(
     placements: Mapping[int, str],
     starting_inventory: Iterable[str] = (),
     *,
+    incoming: Mapping[str, int] | None = None,
     forbid_nodes: Collection[str] = (),
     forbid_items: Collection[str] = (),
     start: str = SPAWN_NODE,
@@ -497,14 +498,20 @@ def search_world(
     """Walk from ``start``, picking up Alundra items in reachable chests.
 
     ``placements`` maps a source id to the Alundra item in that chest. A source
-    left out of the map is not collected, which is how another world's item is
-    skipped. ``forbid_nodes`` leaves every chest in those nodes where it is.
-    ``forbid_items`` does the same for every copy of those item names. Copies
-    already in ``starting_inventory`` stay owned. ``explore`` does not collect,
-    and this walk does.
+    left out of the map is not collected. That is another world's item sitting
+    in this chest. ``incoming`` is how many of each of this world's items other
+    worlds will send. ``forbid_nodes`` leaves every chest in those nodes where
+    it is. ``forbid_items`` does the same for every local copy of those names,
+    and it withholds the incoming copies too. Copies already in
+    ``starting_inventory`` stay owned. ``explore`` does not collect, and this
+    walk does.
     """
+    if incoming is None:
+        incoming = {}
     # Checked once. A bad name would otherwise look like a closed gate.
-    _check_search_names(game_data, placements, starting_inventory, forbid_nodes, forbid_items)
+    _check_search_names(
+        game_data, placements, starting_inventory, incoming, forbid_nodes, forbid_items,
+    )
 
     owned = Counter(starting_inventory)
     explored: set[str] = set()
@@ -523,7 +530,8 @@ def search_world(
         blocked = _expand(pending, blocked, explored, owned, outgoing)
         pending = []
         updated = _owned_items(
-            starting_inventory, explored, sources_by_node, placements, skipped_nodes, skipped_items,
+            starting_inventory, incoming, explored, sources_by_node, placements,
+            skipped_nodes, skipped_items,
         )
         if updated == owned:
             break
@@ -574,6 +582,7 @@ def _expand(
 
 def _owned_items(
     starting_inventory: Iterable[str],
+    incoming: Mapping[str, int],
     explored: set[str],
     sources_by_node: dict[str, list[ItemSourceRecord]],
     placements: Mapping[int, str],
@@ -581,6 +590,12 @@ def _owned_items(
     skipped_items: frozenset[str],
 ) -> Counter[str]:
     owned = Counter(starting_inventory)
+    # A forbidden name withholds what other worlds will send. The starting
+    # copy was added above and is still owned: Alundra began with it.
+    for name, count in incoming.items():
+        if name in skipped_items or count <= 0:
+            continue
+        owned[name] += count
     for node_id in explored:
         if node_id in skipped_nodes:
             continue
@@ -600,6 +615,7 @@ def _check_search_names(
     game_data: GameData,
     placements: Mapping[int, str],
     starting_inventory: Iterable[str],
+    incoming: Mapping[str, int],
     forbid_nodes: Collection[str],
     forbid_items: Collection[str],
 ) -> None:
@@ -611,6 +627,11 @@ def _check_search_names(
     for item_name in starting_inventory:
         if item_name not in game_data.item_by_name:
             raise LogicError(f"Starting inventory names unknown item '{item_name}'.")
+    for item_name, count in incoming.items():
+        if item_name not in game_data.item_by_name:
+            raise LogicError(f"Incoming item '{item_name}' does not exist.")
+        if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+            raise LogicError(f"Incoming {item_name} needs a non-negative count.")
     for node_id in forbid_nodes:
         if node_id not in game_data.nodes:
             raise LogicError(f"Forbidden node '{node_id}' does not exist.")

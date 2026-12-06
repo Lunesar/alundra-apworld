@@ -122,6 +122,7 @@ def roll_hints(
     starting_inventory: Iterable[str] = (),
     remote_progression: Collection[int] = (),
     offworld: Mapping[str, Sequence[HintLocation]] | None = None,
+    incoming: Mapping[str, int] | None = None,
     progressive_items: bool = True,
     split_boots_effects: bool = True,
     goal: str = END_NODE,
@@ -133,10 +134,17 @@ def roll_hints(
     left out is another world's item. ``remote_progression`` is the source ids
     among those whose classification is progression. ``offworld`` lists, for an
     Alundra item with no copy left here, the slots and location ids that hold
-    it. The starting inventory is owned from the first step of every search.
+    it. ``incoming`` is how many of each item other worlds will send, including
+    a copy whose location cannot be named. When it is omitted, the counts are
+    the number of ``offworld`` copies. An explicit bag is used as given, and
+    the offworld locations are not added again. The walk holds that bag unless
+    the line is testing that item. The starting inventory is owned from the
+    first step of every search, including while its item is forbidden.
     """
     if offworld is None:
         offworld = {}
+    if incoming is None:
+        incoming = {name: len(copies) for name, copies in offworld.items()}
     _check_hint_inputs(game_data, placements, remote_progression, offworld, goal)
     owned_at_start = frozenset(starting_inventory)
     placed_names = set(placements.values())
@@ -151,7 +159,7 @@ def roll_hints(
     rng.shuffle(speakers)
 
     check_ids = {source.id for source in location_sources(game_data)}
-    walks = _Walks(graph, game_data, placements, tuple(starting_inventory))
+    walks = _Walks(graph, game_data, placements, tuple(starting_inventory), incoming)
     hints: list[SpeakerHint] = []
     remaining_regions = region_hint_limit
     for speaker in speakers:
@@ -200,11 +208,13 @@ class _Walks:
         game_data: GameData,
         placements: Mapping[int, str],
         starting_inventory: tuple[str, ...],
+        incoming: Mapping[str, int] | None = None,
     ) -> None:
         self._graph = graph
         self._game_data = game_data
         self._placements = dict(placements)
         self._starting = starting_inventory
+        self._incoming = {} if incoming is None else dict(incoming)
         self._by_forbid: dict[tuple[frozenset[str], frozenset[str]], set[str]] = {}
         self._by_removed: dict[frozenset[int], bool] = {}
 
@@ -217,6 +227,7 @@ class _Walks:
                 self._game_data,
                 self._placements,
                 self._starting,
+                incoming=self._incoming,
                 forbid_nodes=forbid_nodes,
                 forbid_items=forbid_items,
             )
@@ -241,7 +252,9 @@ class _Walks:
                 for source_id, item_name in self._placements.items()
                 if source_id not in removed
             }
-            found = search_world(self._graph, self._game_data, trimmed, self._starting)
+            found = search_world(
+                self._graph, self._game_data, trimmed, self._starting, incoming=self._incoming,
+            )
             known = goal in found.nodes
             self._by_removed[removed] = known
         return known

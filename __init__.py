@@ -394,6 +394,7 @@ class AlundraWorld(World):
                 starting_inventory=inventory,
                 remote_progression=remote_progression,
                 offworld=self._offworld_hint_copies(),
+                incoming=self._incoming_item_counts(),
                 progressive_items=self._settings.progressive_items,
                 split_boots_effects=self._settings.split_boots_effects,
             )
@@ -644,21 +645,35 @@ class AlundraWorld(World):
             price=price,
         )
 
-    def _offworld_hint_copies(self) -> dict[str, tuple[HintLocation, ...]]:
-        # An Alundra item that left this world. A location with no id, such as
-        # an event, cannot be registered, so it is not a copy the line can name.
-        copies: list[tuple[str, int, int]] = []
+    def _items_held_by_other_worlds(self) -> list[tuple[str, object, int]]:
+        # This slot's items that the fill placed in someone else's locations.
+        held: list[tuple[str, object, int]] = []
         for location in self.multiworld.get_locations():
             if location.player == self.player:
                 continue
             item = location.item
             if item is None or item.player != self.player or not isinstance(item, AlundraItem):
                 continue
-            address = location.address
-            if address is None:
-                continue
-            copies.append((item.name, address, location.player))
+            held.append((item.name, location.address, location.player))
+        return held
+
+    def _offworld_hint_copies(self) -> dict[str, tuple[HintLocation, ...]]:
+        # A location with no id, such as an event, cannot be registered, so it
+        # is not a copy the line can name. The walk still receives that copy.
+        copies = [
+            (name, address, player)
+            for name, address, player in self._items_held_by_other_worlds()
+            if address is not None
+        ]
         return offworld_hint_copies(copies)
+
+    def _incoming_item_counts(self) -> dict[str, int]:
+        # One count per copy other worlds will send, including a location the
+        # line cannot name. The walk holds these unless a line is testing that item.
+        counts: Counter[str] = Counter()
+        for name, _address, _player in self._items_held_by_other_worlds():
+            counts[name] += 1
+        return dict(counts)
 
     def _precollected_counts(self) -> Counter[str]:
         counts: Counter[str] = Counter()

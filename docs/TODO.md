@@ -54,7 +54,7 @@ Player pages are `docs/setup_en.md` and `docs/en_Alundra.md`. The address map is
 
   Source 129, sprite `1BA5D06`, give argument `1BA5730`. `PatchTarnManor` sets event code `0x03B9` when opcode `0x82` adds the item. A later visit does not put the sprite back. Story flag `0x006C` is unchanged. The client watches source 129. A seed generated before this change does not contain the location.
 
-- [ ] Stop Lurvy from selling an Alundra item whose stack is already full.
+- [x] Stop Lurvy from selling an Alundra item whose stack is already full.
 
   In a multiworld seed, Lurvy completed a purchase of an item the player could not hold any more of. A remote sale is allowed to do that. `install_remote_shop_receive` in `patch_apply_item_sources.cpp` runs whenever the seed contains a remote item. Shop opcode `0x82` calls it with the item id in `a0`. The remote id returns 1 and never reaches the retail receive call at `0x80034814`, because a remote item is not a stack and the retail check treats "the quantity did not grow" as a failed sale. Any other id is supposed to jump to that retail call with `a0` unchanged, and the sale fails when the stack does not grow. The call site's delay slot, `addu s0, a3, zero`, stays in place. A full stack of an Alundra item, such as 9 Herbs or a second Elixyr, has to be refused and the gilder left unspent. The gilder payout for a full healing item is the client's receive path. It does not run when the shop itself makes the sale.
 

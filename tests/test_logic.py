@@ -301,6 +301,33 @@ class WorldSearchTests(unittest.TestCase):
         self.assertTrue(owned.reached(_LONG_BOOTS_NODE))
         self.assertEqual(owned.count("Long Boots"), 1)
 
+    def test_an_incoming_copy_opens_its_gate_until_that_item_is_forbidden(self) -> None:
+        graph = build_graph(GAME_DATA, LogicSettings(progressive_items=False))
+        opened = search_world(
+            graph, GAME_DATA, {}, REQUIRED_STARTING_ITEMS, incoming={"Small Key": 2},
+        )
+        self.assertTrue(opened.reached(_JESS_CHEST_NODE))
+        self.assertEqual(opened.count("Small Key"), 2)
+
+        withheld = search_world(
+            graph, GAME_DATA, {}, REQUIRED_STARTING_ITEMS,
+            incoming={"Small Key": 2}, forbid_items=("Small Key",),
+        )
+        self.assertFalse(withheld.reached(_JESS_CHEST_NODE))
+        self.assertEqual(withheld.count("Small Key"), 0)
+
+        # The copy Alundra started with stays. The copy another world will send does not.
+        kept = search_world(
+            graph, GAME_DATA, {}, ("Long Boots",),
+            incoming={"Long Boots": 1}, forbid_items=("Long Boots",),
+        )
+        self.assertEqual(kept.count("Long Boots"), 1)
+        absent = search_world(
+            graph, GAME_DATA, {}, REQUIRED_STARTING_ITEMS, incoming={"Small Key": 0},
+        )
+        self.assertFalse(absent.reached(_JESS_CHEST_NODE))
+        self.assertEqual(absent.count("Small Key"), 0)
+
     def test_another_worlds_item_is_not_collected(self) -> None:
         graph = build_graph(GAME_DATA, LogicSettings(progressive_items=False))
         missed = search_world(graph, GAME_DATA, {}, REQUIRED_STARTING_ITEMS)
@@ -328,6 +355,12 @@ class WorldSearchTests(unittest.TestCase):
             search_world(graph, GAME_DATA, {}, forbid_nodes=("not_a_node",))
         with self.assertRaises(LogicError):
             search_world(graph, GAME_DATA, {}, forbid_items=("Not An Item",))
+        with self.assertRaises(LogicError):
+            search_world(graph, GAME_DATA, {}, incoming={"Not An Item": 1})
+        with self.assertRaises(LogicError):
+            search_world(graph, GAME_DATA, {}, incoming={"Small Key": -1})
+        with self.assertRaises(LogicError):
+            search_world(graph, GAME_DATA, {}, incoming={"Small Key": True})
 
 
 # Item 73, the lower chest in the left A3 ruins. The elevated ledge and the

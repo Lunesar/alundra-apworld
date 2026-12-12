@@ -40,6 +40,10 @@ Player pages are `docs/setup_en.md` and `docs/en_Alundra.md`. The address map is
 
   Map 394 B[2]. Dismissing a prize sign sets `0x005A` (Slime Smash, locations 60 then 61), `0x005B` (Hit Your Mark, 58 then 59), or `0x005C` (Wheel of Fortune, 56 then 57). A ready watch sends `LocationScouts` with `create_as_hint` 2 for the prizes still missing. A sign whose prizes are both found sends nothing.
 
+- [x] Shop Sanity: unique one-time purchases in front of restocking shelves.
+
+  Off by default. On adds Naomi Items #1-#3 and Lurvy Items #1-#4 as checks. After the unique sale the existing restocking item takes the shelf. Next shop hints report every unique still on the counter.
+
 ## Randomizer enhancements
 
 - [x] Keep the Fairy Pond open.

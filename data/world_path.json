@@ -5,6 +5,11 @@
         "twoWay": true
     },
     {
+        "fromId": "naomi_shop",
+        "toId": "naomi_shop_unique",
+        "twoWay": true
+    },
+    {
         "fromId": "inoa",
         "toId": "inoa_jess_chest",
         "twoWay": true,

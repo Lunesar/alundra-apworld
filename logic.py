@@ -25,6 +25,7 @@ from .data import (
     GameData,
     ItemRecord,
     ItemSourceRecord,
+    fillable_sources,
     restocking_shop_sources,
 )
 
@@ -56,6 +57,7 @@ class LogicSettings:
     # item purchasable on the shelves that restock and fills the other shelves
     # from the pool. Randomized fills every one of those shelves.
     restocking_shop_items: str = "full_variety"
+    shopsanity: bool = False
     # None derives the locks from the mode. Full variety stores its roll here
     # so the pool and the locked items use the same shelves.
     restock_locks: tuple[tuple[str, str], ...] | None = None
@@ -403,7 +405,7 @@ def build_item_pool(game_data: GameData, settings: LogicSettings) -> list[str]:
             raise LogicError(f"Item pool count for {name} went negative.")
         pool.extend([name] * count)
 
-    empty_locations = len(game_data.sources) - len(fixed) - len(closed)
+    empty_locations = len(fillable_sources(game_data, settings.shopsanity)) - len(fixed) - len(closed)
     if len(pool) > empty_locations:
         raise LogicError(
             f"Item pool has {len(pool)} items for {empty_locations} open locations."

@@ -144,6 +144,7 @@ class AlundraWebWorld(WebWorld):
             "starting_gold": 0,
             "allow_spoiler_log": True,
             "restocking_shop_items": "full_variety",
+            "shopsanity": False,
             "shop_hints": "next",
             "hint_lurvy_repair": True,
             "start_inventory": {
@@ -210,7 +211,10 @@ class AlundraWorld(World):
         return regions
 
     def _add_source_locations(self, regions: dict[str, Region]) -> None:
+        shopsanity = self._settings.shopsanity
         for source in (*GAME_DATA.sources, *GAME_DATA.vanilla_checks):
+            if source.shopsanity and not shopsanity:
+                continue
             region = regions[source.node_id]
             location = AlundraLocation(self.player, source.pretty_name, source.id, region)
             location.source_id = source.id
@@ -462,6 +466,7 @@ class AlundraWorld(World):
             "skip_last_dungeon": self._settings.skip_last_dungeon,
             "item_id_base": ITEM_ID_BASE,
             "shop_hints": self.options.shop_hints.current_key,
+            "shopsanity": bool(self.options.shopsanity.value),
             "hint_lurvy_repair": bool(self.options.hint_lurvy_repair.value),
             "speaker_hints": encode_speaker_hints(self._speaker_hints()),
         }
@@ -569,6 +574,7 @@ class AlundraWorld(World):
                 allow_spoiler_log=bool(options.allow_spoiler_log),
                 gameplay_shoulder_equipment=bool(options.gameplay_shoulder_equipment),
                 restocking_shop_items=options.restocking_shop_items.current_key,
+                shopsanity=bool(options.shopsanity.value),
                 fixed_item_sources=tuple(fixed),
                 non_progression_locations=tuple(sorted(non_progression)),
             )

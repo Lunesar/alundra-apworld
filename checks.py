@@ -150,12 +150,24 @@ def _shop_sequence(location_ids: tuple[int, ...]) -> tuple[LocationCheck, ...]:
     return tuple(_CHECKS_BY_ID[location_id] for location_id in location_ids)
 
 
-# Offer order. The first clear purchase bit is the shelf or trade on offer.
-# Lurvy's third Item #5 restocks. The armor repair is LURVY_SECRET, below.
+# Offer order. Each inner tuple is on the counter together. Later tuples wait
+# until every earlier one is bought. Lurvy's third Item #5 restocks. The armor
+# repair is LURVY_SECRET, below.
+SHOP_CHECK_GROUPS: dict[int, tuple[tuple[int, ...], ...]] = {
+    MAP_LURVY_SHOP: ((266,), (267,)),
+    MAP_NAOMI_SHOP: ((273,),),
+    MAP_MERRICK_SHOP: tuple((location_id,) for location_id in range(254, 262)),
+}
+
+SHOP_SANITY_CHECK_GROUPS: dict[int, tuple[tuple[int, ...], ...]] = {
+    MAP_LURVY_SHOP: ((317, 318, 319, 320, 266), (267,)),
+    MAP_NAOMI_SHOP: ((314, 315, 316, 273),),
+    MAP_MERRICK_SHOP: SHOP_CHECK_GROUPS[MAP_MERRICK_SHOP],
+}
+
 SHOP_CHECKS: dict[int, tuple[LocationCheck, ...]] = {
-    MAP_LURVY_SHOP: _shop_sequence((266, 267)),
-    MAP_NAOMI_SHOP: _shop_sequence((273,)),
-    MAP_MERRICK_SHOP: _shop_sequence((254, 255, 256, 257, 258, 259, 260, 261)),
+    map_id: _shop_sequence(tuple(location_id for group in groups for location_id in group))
+    for map_id, groups in SHOP_CHECK_GROUPS.items()
 }
 
 
@@ -165,33 +177,37 @@ def shop_hint_locations(
     flag_bytes: bytes,
     origin: int,
     skip: set[int] | frozenset[int] = frozenset(),
+    shopsanity: bool = False,
 ) -> list[int]:
     """Location ids to scout for this shop visit.
 
     A set purchase bit has already been bought. ``skip`` is the server's
     checked set, so a found check is not scouted again. ``all`` returns every
-    remaining check in offer order. ``next`` returns the first remaining one.
+    remaining check in offer order, including shelves that are still behind
+    another purchase. ``next`` returns every remaining check on the counter.
     A flag byte outside ``flag_bytes`` returns nothing.
     """
-    sequence = SHOP_CHECKS.get(loaded_map)
-    if sequence is None:
+    groups = (SHOP_SANITY_CHECK_GROUPS if shopsanity else SHOP_CHECK_GROUPS).get(loaded_map)
+    if groups is None:
         return []
-    # A missing or unknown slot value reports every remaining check.
     report_all = mode != SHOP_HINT_NEXT
     offered: list[int] = []
-    for check in sequence:
-        index = check.byte_index - origin
-        if index < 0 or index >= len(flag_bytes):
-            return []
-        if flag_bytes[index] & check.mask:
-            continue
-        if check.location_id in skip:
-            if report_all:
+    for group in groups:
+        remaining: list[int] = []
+        for location_id in group:
+            check = _CHECKS_BY_ID[location_id]
+            index = check.byte_index - origin
+            if index < 0 or index >= len(flag_bytes):
+                return []
+            if flag_bytes[index] & check.mask:
                 continue
-            return []
-        if not report_all:
-            return [check.location_id]
-        offered.append(check.location_id)
+            if location_id in skip:
+                remaining.append(location_id)
+                continue
+            remaining.append(location_id)
+            offered.append(location_id)
+        if remaining and not report_all:
+            return [location_id for location_id in remaining if location_id not in skip]
     return offered
 
 

@@ -4,7 +4,7 @@ This world always writes the Multiworld format. That file names this
 slot, the seed, and version information which the randomizer embeds as a
 slot block that the client uses to log in:
 
-    "format": 2, "apworldVersion": "0.3.0", "player": "YourName", "seed": 1
+    "format": 2, "apworldVersion": "0.3.1", "player": "YourName", "seed": 1
 
 apworldVersion is world_version from archipelago.json. player is this slot's
 login name, kept whole. It is not the shortened player on a remote placement.
@@ -217,6 +217,7 @@ _GAME_SETTING_KEYS = (
     "startingMana",
     "startingGold",
     "gameplayShoulderEquipment",
+    "shopSanity",
 )
 
 
@@ -284,8 +285,12 @@ def _check_slot_player(player: object) -> str:
     return player
 
 
-def _check_location_ids(placements: dict[int, int | OutsidePlacement], game_data: GameData) -> None:
-    expected = {source.id for source in game_data.sources}
+def _check_location_ids(
+    placements: dict[int, int | OutsidePlacement],
+    game_data: GameData,
+    shopsanity: bool = False,
+) -> None:
+    expected = {source.id for source in game_data.sources if shopsanity or not source.shopsanity}
     got = set(placements)
     if got != expected:
         missing = sorted(expected - got)
@@ -454,6 +459,7 @@ def _game_settings(settings: LogicSettings) -> dict:
         "startingMana": settings.starting_mana,
         "startingGold": settings.starting_gold,
         "gameplayShoulderEquipment": settings.gameplay_shoulder_equipment,
+        "shopSanity": settings.shopsanity,
     }
     if set(game_settings) != set(_GAME_SETTING_KEYS):
         raise PlacementError("gameSettings keys drifted from the randomizer reader.")
@@ -492,7 +498,7 @@ def build_placement_document(
     speaker had a line.
     """
     _check_seed(settings.seed)
-    _check_location_ids(placements, game_data)
+    _check_location_ids(placements, game_data, settings.shopsanity)
     encoded, counted = _encode_placements(placements, game_data)
     _check_distribution_counts(counted)
     inventory = recorded_starting_inventory(starting_inventory, game_data)

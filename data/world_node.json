@@ -12,6 +12,10 @@
         "shouldHaveUniqueItems": true,
         "graphPos": [3,-3]
     },
+    "naomi_shop_unique": {
+        "hints": [],
+        "graphPos": [6,-3]
+    },
     "overworld_c1": {
         "hints": [],
         "graphPos": [0,20]

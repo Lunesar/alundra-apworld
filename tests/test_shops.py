@@ -22,7 +22,14 @@ _package.__spec__ = importlib.machinery.ModuleSpec("alundra", _loader, is_packag
 _package.__spec__.submodule_search_locations = [str(_world)]
 sys.modules["alundra"] = _package
 
-from alundra.data import GAME_DATA, HEALING_ITEMS, LOCATION_NAME_TO_ID, restocking_shop_sources
+from alundra.data import (
+    GAME_DATA,
+    HEALING_ITEMS,
+    LOCATION_NAME_TO_ID,
+    fillable_sources,
+    restocking_shop_sources,
+    shopsanity_sources,
+)
 from alundra.logic import (
     LogicError,
     LogicSettings,
@@ -232,6 +239,27 @@ class RestockingShopTests(unittest.TestCase):
             name="Tree Gem",
             progression=progression,
         ))
+
+    def test_shopsanity_sources_are_seven_unique_shelves(self) -> None:
+        sources = shopsanity_sources(GAME_DATA)
+        self.assertEqual(
+            [source.id for source in sources],
+            [314, 315, 316, 317, 318, 319, 320],
+        )
+        for source in sources:
+            self.assertTrue(source.has_price, source.name)
+            self.assertFalse(source.forbid_precious, source.name)
+            self.assertIsNotNone(source.event_code, source.name)
+            self.assertIn(source.pretty_name, LOCATION_NAME_TO_ID)
+        self.assertEqual(len(fillable_sources(GAME_DATA, False)), len(GAME_DATA.sources) - 7)
+        self.assertEqual(len(fillable_sources(GAME_DATA, True)), len(GAME_DATA.sources))
+        unique_pool = build_item_pool(
+            GAME_DATA, LogicSettings(shopsanity=True, restocking_shop_items="randomized"),
+        )
+        default_pool = build_item_pool(
+            GAME_DATA, LogicSettings(restocking_shop_items="randomized"),
+        )
+        self.assertEqual(len(unique_pool), len(default_pool) + 7)
         plain = build_graph(
             GAME_DATA, LogicSettings(progressive_items=False),
         ).progression_items

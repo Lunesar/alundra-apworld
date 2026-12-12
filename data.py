@@ -139,7 +139,7 @@ _ITEM_KEYS = {"name", "maxQuantity", "goldValue", "slot", "tier", "precious"}
 _SOURCE_KEYS = {
     "id", "name", "nodeId", "address", "spriteAddress", "priceAddress",
     "merrickItemAddress", "hints", "vanillaItem", "forbidPreciousItems",
-    "eventCode",
+    "eventCode", "shopsanity",
 }
 _NODE_KEYS = {"hints", "graphPos", "shouldHaveUniqueItems"}
 _PATH_KEYS = {"fromId", "toId", "twoWay", "requiredNodes", "requiredItems", "weight"}
@@ -178,6 +178,7 @@ class ItemSourceRecord:
     region_name: str
     # FlagOn bit index. None when item_source.json omits eventCode.
     event_code: int | None
+    shopsanity: bool
 
 
 @dataclass(frozen=True)
@@ -423,6 +424,7 @@ def _parse_item_sources(
             has_merrick="merrickItemAddress" in entry,
             region_name=nodes[node_id].region_name,
             event_code=event_code,
+            shopsanity=bool(entry.get("shopsanity", False)),
         )
         if source_id in source_by_id:
             raise AlundraDataError(f"Duplicate item source id {source_id}.")
@@ -478,6 +480,7 @@ def _parse_vanilla_checks(
             has_merrick=False,
             region_name=nodes[node_id].region_name,
             event_code=event_code,
+            shopsanity=False,
         )
         if source_id in source_by_id:
             raise AlundraDataError(f"Duplicate item source id {source_id}.")
@@ -599,6 +602,18 @@ def restocking_shop_sources(game_data: GameData) -> tuple[ItemSourceRecord, ...]
     return tuple(
         source for source in game_data.sources
         if source.forbid_precious and source.has_price
+    )
+
+
+def shopsanity_sources(game_data: GameData) -> tuple[ItemSourceRecord, ...]:
+    return tuple(source for source in game_data.sources if source.shopsanity)
+
+
+def fillable_sources(game_data: GameData, shopsanity: bool) -> tuple[ItemSourceRecord, ...]:
+    # Shopsanity unique shelves are item sources only while that option is on.
+    return tuple(
+        source for source in game_data.sources
+        if shopsanity or not source.shopsanity
     )
 
 

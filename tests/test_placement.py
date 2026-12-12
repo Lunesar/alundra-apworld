@@ -21,7 +21,7 @@ _package.__spec__ = importlib.machinery.ModuleSpec("alundra", _loader, is_packag
 _package.__spec__.submodule_search_locations = [str(_world)]
 sys.modules["alundra"] = _package
 
-from alundra.data import GAME_DATA, ITEM_COUNT, REQUIRED_STARTING_ITEMS
+from alundra.data import GAME_DATA, ITEM_COUNT, REQUIRED_STARTING_ITEMS, fillable_sources
 from alundra.hints import HintLocation, SpeakerHint
 from alundra.logic import LogicSettings
 from alundra.placement import (
@@ -45,6 +45,7 @@ def _native_placements() -> dict[int, int]:
     return {
         source.id: (index % (ITEM_COUNT - 1)) + 1
         for index, source in enumerate(GAME_DATA.sources)
+        if not source.shopsanity
     }
 
 
@@ -79,10 +80,29 @@ class PlacementTests(unittest.TestCase):
         self.assertEqual(document["player"], "YourName")
         self.assertTrue(all(isinstance(value, int) for value in document["placements"].values()))
         self.assertTrue(document["gameSettings"]["gameplayShoulderEquipment"])
+        self.assertFalse(document["gameSettings"]["shopSanity"])
         self.assertEqual(
             sum(document["randomizerSettings"]["itemsDistribution"].values()),
-            len(GAME_DATA.sources),
+            len(fillable_sources(GAME_DATA, False)),
         )
+
+    def test_shopsanity_can_be_turned_on(self) -> None:
+        document = build_placement_document(
+            LogicSettings(shopsanity=True),
+            {
+                **_native_placements(),
+                **{
+                    source.id: (index % (ITEM_COUNT - 1)) + 1
+                    for index, source in enumerate(GAME_DATA.sources)
+                    if source.shopsanity
+                },
+            },
+            list(REQUIRED_STARTING_ITEMS),
+            player="YourName",
+        )
+        self.assertTrue(document["gameSettings"]["shopSanity"])
+        self.assertIn("314", document["placements"])
+        self.assertIn("320", document["placements"])
 
     def test_gameplay_shoulder_equipment_can_be_turned_off(self) -> None:
         document = build_placement_document(
@@ -121,7 +141,7 @@ class PlacementTests(unittest.TestCase):
         )
         self.assertEqual(document["format"], FORMAT_MULTIWORLD)
         self.assertEqual(document["apworldVersion"], apworld_version())
-        self.assertEqual(apworld_version(), "0.3.0")
+        self.assertEqual(apworld_version(), "0.3.1")
         # The login name is kept whole. The disc line on the placement is not.
         self.assertEqual(document["player"], "Néstor\\Room")
         self.assertEqual(document["seed"], 7)
@@ -163,7 +183,7 @@ class PlacementTests(unittest.TestCase):
             },
         )
         counted = document["randomizerSettings"]["itemsDistribution"]
-        self.assertEqual(sum(counted.values()), len(GAME_DATA.sources) - 1)
+        self.assertEqual(sum(counted.values()), len(fillable_sources(GAME_DATA, False)) - 1)
         native_count = sum(1 for value in _native_placements().values() if value == native_id)
         self.assertEqual(counted.get(native_name, 0), native_count - 1)
 
@@ -270,8 +290,9 @@ class PlacementTests(unittest.TestCase):
                 has_price=source.has_price, forbid_precious=source.forbid_precious,
             )
         }
-        # Naomi's Item #4, Lurvy's Item #5, and the Life Vessel that replaces it.
-        self.assertEqual(priced, {266, 267, 273})
+        # Naomi's Item #4, Lurvy's Item #5, the Life Vessel that replaces it,
+        # and Shop Sanity's seven unique shelves.
+        self.assertEqual(priced, {266, 267, 273, 314, 315, 316, 317, 318, 319, 320})
 
         placements = _native_placements()
         placements[273] = OutsidePlacement(player="Player", item="Key Item", flags=0b00001, price=100)

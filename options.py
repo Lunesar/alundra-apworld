@@ -185,18 +185,35 @@ class RestockingShopItems(Choice):
     default = 1
 
 
+class ShopSanity(Toggle):
+    """Put a one-time purchase in front of every restocking shelf at Naomi's and Lurvy's.
+
+    Off is the default. Those shelves restock from the first visit, and they
+    are not checks. On adds seven unique checks: Naomi's Items #1-#3 and
+    Lurvy's Items #1-#4. Buying one replaces that shelf with the restocking
+    item Restocking Shop Items already placed. Naomi's Item #4, Lurvy's Item
+    #5 chain, the Silver Armor display, the armor repair, and Merrick stay
+    as they are. The unique shelves can hold any item, including another
+    slot's. You cannot buy that unique item again.
+    """
+    display_name = "Shop Sanity"
+    default = 0
+
+
 class ShopHints(Choice):
     """Which checks the client reports to the room when you enter a shop.
 
     Next is the default. With control inside Naomi's, Lurvy's, or Merrick's,
-    the room learns the one check on offer. That is Naomi's Item #4, Lurvy's
-    Item #5 until it is bought and then its replacement, or Merrick's lowest
-    remaining falcon trade.
+    the room learns every check on the counter. That is Naomi's Item #4,
+    Lurvy's Item #5 until it is bought and then its replacement, or Merrick's
+    lowest remaining falcon trade. Shop Sanity adds Naomi's Items #1-#3 and
+    Lurvy's Items #1-#4 to that counter, and Next reports all of them that
+    are still for sale.
 
-    All reports every check that shop still has. Naomi has Item #4. Lurvy has
-    Item #5 and the shelf that replaces it after that purchase. Merrick has
-    all eight Gilded Falcon trades. A shelf that restocks is not a check.
-    Lurvy's armor repair is not reported from the shop.
+    All also reports checks the shop still has that are not on the counter
+    yet. Lurvy's Life Vessel replacement waits behind Item #5. Merrick's
+    later trades wait behind the lowest remaining one. A shelf that restocks
+    is not a check. Lurvy's armor repair is not reported from the shop.
 
     A check already found is left alone. The report does not spend hint points.
     """
@@ -234,6 +251,7 @@ class AlundraOptions(PerGameCommonOptions):
     fixed_item_sources: FixedItemSources
     item_sources_without_progression: ItemSourcesWithoutProgression
     restocking_shop_items: RestockingShopItems
+    shopsanity: ShopSanity
     shop_hints: ShopHints
     hint_lurvy_repair: HintLurvyRepair
     gameplay_shoulder_equipment: GameplayShoulderEquipment
@@ -248,6 +266,7 @@ option_groups = [
         FixedItemSources,
         ItemSourcesWithoutProgression,
         RestockingShopItems,
+        ShopSanity,
     ]),
     OptionGroup("Client", [
         ShopHints,

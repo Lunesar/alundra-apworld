@@ -378,6 +378,7 @@ class AlundraClient(BizHawkClient):
             flag_bytes,
             origin,
             skip=ctx.checked_locations,
+            shopsanity=bool(slot_data.get("shopsanity")),
         )
         if lurvy_repair_hints_enabled(slot_data):
             locations.extend(lurvy_repair_hint_locations(

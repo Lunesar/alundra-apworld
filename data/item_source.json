@@ -2526,5 +2526,75 @@
         "address": "4E4660E",
         "vanillaItem": "Magic Elixyr",
         "eventCode": 1132
+    },
+    {
+        "id": 314,
+        "name": "Naomi's Shop: Item #1 unique",
+        "nodeId": "naomi_shop_unique",
+        "address": [],
+        "spriteAddress": [],
+        "priceAddress": [],
+        "eventCode": 705,
+        "shopsanity": true
+    },
+    {
+        "id": 315,
+        "name": "Naomi's Shop: Item #2 unique",
+        "nodeId": "naomi_shop_unique",
+        "address": [],
+        "spriteAddress": [],
+        "priceAddress": [],
+        "eventCode": 706,
+        "shopsanity": true
+    },
+    {
+        "id": 316,
+        "name": "Naomi's Shop: Item #3 unique",
+        "nodeId": "naomi_shop_unique",
+        "address": [],
+        "spriteAddress": [],
+        "priceAddress": [],
+        "eventCode": 707,
+        "shopsanity": true
+    },
+    {
+        "id": 317,
+        "name": "Lurvy's Shop: Item #1 unique",
+        "nodeId": "lurvy_shop_unique",
+        "address": [],
+        "spriteAddress": [],
+        "priceAddress": [],
+        "eventCode": 1096,
+        "shopsanity": true
+    },
+    {
+        "id": 318,
+        "name": "Lurvy's Shop: Item #2 unique",
+        "nodeId": "lurvy_shop_unique",
+        "address": [],
+        "spriteAddress": [],
+        "priceAddress": [],
+        "eventCode": 1097,
+        "shopsanity": true
+    },
+    {
+        "id": 319,
+        "name": "Lurvy's Shop: Item #3 unique",
+        "nodeId": "lurvy_shop_unique",
+        "address": [],
+        "spriteAddress": [],
+        "priceAddress": [],
+        "eventCode": 1098,
+        "shopsanity": true
+    },
+    {
+        "id": 320,
+        "name": "Lurvy's Shop: Item #4 unique",
+        "nodeId": "lurvy_shop_unique",
+        "address": [],
+        "spriteAddress": [],
+        "priceAddress": [],
+        "eventCode": 1099,
+        "shopsanity": true
     }
 ]

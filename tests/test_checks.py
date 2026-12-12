@@ -387,6 +387,27 @@ class ShopHintTests(unittest.TestCase):
             shop_hint_locations(MAP_LURVY_SHOP, SHOP_HINT_NEXT, clear, 0),
             [266],
         )
+        self.assertEqual(
+            shop_hint_locations(MAP_LURVY_SHOP, SHOP_HINT_NEXT, clear, 0, shopsanity=True),
+            [317, 318, 319, 320, 266],
+        )
+        self.assertEqual(
+            shop_hint_locations(MAP_NAOMI_SHOP, SHOP_HINT_NEXT, clear, 0, shopsanity=True),
+            [314, 315, 316, 273],
+        )
+        bought_one_unique = _purchase_flags({317})
+        self.assertEqual(
+            shop_hint_locations(
+                MAP_LURVY_SHOP, SHOP_HINT_NEXT, bought_one_unique, 0, shopsanity=True,
+            ),
+            [318, 319, 320, 266],
+        )
+        self.assertEqual(
+            shop_hint_locations(
+                MAP_LURVY_SHOP, SHOP_HINT_ALL, bought_one_unique, 0, shopsanity=True,
+            ),
+            [318, 319, 320, 266, 267],
+        )
         bought_first = _purchase_flags({266})
         self.assertEqual(
             shop_hint_locations(MAP_LURVY_SHOP, SHOP_HINT_NEXT, bought_first, 0),

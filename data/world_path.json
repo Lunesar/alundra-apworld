@@ -692,10 +692,7 @@
     },
     {
         "fromId": "overworld_a3_left",
-        "toId": "overworld_a3_left_elevated_behind_merman",
-        "requiredItems": [
-            "Merman Boots"
-        ]
+        "toId": "overworld_a3_left_elevated_behind_merman"
     },
     {
         "fromId": "overworld_a3_left_elevated_behind_merman",
@@ -717,6 +714,10 @@
         "requiredItems": [
             "Merman Boots"
         ]
+    },
+    {
+        "fromId": "overworld_a3_left_behind_merman",
+        "toId": "inoa"
     },
     {
         "fromId": "overworld_a3_left_behind_merman",

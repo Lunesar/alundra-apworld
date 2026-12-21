@@ -363,10 +363,10 @@ class WorldSearchTests(unittest.TestCase):
             search_world(graph, GAME_DATA, {}, incoming={"Small Key": True})
 
 
-# Item 73, the lower chest in the left A3 ruins. The elevated ledge and the
-# ground below it, overworld_a3_left_behind_merman can only be exited to the
-# river_network, and that exit requires the Merman Boots. Dropping in without
-# them softlocks the player, so the one-way drop requires them.
+# Item 73, the lower chest in the left A3 ruins, sits on the elevated ledge.
+# The climb from overworld_a3_left is open. The ground below the ledge has a
+# warp back to Inoa, so the one-way drop has a way out. The river between
+# that ground and the river network still requires the Merman Boots.
 _A3_LEFT = "overworld_a3_left"
 _A3_LEDGE = "overworld_a3_left_elevated_behind_merman"
 _A3_BEHIND_MERMAN = "overworld_a3_left_behind_merman"
@@ -381,11 +381,16 @@ class A3LowerChestTest(unittest.TestCase):
         graph = build_graph(GAME_DATA, SPLIT)
         onto_ledge = _only(graph, _A3_LEFT, _A3_LEDGE)
         to_lower_ground = _only(graph, _A3_LEDGE, _A3_BEHIND_MERMAN)
-        self.assertEqual(onto_ledge.requirement.items, (("Merman Boots", 1),))
+        escape = _only(graph, _A3_BEHIND_MERMAN, "inoa")
+        river = _only(graph, _A3_BEHIND_MERMAN, "river_network")
+        self.assertEqual(onto_ledge.requirement.items, ())
         self.assertEqual(to_lower_ground.requirement.items, ())
+        self.assertEqual(escape.requirement.items, ())
+        self.assertEqual(river.requirement.items, (("Merman Boots", 1),))
         self.assertEqual(_edges(graph, _A3_LEDGE, _A3_LEFT), [])
         self.assertEqual(_edges(graph, _A3_BEHIND_MERMAN, _A3_LEDGE), [])
         self.assertEqual(_edges(graph, _A3_LEFT, _A3_BEHIND_MERMAN), [])
+        self.assertEqual(_edges(graph, "inoa", _A3_BEHIND_MERMAN), [])
 
     def test_boots_alone_reach_the_lower_ground_and_not_the_chest(self) -> None:
         graph = build_graph(GAME_DATA, SPLIT)
@@ -395,14 +400,14 @@ class A3LowerChestTest(unittest.TestCase):
         self.assertNotIn(_A3_LEDGE, from_the_river)
         self.assertNotIn(_A3_LEFT, from_the_river)
 
-        # overworld_a3_left stays open without the boots. The drop onto the chest
-        # stays closed, because the river is the only way back out.
+        # The climb does not need the boots. Reaching overworld_a3_left
+        # reaches the ledge and the chest. The river edge still needs them.
         inventory = full_inventory(graph)
-        self.assertIn(_A3_LEDGE, explore(graph, inventory))
         inventory["Merman Boots"] = 0
         reached = explore(graph, inventory)
         self.assertIn(_A3_LEFT, reached)
-        self.assertNotIn(_A3_LEDGE, reached)
+        self.assertIn(_A3_LEDGE, reached)
+        self.assertIn(_A3_BEHIND_MERMAN, reached)
 
 
 # Two tree stumps divide the ground north of Nava's cabin. The left pocket

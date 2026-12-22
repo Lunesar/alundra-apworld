@@ -5,7 +5,8 @@ from __future__ import annotations
 import random
 from collections import Counter, defaultdict
 from collections.abc import Collection, Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from typing import Any
 
 from .data import (
     CREST_NODES,
@@ -127,6 +128,55 @@ def resolve_active_crests(settings: LogicSettings) -> tuple[str, ...]:
         raise LogicError("The active crest list contains a duplicate.")
     chosen = set(settings.active_crests)
     return tuple(name for name in CRESTS if name in chosen)
+
+
+def _slot_bool(slot_data: Mapping[str, Any], key: str, fallback: bool) -> bool:
+    value = slot_data.get(key, fallback)
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, int) and value in (0, 1):
+        return bool(value)
+    raise LogicError(f"Slot data '{key}' must be true or false.")
+
+
+def settings_from_slot_data(settings: LogicSettings, slot_data: Mapping[str, Any]) -> LogicSettings:
+    """Settings for a Universal Tracker rebuild, taken from the room's slot data.
+
+    The tracker rebuilds the world from default options, or from a YAML that may
+    not be the one that generated the seed. Slot data records what the seed
+    actually used. A key the room did not send keeps the value already in
+    settings, so a seed from an older build still loads.
+
+    "crests" is the subset the seed left in the item pool. Without it, a crest
+    count from 1 to 6 would be rolled again and could pick different crests.
+    When "crests" is present and "crest_count" is not, the count is the length
+    of that list.
+    """
+    changes: dict[str, Any] = {}
+    if "crests" in slot_data:
+        crests = slot_data["crests"]
+        if isinstance(crests, (str, bytes)) or not isinstance(crests, (list, tuple)):
+            raise LogicError("Slot data 'crests' must be a list of crest names.")
+        if not all(isinstance(name, str) for name in crests):
+            raise LogicError("Slot data 'crests' must be a list of crest names.")
+        changes["active_crests"] = tuple(crests)
+    if "crest_count" in slot_data:
+        count = slot_data["crest_count"]
+        if isinstance(count, bool) or not isinstance(count, int):
+            raise LogicError("Slot data 'crest_count' must be a whole number.")
+        changes["crest_count"] = count
+    elif "active_crests" in changes:
+        changes["crest_count"] = len(changes["active_crests"])
+    for key in ("progressive_items", "split_boots_effects", "skip_last_dungeon", "shopsanity"):
+        changes[key] = _slot_bool(slot_data, key, getattr(settings, key))
+    updated = replace(settings, **changes)
+    # Reject a crest list that does not match the count, names an unknown crest,
+    # or repeats one, before the graph is built from it.
+    if updated.active_crests is not None or updated.crest_count in (0, len(CRESTS)):
+        resolve_active_crests(updated)
+    elif not 0 <= updated.crest_count <= len(CRESTS):
+        raise LogicError(f"Crest count must be between 0 and {len(CRESTS)}.")
+    return updated
 
 
 def choose_active_crests(rng: random.Random, crest_count: int) -> tuple[str, ...]:

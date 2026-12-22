@@ -72,6 +72,7 @@ from .logic import (
     choose_restock_locks,
     filler_mix,
     fixed_location_map,
+    settings_from_slot_data,
     items_replaced_by_upgrades,
 )
 from .options import AlundraOptions, option_groups
@@ -186,15 +187,42 @@ class AlundraWorld(World):
     origin_region_name = SPAWN_NODE
     topology_present = True
 
+    # Universal Tracker can rebuild this world from slot data alone, so a player
+    # does not have to put their YAML in the tracker's Players folder.
+    ut_can_gen_without_yaml = True
+
+    @staticmethod
+    def interpret_slot_data(slot_data: dict[str, Any]) -> dict[str, Any]:
+        # Returning the slot data makes the tracker regenerate once more, with
+        # multiworld.re_gen_passthrough["Alundra"] set to it. generate_early reads it.
+        return slot_data
+
     _settings: LogicSettings
     _graph: LogicGraph
     _pool: list[str]
     _fixed: dict[str, str]
 
+    def _tracker_slot_data(self) -> dict[str, Any] | None:
+        # Set only while Universal Tracker regenerates this world. A normal
+        # generation has no passthrough and keeps the options and the crest roll.
+        passthrough = getattr(self.multiworld, "re_gen_passthrough", None)
+        if not isinstance(passthrough, dict):
+            return None
+        slot_data = passthrough.get(self.game)
+        return slot_data if isinstance(slot_data, dict) else None
+
     def generate_early(self) -> None:
         settings = self._settings_from_options(self._placement_seed())
-        active = choose_active_crests(self.random, settings.crest_count)
-        settings = replace(settings, active_crests=active)
+        slot_data = self._tracker_slot_data()
+        if slot_data is not None:
+            # The tracker's own roll would pick a different crest subset than the
+            # seed. Use the crests and logic options the room recorded instead.
+            try:
+                settings = settings_from_slot_data(settings, slot_data)
+            except LogicError as error:
+                raise OptionError(str(error)) from error
+        if settings.active_crests is None:
+            settings = replace(settings, active_crests=choose_active_crests(self.random, settings.crest_count))
         try:
             # One roll. The pool drops one Herbs per locked shelf, and create_items
             # locks those same shelves.

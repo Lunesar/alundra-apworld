@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from collections.abc import Collection
 from dataclasses import dataclass
 from importlib.resources import files
 
@@ -63,6 +64,52 @@ HEALING_ITEMS: tuple[str, ...] = (
     "Magic Elixyr",
     "Wonder Essence",
 )
+
+# The four gilder pickups. They have no gold value, so no shelf that charges
+# gilder sells one: Naomi's and Lurvy's one-time shelves, the Shop Sanity
+# unique shelves, and the shelves that restock. Merrick trades for Gilded
+# Falcons, not gilder, and may still hold one.
+GILDER_ITEMS: tuple[str, ...] = (
+    "1 Gilder",
+    "5 Gilder",
+    "10 Gilder",
+    "30 Gilder",
+)
+
+# Items Archipelago marks filler: the repeatable healing consumables and the
+# gilder pickups. Every other item that logic does not need is useful, including
+# unique items and keys such as Small Key, Elevator Key, and Sluice Key.
+# Wonder Essence is useful: it revives and restores in full.
+FILLER_ITEMS: tuple[str, ...] = (
+    "Herbs",
+    "Strength Tonic",
+    "Strength Elixyr",
+    "Magic Elixyr",
+    *GILDER_ITEMS,
+)
+
+def classification_name_for(name: str, progression: Collection[str]) -> str:
+    # "progression", "useful", or "filler". The world maps this to Archipelago's
+    # ItemClassification. Progression wins, so a filler name is never progression.
+    if name in progression:
+        return "progression"
+    if name in FILLER_ITEMS or name == "Nothing":
+        return "filler"
+    if name not in GAME_DATA.item_by_name:
+        raise KeyError(name)
+    return "useful"
+
+
+def priced_shelf_allows_item(source: ItemSourceRecord, item: ItemRecord) -> bool:
+    # A shelf that charges gilder refuses an item with no gold value, and refuses
+    # a gilder pickup. Other sources, including Merrick's falcon trades, are not
+    # limited by this rule.
+    if not source.has_price:
+        return True
+    if item.gold_value == 0 or item.name in GILDER_ITEMS:
+        return False
+    return True
+
 
 # release_package/presets/default.json. Crests are not in this table; the
 # randomizer adds the rolled crests on top.

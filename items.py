@@ -10,21 +10,6 @@ from __future__ import annotations
 
 from BaseClasses import Item, ItemClassification, Location
 
-from .data import GAME_DATA
-
-USEFUL_ITEMS = frozenset({
-    "Life Vessel",
-    "Magic Seed",
-    "Olga's Ring",
-    "Silver Armlet",
-    "Recovery Ring",
-    "Nava's Charm",
-    "Leather Armor",
-    "Ancient Armor",
-    "Silver Armor",
-    "Armor upgrade",
-})
-
 
 class AlundraItem(Item):
     game = "Alundra"
@@ -38,13 +23,3 @@ class AlundraItem(Item):
 
 class AlundraLocation(Location):
     game = "Alundra"
-
-
-def classification_for(name: str, progression: frozenset[str]) -> ItemClassification:
-    if name in progression:
-        return ItemClassification.progression
-    if name in USEFUL_ITEMS:
-        return ItemClassification.useful
-    if name not in GAME_DATA.item_by_name:
-        raise KeyError(name)
-    return ItemClassification.filler

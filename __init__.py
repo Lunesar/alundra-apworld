@@ -19,6 +19,7 @@ hint when the line's event bit is set.
 from __future__ import annotations
 
 import logging
+import random
 import tempfile
 import zipfile
 from collections import Counter
@@ -39,6 +40,8 @@ from .data import (
     CREST_NODES,
     CRESTS,
     DEFEAT_MELZAS,
+    classification_name_for,
+    priced_shelf_allows_item,
     GILDED_FALCON_ID,
     ITEM_ID_BASE,
     ITEM_NAME_GROUPS,
@@ -50,7 +53,7 @@ from .data import (
     ItemSourceRecord,
     visited_item_name,
 )
-from .items import AlundraItem, AlundraLocation, classification_for
+from .items import AlundraItem, AlundraLocation
 from .hints import (
     HintLocation,
     SpeakerHint,
@@ -67,6 +70,7 @@ from .logic import (
     choose_active_crests,
     build_item_pool,
     choose_restock_locks,
+    filler_mix,
     fixed_location_map,
     items_replaced_by_upgrades,
 )
@@ -93,6 +97,13 @@ components.append(Component(
     file_identifier=SuffixIdentifier(".apalundra"),
     description="Patch a USA 1.1 disc from a downloaded .apalundra file.",
 ))
+
+
+_CLASSIFICATIONS = {
+    "progression": ItemClassification.progression,
+    "useful": ItemClassification.useful,
+    "filler": ItemClassification.filler,
+}
 
 
 class AlundraContainer(APPlayerContainer):
@@ -190,7 +201,9 @@ class AlundraWorld(World):
             locks = choose_restock_locks(GAME_DATA, settings, self.random)
             self._settings = replace(settings, restock_locks=tuple(sorted(locks.items())))
             self._graph = build_graph(GAME_DATA, self._settings)
-            self._pool = build_item_pool(GAME_DATA, self._settings)
+            # Its own stream, so the filler mix does not shift later rolls.
+            self._filler_rng = random.Random(self.random.getrandbits(64))
+            self._pool = build_item_pool(GAME_DATA, self._settings, self._filler_rng)
             self._fixed = fixed_location_map(self._settings)
         except LogicError as error:
             raise OptionError(str(error)) from error
@@ -303,7 +316,12 @@ class AlundraWorld(World):
             location.item_rule = self._item_rule_for(source)
 
     def get_filler_item_name(self) -> str:
-        return "Herbs"
+        # Replaces an item Archipelago removes from the pool, such as one taken
+        # by start_inventory_from_pool. Draws from the same filler mix as the pool.
+        rng = getattr(self, "_filler_rng", None)
+        if rng is None:
+            rng = self._filler_rng = random.Random(self.random.getrandbits(64))
+        return filler_mix(1, rng)[0]
 
     def _unreported_locations(self) -> list:
         found = []
@@ -496,7 +514,7 @@ class AlundraWorld(World):
             raise KeyError(f"Alundra has no item named {name}.") from error
         return AlundraItem(
             name,
-            classification_for(name, self._progression_names()),
+            _CLASSIFICATIONS[classification_name_for(name, self._progression_names())],
             record.ap_id,
             self.player,
             record.in_game_id,
@@ -619,7 +637,7 @@ class AlundraWorld(World):
                 return False
             if forbid_precious and record.precious:
                 return False
-            if shop and record.gold_value == 0:
+            if not priced_shelf_allows_item(source, record):
                 return False
             if merrick and record.in_game_id == GILDED_FALCON_ID:
                 return False

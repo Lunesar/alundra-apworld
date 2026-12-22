@@ -11,6 +11,7 @@ from .data import (
     CREST_NODES,
     CRESTS,
     DEFAULT_DISTRIBUTION,
+    FILLER_ITEMS,
     DEFAULT_FIXED_LOCATIONS,
     DEFAULT_NON_PROGRESSION_LOCATIONS,
     HEALING_ITEMS,
@@ -365,10 +366,29 @@ def resolved_restock_locks(game_data: GameData, settings: LogicSettings) -> dict
     return choose_restock_locks(game_data, settings, random.Random(0))
 
 
-def build_item_pool(game_data: GameData, settings: LogicSettings) -> list[str]:
+# Mix for filler that pads the pool or replaces a removed item. Each filler
+# item is weighted by its count in DEFAULT_DISTRIBUTION, so padding looks like
+# the filler the distribution already has. Wonder Essence is useful and is not
+# in the mix.
+FILLER_MIX_WEIGHTS: tuple[int, ...] = tuple(DEFAULT_DISTRIBUTION[name] for name in FILLER_ITEMS)
+
+
+def filler_mix(count: int, rng: random.Random) -> list[str]:
+    if count <= 0:
+        return []
+    return rng.choices(FILLER_ITEMS, weights=FILLER_MIX_WEIGHTS, k=count)
+
+
+def build_item_pool(
+    game_data: GameData,
+    settings: LogicSettings,
+    rng: random.Random | None = None,
+) -> list[str]:
     # Item names to submit to the multiworld pool, not counting locked locations.
-    # The length is the number of item sources minus locked placements. Extra copies
-    # are Herbs. Herbs can sit in a shop; Nothing cannot, because its gold value is 0.
+    # The length is the number of item sources minus locked placements. Extra copies,
+    # from Shop Sanity's unique shelves or a lower crest count, are a filler mix.
+    # rng chooses that mix. Without one, the mix follows settings.seed, so the
+    # same settings give the same pool.
     # A locked restocking shelf is not an open location and does not take its item
     # out of the distribution. One Herbs leaves the pool per locked shelf.
     active = resolve_active_crests(settings)
@@ -389,7 +409,7 @@ def build_item_pool(game_data: GameData, settings: LogicSettings) -> list[str]:
             raise LogicError(f"Non-progression location '{pretty_name}' is not an item source.")
 
     # Drop filler after fixed items have taken their copies. A short pool, from a
-    # lower crest count, pads Herbs back at the end of this function.
+    # lower crest count, pads the filler mix back at the end of this function.
     closed = resolved_restock_locks(game_data, settings)
     if closed:
         if counts["Herbs"] < len(closed):
@@ -410,7 +430,9 @@ def build_item_pool(game_data: GameData, settings: LogicSettings) -> list[str]:
         raise LogicError(
             f"Item pool has {len(pool)} items for {empty_locations} open locations."
         )
-    pool.extend(["Herbs"] * (empty_locations - len(pool)))
+    if rng is None:
+        rng = random.Random(f"alundra filler mix {settings.seed}")
+    pool.extend(filler_mix(empty_locations - len(pool), rng))
     return pool
 
 

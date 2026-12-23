@@ -2826,7 +2826,7 @@
     },
     {
         "id": 347,
-        "name": "Elene's Dream: Chest on raised platform in sand room (Gold Crystal)",
+        "name": "Elene's Dream: Left chest on raised platform in sand room (Gold Crystal)",
         "nodeId": "elenes_dream",
         "address": "C95D1E",
         "vanillaItem": "Herbs",
@@ -2835,7 +2835,7 @@
     },
     {
         "id": 348,
-        "name": "Elene's Dream: Chest on raised platform in sand room (Gold Crystal)",
+        "name": "Elene's Dream: Right chest on raised platform in sand room (Gold Crystal)",
         "nodeId": "elenes_dream",
         "address": "C95D32",
         "vanillaItem": "30 Gilder",

@@ -2529,6 +2529,375 @@
     },
     {
         "id": 314,
+        "name": "Wendell's Dream: Chest hidden behind stone column",
+        "nodeId": "wendells_dream",
+        "address": "B00A86",
+        "vanillaItem": "Herbs",
+        "eventCode": 1631,
+        "dreamsanity": true
+    },
+    {
+        "id": 315,
+        "name": "Wendell's Dream: Chest reached by backtracking after hitting final lever",
+        "nodeId": "wendells_dream",
+        "address": "B00A9A",
+        "vanillaItem": "Gilded Falcon",
+        "eventCode": 1632,
+        "dreamsanity": true
+    },
+    {
+        "id": 316,
+        "name": "Olen's Nightmare: Chest dropped after killing the 4 Murggs (timed)",
+        "nodeId": "olens_nightmare",
+        "address": "4F9F582",
+        "vanillaItem": "Gilded Falcon",
+        "eventCode": 1795,
+        "dreamsanity": true
+    },
+    {
+        "id": 317,
+        "name": "Bonaire's Dream: Chest behind door guarded by two dragons",
+        "nodeId": "bonaires_dream",
+        "address": "A8C6B2",
+        "vanillaItem": "Life Vessel",
+        "eventCode": 1307,
+        "dreamsanity": true
+    },
+    {
+        "id": 318,
+        "name": "Bonaire's Dream: Chest after teleporter behind Life Vessel room",
+        "nodeId": "bonaires_dream",
+        "address": "A8C69E",
+        "vanillaItem": "Gilded Falcon",
+        "eventCode": 1356,
+        "dreamsanity": true
+    },
+    {
+        "id": 319,
+        "name": "Kline's Nightmare: Chest on high platform in angel statue room",
+        "nodeId": "klines_nightmare",
+        "address": "1D6CB56",
+        "vanillaItem": "Gilded Falcon",
+        "eventCode": 816,
+        "dreamsanity": true
+    },
+    {
+        "id": 320,
+        "name": "Kline's Nightmare: Chest in first ice pillar room of east tower",
+        "nodeId": "klines_nightmare",
+        "address": "1D261F6",
+        "vanillaItem": "Life Vessel",
+        "eventCode": 811,
+        "dreamsanity": true
+    },
+    {
+        "id": 321,
+        "name": "Kline's Nightmare: Chest on small ledge in top center tower",
+        "nodeId": "klines_nightmare",
+        "address": "1DAA322",
+        "vanillaItem": "Herbs",
+        "eventCode": 818,
+        "dreamsanity": true
+    },
+    {
+        "id": 322,
+        "name": "Kline's Nightmare: Chest east of top door in top center tower",
+        "nodeId": "klines_nightmare",
+        "address": "1DAA336",
+        "vanillaItem": "Strength Tonic",
+        "eventCode": 819,
+        "dreamsanity": true
+    },
+    {
+        "id": 323,
+        "name": "Giles's Dream: Left chest in western spike room",
+        "nodeId": "giless_dream",
+        "address": "17F3D66",
+        "vanillaItem": "Herbs",
+        "eventCode": 555,
+        "dreamsanity": true
+    },
+    {
+        "id": 324,
+        "name": "Giles's Dream: Right chest in western spike room",
+        "nodeId": "giless_dream",
+        "address": "17F3D7A",
+        "vanillaItem": "Herbs",
+        "eventCode": 556,
+        "dreamsanity": true
+    },
+    {
+        "id": 325,
+        "name": "Giles's Dream: Left chest beside entrance of save point room",
+        "nodeId": "giless_dream",
+        "address": "183FFF6",
+        "vanillaItem": "Herbs",
+        "eventCode": 582,
+        "dreamsanity": true
+    },
+    {
+        "id": 326,
+        "name": "Giles's Dream: Right chest beside entrance of save point room",
+        "nodeId": "giless_dream",
+        "address": "183FFE2",
+        "vanillaItem": "Herbs",
+        "eventCode": 581,
+        "dreamsanity": true
+    },
+    {
+        "id": 327,
+        "name": "Giles's Dream: Chest in spike room below left hole of save point room",
+        "nodeId": "giless_dream",
+        "address": "19946E6",
+        "vanillaItem": "Herbs",
+        "eventCode": 585,
+        "dreamsanity": true
+    },
+    {
+        "id": 328,
+        "name": "Giles's Dream: First chest in lower room with 3 Soul Eaters",
+        "nodeId": "giless_dream",
+        "address": "187DF6A",
+        "vanillaItem": "Herbs",
+        "eventCode": 536,
+        "dreamsanity": true
+    },
+    {
+        "id": 329,
+        "name": "Giles's Dream: Second chest in lower room with 3 Soul Eaters",
+        "nodeId": "giless_dream",
+        "address": "187DF7E",
+        "vanillaItem": "Herbs",
+        "eventCode": 537,
+        "dreamsanity": true
+    },
+    {
+        "id": 330,
+        "name": "Giles's Dream: Chest beside hole and ice cube",
+        "nodeId": "giless_dream",
+        "address": "187DF1A",
+        "vanillaItem": "Gilded Falcon",
+        "eventCode": 535,
+        "dreamsanity": true
+    },
+    {
+        "id": 331,
+        "name": "Giles's Dream: Chest behind bombed door",
+        "nodeId": "giless_dream",
+        "address": "18C686E",
+        "vanillaItem": "Wonder Essence",
+        "eventCode": 586,
+        "dreamsanity": true
+    },
+    {
+        "id": 332,
+        "name": "Giles's Dream: Chest at end of maze room (timed)",
+        "nodeId": "giless_dream",
+        "address": "18C6706",
+        "vanillaItem": "Life Vessel",
+        "eventCode": 539,
+        "dreamsanity": true
+    },
+    {
+        "id": 333,
+        "name": "Giles's Dream: Chest appearing after killing 4 Bug Bags",
+        "nodeId": "giless_dream",
+        "address": "194B5EE",
+        "vanillaItem": "30 Gilder",
+        "eventCode": 1595,
+        "dreamsanity": true
+    },
+    {
+        "id": 334,
+        "name": "Meia's Dream: Chest west of central floating platform",
+        "nodeId": "meias_dream",
+        "address": "5F7E64E",
+        "vanillaItem": "Life Vessel",
+        "eventCode": 1798,
+        "dreamsanity": true
+    },
+    {
+        "id": 335,
+        "name": "Meia's Dream: Chest beside save teleporter",
+        "nodeId": "meias_dream",
+        "address": "5F7E626",
+        "vanillaItem": "Gilded Falcon",
+        "eventCode": 1386,
+        "dreamsanity": true
+    },
+    {
+        "id": 336,
+        "name": "Elene's Dream: Chest below northwest arrow block",
+        "nodeId": "elenes_dream",
+        "address": "D67142",
+        "vanillaItem": "Strength Elixyr",
+        "eventCode": 1065,
+        "dreamsanity": true
+    },
+    {
+        "id": 337,
+        "name": "Elene's Dream: Chest on south ledge of lava pool room with Meia",
+        "nodeId": "elenes_dream",
+        "address": "D6725A",
+        "vanillaItem": "Herbs",
+        "eventCode": 1069,
+        "dreamsanity": true
+    },
+    {
+        "id": 338,
+        "name": "Elene's Dream: Chest on high right wall of lava pool room with Meia",
+        "nodeId": "elenes_dream",
+        "address": "D6726E",
+        "vanillaItem": "Herbs",
+        "eventCode": 1070,
+        "dreamsanity": true
+    },
+    {
+        "id": 339,
+        "name": "Elene's Dream: Chest west of the waterfalls",
+        "nodeId": "elenes_dream",
+        "address": "D1D1A2",
+        "vanillaItem": "Herbs",
+        "eventCode": 1054,
+        "dreamsanity": true
+    },
+    {
+        "id": 340,
+        "name": "Elene's Dream: Chest in hidden path under the waterfalls",
+        "nodeId": "elenes_dream",
+        "address": "D1D1B6",
+        "vanillaItem": "Herbs",
+        "eventCode": 1055,
+        "dreamsanity": true
+    },
+    {
+        "id": 341,
+        "name": "Elene's Dream: Chest on ledge east of the hidden-path pool",
+        "nodeId": "elenes_dream",
+        "address": "D1D1CA",
+        "vanillaItem": "Herbs",
+        "eventCode": 1056,
+        "dreamsanity": true
+    },
+    {
+        "id": 342,
+        "name": "Elene's Dream: Chest on ledge north of lever in hidden path",
+        "nodeId": "elenes_dream",
+        "address": "D1D1DE",
+        "vanillaItem": "Gilded Falcon",
+        "eventCode": 1359,
+        "dreamsanity": true
+    },
+    {
+        "id": 343,
+        "name": "Elene's Dream: Chest in Purple Crystal ice area",
+        "nodeId": "elenes_dream",
+        "address": "C562DE",
+        "vanillaItem": "Life Vessel",
+        "eventCode": 1310,
+        "dreamsanity": true
+    },
+    {
+        "id": 344,
+        "name": "Elene's Dream: Chest on right high column past wooden bridge (Purple Crystal)",
+        "nodeId": "elenes_dream",
+        "address": "BD3896",
+        "vanillaItem": "Herbs",
+        "eventCode": 1094,
+        "dreamsanity": true
+    },
+    {
+        "id": 345,
+        "name": "Elene's Dream: Chest at top of Blue Crystal area",
+        "nodeId": "elenes_dream",
+        "address": "CD8916",
+        "vanillaItem": "Herbs",
+        "eventCode": 1080,
+        "dreamsanity": true
+    },
+    {
+        "id": 346,
+        "name": "Elene's Dream: Second chest at the top of the Blue Crystal area",
+        "nodeId": "elenes_dream",
+        "address": "CD892A",
+        "vanillaItem": "Herbs",
+        "eventCode": 1081,
+        "dreamsanity": true
+    },
+    {
+        "id": 347,
+        "name": "Elene's Dream: Chest on raised platform in sand room (Gold Crystal)",
+        "nodeId": "elenes_dream",
+        "address": "C95D1E",
+        "vanillaItem": "Herbs",
+        "eventCode": 1155,
+        "dreamsanity": true
+    },
+    {
+        "id": 348,
+        "name": "Elene's Dream: Chest on raised platform in sand room (Gold Crystal)",
+        "nodeId": "elenes_dream",
+        "address": "C95D32",
+        "vanillaItem": "30 Gilder",
+        "eventCode": 1156,
+        "dreamsanity": true
+    },
+    {
+        "id": 349,
+        "name": "Elene's Dream: Right chest on column reached by jumping off Meia's head (fire area)",
+        "nodeId": "elenes_dream",
+        "address": "D67246",
+        "vanillaItem": "Herbs",
+        "eventCode": 1797,
+        "dreamsanity": true
+    },
+    {
+        "id": 350,
+        "name": "Elene's Dream: Left chest on column reached by jumping off Meia's head (fire area)",
+        "nodeId": "elenes_dream",
+        "address": "D67232",
+        "vanillaItem": "Herbs",
+        "eventCode": 1064,
+        "dreamsanity": true
+    },
+    {
+        "id": 351,
+        "name": "Elene's Dream: Chest beside the west key in the crystal hall",
+        "nodeId": "elenes_dream",
+        "address": "BD36CA",
+        "vanillaItem": "Herbs",
+        "eventCode": 1091,
+        "dreamsanity": true
+    },
+    {
+        "id": 352,
+        "name": "Elene's Dream: Chest beside the east key in the crystal hall",
+        "nodeId": "elenes_dream",
+        "address": "BD376A",
+        "vanillaItem": "Herbs",
+        "eventCode": 1093,
+        "dreamsanity": true
+    },
+    {
+        "id": 353,
+        "name": "Nestus's Dream: Right Chest in statue room before boss",
+        "nodeId": "nestuss_dream",
+        "address": "1A004D6",
+        "vanillaItem": "Life Vessel",
+        "eventCode": 1765,
+        "dreamsanity": true
+    },
+    {
+        "id": 354,
+        "name": "Nestus's Dream: Left Chest in statue room before boss",
+        "nodeId": "nestuss_dream",
+        "address": "1A004C2",
+        "vanillaItem": "Gilded Falcon",
+        "eventCode": 1766,
+        "dreamsanity": true
+    },
+    {
+        "id": 367,
         "name": "Naomi's Shop: Item #1 unique",
         "nodeId": "naomi_shop_unique",
         "address": [],
@@ -2538,7 +2907,7 @@
         "shopsanity": true
     },
     {
-        "id": 315,
+        "id": 368,
         "name": "Naomi's Shop: Item #2 unique",
         "nodeId": "naomi_shop_unique",
         "address": [],
@@ -2548,7 +2917,7 @@
         "shopsanity": true
     },
     {
-        "id": 316,
+        "id": 369,
         "name": "Naomi's Shop: Item #3 unique",
         "nodeId": "naomi_shop_unique",
         "address": [],
@@ -2558,7 +2927,7 @@
         "shopsanity": true
     },
     {
-        "id": 317,
+        "id": 370,
         "name": "Lurvy's Shop: Item #1 unique",
         "nodeId": "lurvy_shop_unique",
         "address": [],
@@ -2568,7 +2937,7 @@
         "shopsanity": true
     },
     {
-        "id": 318,
+        "id": 371,
         "name": "Lurvy's Shop: Item #2 unique",
         "nodeId": "lurvy_shop_unique",
         "address": [],
@@ -2578,7 +2947,7 @@
         "shopsanity": true
     },
     {
-        "id": 319,
+        "id": 372,
         "name": "Lurvy's Shop: Item #3 unique",
         "nodeId": "lurvy_shop_unique",
         "address": [],
@@ -2588,7 +2957,7 @@
         "shopsanity": true
     },
     {
-        "id": 320,
+        "id": 373,
         "name": "Lurvy's Shop: Item #4 unique",
         "nodeId": "lurvy_shop_unique",
         "address": [],

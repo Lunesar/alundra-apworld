@@ -20,6 +20,8 @@ Chests, one-time shop purchases, and Merrick's trades are checks. The client rep
 
 Shop Sanity, off by default, puts a unique one-time purchase in front of every restocking shelf at Naomi's and Lurvy's. That is Naomi's Items #1-#3 and Lurvy's Items #1-#4. Buying one replaces that shelf with the restocking item Restocking Shop Items already placed. Naomi's Item #4, Lurvy's Item #5 chain, the Silver Armor display, the armor repair, and Merrick stay as they are. The unique shelves can hold any item, including another slot's.
 
+Dream Sanity, off by default, adds 41 chests in the dream and nightmare dungeons and watches 12 vanilla dream keys. Those keys stay Key and are not shuffled. The dreams cannot be entered yet. Entrances and exits are not patched. Turning it on places checks the logic can reach, and a seed can require an item inside a dream you cannot walk into. Leave it off until those warps exist.
+
 Dungeon keys stay in their vanilla chests, including the Elevator Key. Those chests are checks. They are not randomized, they are not in logic, and they are not hinted.
 
 Archipelago leaves the following out of the check list. Each one still receives an item. That item is never progression, and never from another slot.

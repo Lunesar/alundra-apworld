@@ -185,6 +185,22 @@ class RestockingShopItems(Choice):
     default = 1
 
 
+class DreamSanity(Toggle):
+    """Add the chests inside the eight dream and nightmare dungeons.
+
+    Off is the default. Those chests stay out of the item pool. On adds 41
+    chests and watches the 12 vanilla dream keys. The keys stay Key. They are
+    checks, and they are not shuffled.
+
+    The dreams cannot be entered yet. The entrances and exits are not patched.
+    Turning this on places checks the logic can reach, and a seed can require
+    an item that is inside a dream you cannot walk into. Leave this off until
+    those warps exist.
+    """
+    display_name = "Dream Sanity"
+    default = 0
+
+
 class ShopSanity(Toggle):
     """Put a one-time purchase in front of every restocking shelf at Naomi's and Lurvy's.
 
@@ -252,6 +268,7 @@ class AlundraOptions(PerGameCommonOptions):
     item_sources_without_progression: ItemSourcesWithoutProgression
     restocking_shop_items: RestockingShopItems
     shopsanity: ShopSanity
+    dreamsanity: DreamSanity
     shop_hints: ShopHints
     hint_lurvy_repair: HintLurvyRepair
     gameplay_shoulder_equipment: GameplayShoulderEquipment
@@ -267,6 +284,7 @@ option_groups = [
         ItemSourcesWithoutProgression,
         RestockingShopItems,
         ShopSanity,
+        DreamSanity,
     ]),
     OptionGroup("Client", [
         ShopHints,

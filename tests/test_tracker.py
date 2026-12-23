@@ -44,6 +44,7 @@ def slot_data_for(settings: LogicSettings, **extra) -> dict:
         "split_boots_effects": settings.split_boots_effects,
         "skip_last_dungeon": settings.skip_last_dungeon,
         "shopsanity": settings.shopsanity,
+        "dreamsanity": settings.dreamsanity,
     }
     data.update(extra)
     return data
@@ -97,7 +98,10 @@ class CrestTests(unittest.TestCase):
 
 class OptionTests(unittest.TestCase):
     def test_every_logic_option_is_overridden(self) -> None:
-        keys = ("progressive_items", "split_boots_effects", "skip_last_dungeon", "shopsanity")
+        keys = (
+            "progressive_items", "split_boots_effects", "skip_last_dungeon",
+            "shopsanity", "dreamsanity",
+        )
         for values in itertools.product((False, True), repeat=len(keys)):
             seed = LogicSettings(**dict(zip(keys, values)))
             for start in (False, True):
@@ -116,6 +120,7 @@ class OptionTests(unittest.TestCase):
             split_boots_effects=False,
             skip_last_dungeon=False,
             shopsanity=True,
+            dreamsanity=True,
             crest_count=7,
         )
         self.assertEqual(settings_from_slot_data(tracker, {}), tracker)
@@ -148,6 +153,7 @@ class OptionTests(unittest.TestCase):
         self.assertFalse(restored.split_boots_effects)
         self.assertFalse(restored.skip_last_dungeon)
         self.assertTrue(restored.shopsanity)
+        self.assertFalse(restored.dreamsanity)
 
     def test_options_that_do_not_change_logic_are_left_alone(self) -> None:
         tracker = LogicSettings(restocking_shop_items="vanilla", megaliths_enabled_on_start=False)

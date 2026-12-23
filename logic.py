@@ -60,6 +60,10 @@ class LogicSettings:
     # from the pool. Randomized fills every one of those shelves.
     restocking_shop_items: str = "full_variety"
     shopsanity: bool = False
+    # Dream and nightmare chests. Off leaves them out of the pool. The dreams
+    # are not enterable yet, so a seed with this on can require an item that
+    # is inside a dream.
+    dreamsanity: bool = False
     # None derives the locks from the mode. Full variety stores its roll here
     # so the pool and the locked items use the same shelves.
     restock_locks: tuple[tuple[str, str], ...] | None = None
@@ -167,7 +171,7 @@ def settings_from_slot_data(settings: LogicSettings, slot_data: Mapping[str, Any
         changes["crest_count"] = count
     elif "active_crests" in changes:
         changes["crest_count"] = len(changes["active_crests"])
-    for key in ("progressive_items", "split_boots_effects", "skip_last_dungeon", "shopsanity"):
+    for key in ("progressive_items", "split_boots_effects", "skip_last_dungeon", "shopsanity", "dreamsanity"):
         changes[key] = _slot_bool(slot_data, key, getattr(settings, key))
     updated = replace(settings, **changes)
     # Reject a crest list that does not match the count, names an unknown crest,
@@ -436,7 +440,7 @@ def build_item_pool(
 ) -> list[str]:
     # Item names to submit to the multiworld pool, not counting locked locations.
     # The length is the number of item sources minus locked placements. Extra copies,
-    # from Shop Sanity's unique shelves or a lower crest count, are a filler mix.
+    # from Shop Sanity, Dream Sanity, or a lower crest count, are a filler mix.
     # rng chooses that mix. Without one, the mix follows settings.seed, so the
     # same settings give the same pool.
     # A locked restocking shelf is not an open location and does not take its item
@@ -475,7 +479,9 @@ def build_item_pool(
             raise LogicError(f"Item pool count for {name} went negative.")
         pool.extend([name] * count)
 
-    empty_locations = len(fillable_sources(game_data, settings.shopsanity)) - len(fixed) - len(closed)
+    empty_locations = len(fillable_sources(
+        game_data, settings.shopsanity, settings.dreamsanity,
+    )) - len(fixed) - len(closed)
     if len(pool) > empty_locations:
         raise LogicError(
             f"Item pool has {len(pool)} items for {empty_locations} open locations."

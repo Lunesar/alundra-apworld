@@ -4,7 +4,7 @@ This world always writes the Multiworld format. That file names this
 slot, the seed, and version information which the randomizer embeds as a
 slot block that the client uses to log in:
 
-    "format": 2, "apworldVersion": "0.3.4", "player": "YourName", "seed": 1
+    "format": 2, "apworldVersion": "0.3.5", "player": "YourName", "seed": 1
 
 apworldVersion is world_version from archipelago.json. player is this slot's
 login name, kept whole. It is not the shortened player on a remote placement.
@@ -41,7 +41,9 @@ from dataclasses import dataclass
 from importlib.resources import files
 from pathlib import Path
 
-from .data import GAME_DATA, ITEM_COUNT, REQUIRED_STARTING_ITEMS, GameData, location_sources
+from .data import (
+    GAME_DATA, ITEM_COUNT, REQUIRED_STARTING_ITEMS, GameData, fillable_sources, location_sources,
+)
 from .hints import SpeakerHint
 from .logic import LogicSettings, preplaced_crest_names
 
@@ -218,6 +220,7 @@ _GAME_SETTING_KEYS = (
     "startingGold",
     "gameplayShoulderEquipment",
     "shopSanity",
+    "dreamSanity",
 )
 
 
@@ -289,8 +292,12 @@ def _check_location_ids(
     placements: dict[int, int | OutsidePlacement],
     game_data: GameData,
     shopsanity: bool = False,
+    dreamsanity: bool = False,
 ) -> None:
-    expected = {source.id for source in game_data.sources if shopsanity or not source.shopsanity}
+    expected = {
+        source.id
+        for source in fillable_sources(game_data, shopsanity, dreamsanity)
+    }
     got = set(placements)
     if got != expected:
         missing = sorted(expected - got)
@@ -460,6 +467,7 @@ def _game_settings(settings: LogicSettings) -> dict:
         "startingGold": settings.starting_gold,
         "gameplayShoulderEquipment": settings.gameplay_shoulder_equipment,
         "shopSanity": settings.shopsanity,
+        "dreamSanity": settings.dreamsanity,
     }
     if set(game_settings) != set(_GAME_SETTING_KEYS):
         raise PlacementError("gameSettings keys drifted from the randomizer reader.")
@@ -498,7 +506,7 @@ def build_placement_document(
     speaker had a line.
     """
     _check_seed(settings.seed)
-    _check_location_ids(placements, game_data, settings.shopsanity)
+    _check_location_ids(placements, game_data, settings.shopsanity, settings.dreamsanity)
     encoded, counted = _encode_placements(placements, game_data)
     _check_distribution_counts(counted)
     inventory = recorded_starting_inventory(starting_inventory, game_data)

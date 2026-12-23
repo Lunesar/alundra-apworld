@@ -157,6 +157,7 @@ class AlundraWebWorld(WebWorld):
             "allow_spoiler_log": True,
             "restocking_shop_items": "full_variety",
             "shopsanity": False,
+            "dreamsanity": False,
             "shop_hints": "next",
             "hint_lurvy_repair": True,
             "start_inventory": {
@@ -253,8 +254,11 @@ class AlundraWorld(World):
 
     def _add_source_locations(self, regions: dict[str, Region]) -> None:
         shopsanity = self._settings.shopsanity
+        dreamsanity = self._settings.dreamsanity
         for source in (*GAME_DATA.sources, *GAME_DATA.vanilla_checks):
             if source.shopsanity and not shopsanity:
+                continue
+            if source.dreamsanity and not dreamsanity:
                 continue
             region = regions[source.node_id]
             location = AlundraLocation(self.player, source.pretty_name, source.id, region)
@@ -314,7 +318,10 @@ class AlundraWorld(World):
             location = self.multiworld.get_location(pretty_name, self.player)
             location.place_locked_item(self.create_item(item_name))
 
+        dreamsanity = self._settings.dreamsanity
         for source in GAME_DATA.vanilla_checks:
+            if source.dreamsanity and not dreamsanity:
+                continue
             if source.vanilla_item is None:
                 raise RuntimeError(
                     f"Vanilla check '{source.pretty_name}' has no vanilla item to lock."
@@ -513,6 +520,7 @@ class AlundraWorld(World):
             "item_id_base": ITEM_ID_BASE,
             "shop_hints": self.options.shop_hints.current_key,
             "shopsanity": bool(self.options.shopsanity.value),
+            "dreamsanity": bool(self.options.dreamsanity.value),
             "hint_lurvy_repair": bool(self.options.hint_lurvy_repair.value),
             "speaker_hints": encode_speaker_hints(self._speaker_hints()),
         }
@@ -621,6 +629,7 @@ class AlundraWorld(World):
                 gameplay_shoulder_equipment=bool(options.gameplay_shoulder_equipment),
                 restocking_shop_items=options.restocking_shop_items.current_key,
                 shopsanity=bool(options.shopsanity.value),
+                dreamsanity=bool(options.dreamsanity.value),
                 fixed_item_sources=tuple(fixed),
                 non_progression_locations=tuple(sorted(non_progression)),
             )

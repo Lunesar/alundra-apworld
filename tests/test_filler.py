@@ -85,6 +85,21 @@ class FillerMixTests(unittest.TestCase):
         self.assertGreater(len(seen), 1, seen)
         self.assertTrue(seen <= _FILLER, seen)
 
+    def test_dreamsanity_padding_is_a_mix_not_only_herbs(self) -> None:
+        off = Counter(build_item_pool(GAME_DATA, _full_variety(LogicSettings())))
+        on = Counter(build_item_pool(GAME_DATA, _full_variety(LogicSettings(dreamsanity=True))))
+        added = on - off
+        self.assertEqual(sum(added.values()), 41)
+        self.assertTrue(set(added) <= _FILLER, added)
+        seen: set[str] = set()
+        for seed in range(30):
+            base = LogicSettings(seed=seed)
+            a = Counter(build_item_pool(GAME_DATA, _full_variety(base)))
+            b = Counter(build_item_pool(GAME_DATA, _full_variety(replace(base, dreamsanity=True))))
+            seen |= set(b - a)
+        self.assertGreater(len(seen), 1, seen)
+        self.assertTrue(seen <= _FILLER, seen)
+
     def test_fewer_crests_pad_with_the_mix(self) -> None:
         seven = Counter(build_item_pool(
             GAME_DATA, LogicSettings(restocking_shop_items="randomized"),
@@ -142,17 +157,21 @@ class UniqueItemsAndFalconsTests(unittest.TestCase):
     def test_padding_never_adds_keys_or_unique_items(self) -> None:
         for seed in range(20):
             for shopsanity in (False, True):
-                for crests in (0, 3, 7):
-                    settings = LogicSettings(
-                        seed=seed, shopsanity=shopsanity, crest_count=crests,
-                        active_crests=None if crests in (0, 7) else (
-                            "Ruby Crest", "Sapphire Crest", "Topaz Crest",
-                        ),
-                        restocking_shop_items="randomized",
-                    )
-                    pool = Counter(build_item_pool(GAME_DATA, settings))
-                    for name in _KEY_AND_UNIQUE:
-                        self.assertLessEqual(pool[name], 1, (seed, shopsanity, crests, name))
+                for dreamsanity in (False, True):
+                    for crests in (0, 3, 7):
+                        settings = LogicSettings(
+                            seed=seed, shopsanity=shopsanity, dreamsanity=dreamsanity,
+                            crest_count=crests,
+                            active_crests=None if crests in (0, 7) else (
+                                "Ruby Crest", "Sapphire Crest", "Topaz Crest",
+                            ),
+                            restocking_shop_items="randomized",
+                        )
+                        pool = Counter(build_item_pool(GAME_DATA, settings))
+                        for name in _KEY_AND_UNIQUE:
+                            self.assertLessEqual(
+                                pool[name], 1, (seed, shopsanity, dreamsanity, crests, name),
+                            )
 
     def test_gilded_falcon_count_stays_50(self) -> None:
         self.assertEqual(DEFAULT_DISTRIBUTION["Gilded Falcon"], 50)
@@ -160,20 +179,23 @@ class UniqueItemsAndFalconsTests(unittest.TestCase):
         for seed in range(10):
             for mode in ("vanilla", "full_variety", "randomized"):
                 for shopsanity in (False, True):
-                    for crests in (0, 4, 7):
-                        settings = LogicSettings(
-                            seed=seed, shopsanity=shopsanity, crest_count=crests,
-                            active_crests=None if crests in (0, 7) else (
-                                "Ruby Crest", "Agate Crest", "Emerald Crest", "Diamond Crest",
-                            ),
-                            restocking_shop_items=mode,
-                        )
-                        if mode == "full_variety":
-                            settings = _full_variety(settings, seed)
-                        pool = Counter(build_item_pool(GAME_DATA, settings))
-                        self.assertEqual(
-                            pool["Gilded Falcon"], 50, (seed, mode, shopsanity, crests),
-                        )
+                    for dreamsanity in (False, True):
+                        for crests in (0, 4, 7):
+                            settings = LogicSettings(
+                                seed=seed, shopsanity=shopsanity, dreamsanity=dreamsanity,
+                                crest_count=crests,
+                                active_crests=None if crests in (0, 7) else (
+                                    "Ruby Crest", "Agate Crest", "Emerald Crest", "Diamond Crest",
+                                ),
+                                restocking_shop_items=mode,
+                            )
+                            if mode == "full_variety":
+                                settings = _full_variety(settings, seed)
+                            pool = Counter(build_item_pool(GAME_DATA, settings))
+                            self.assertEqual(
+                                pool["Gilded Falcon"], 50,
+                                (seed, mode, shopsanity, dreamsanity, crests),
+                            )
 
 
 class ClassificationTests(unittest.TestCase):

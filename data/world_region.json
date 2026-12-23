@@ -376,5 +376,61 @@
         "nodeIds": [
             "river_network"
         ]
+    },
+    {
+        "name": "Wendell's Dream",
+        "nodeIds": [
+            "wendells_dream"
+        ],
+        "hintName": "in Wendell's Dream"
+    },
+    {
+        "name": "Olen's Nightmare",
+        "nodeIds": [
+            "olens_nightmare"
+        ],
+        "hintName": "in Olen's Nightmare"
+    },
+    {
+        "name": "Bonaire's Dream",
+        "nodeIds": [
+            "bonaires_dream"
+        ],
+        "hintName": "in Bonaire's Dream"
+    },
+    {
+        "name": "Kline's Nightmare",
+        "nodeIds": [
+            "klines_nightmare"
+        ],
+        "hintName": "in Kline's Nightmare"
+    },
+    {
+        "name": "Giles's Dream",
+        "nodeIds": [
+            "giless_dream"
+        ],
+        "hintName": "in Giles's Dream"
+    },
+    {
+        "name": "Meia's Dream",
+        "nodeIds": [
+            "meias_dream"
+        ],
+        "hintName": "in Meia's Dream"
+    },
+    {
+        "name": "Elene's Dream",
+        "nodeIds": [
+            "elenes_dream"
+        ],
+        "hintName": "in Elene's Dream"
+    },
+    {
+        "name": "Nestus's Dream",
+        "nodeIds": [
+            "nestuss_dream"
+        ],
+        "hintName": "in Nestus's Dream"
     }
 ]

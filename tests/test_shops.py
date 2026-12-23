@@ -244,15 +244,16 @@ class RestockingShopTests(unittest.TestCase):
         sources = shopsanity_sources(GAME_DATA)
         self.assertEqual(
             [source.id for source in sources],
-            [314, 315, 316, 317, 318, 319, 320],
+            [367, 368, 369, 370, 371, 372, 373],
         )
         for source in sources:
             self.assertTrue(source.has_price, source.name)
             self.assertFalse(source.forbid_precious, source.name)
             self.assertIsNotNone(source.event_code, source.name)
             self.assertIn(source.pretty_name, LOCATION_NAME_TO_ID)
-        self.assertEqual(len(fillable_sources(GAME_DATA, False)), len(GAME_DATA.sources) - 7)
-        self.assertEqual(len(fillable_sources(GAME_DATA, True)), len(GAME_DATA.sources))
+        self.assertEqual(len(fillable_sources(GAME_DATA, False)), len(GAME_DATA.sources) - 7 - 41)
+        self.assertEqual(len(fillable_sources(GAME_DATA, True)), len(GAME_DATA.sources) - 41)
+        self.assertEqual(len(fillable_sources(GAME_DATA, True, True)), len(GAME_DATA.sources))
         unique_pool = build_item_pool(
             GAME_DATA, LogicSettings(shopsanity=True, restocking_shop_items="randomized"),
         )

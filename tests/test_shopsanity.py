@@ -31,7 +31,7 @@ from alundra.logic import LogicSettings, build_item_pool
 from alundra.placement import build_placement_document, forbid_progression
 
 
-UNIQUE_IDS = (314, 315, 316, 317, 318, 319, 320)
+UNIQUE_IDS = (367, 368, 369, 370, 371, 372, 373)
 UNIQUE_NAMES = (
     "Naomi's Shop: Item #1 unique",
     "Naomi's Shop: Item #2 unique",
@@ -57,7 +57,7 @@ def _placements(shopsanity: bool) -> dict[int, int]:
     return {
         source.id: (index % (ITEM_COUNT - 1)) + 1
         for index, source in enumerate(GAME_DATA.sources)
-        if shopsanity or not source.shopsanity
+        if (shopsanity or not source.shopsanity) and not source.dreamsanity
     }
 
 
@@ -65,7 +65,7 @@ class ShopSanityOffTests(unittest.TestCase):
     def test_unique_shelves_are_not_fillable(self) -> None:
         fillable = {source.id for source in fillable_sources(GAME_DATA, False)}
         self.assertTrue(set(UNIQUE_IDS).isdisjoint(fillable))
-        self.assertEqual(len(fillable), len(GAME_DATA.sources) - 7)
+        self.assertEqual(len(fillable), len(GAME_DATA.sources) - 7 - 41)
 
     def test_pool_does_not_grow(self) -> None:
         off = build_item_pool(GAME_DATA, LogicSettings(restocking_shop_items="randomized"))
@@ -133,19 +133,19 @@ class ShopSanityOnTests(unittest.TestCase):
         clear = _purchase_flags(set())
         self.assertEqual(
             shop_hint_locations(MAP_NAOMI_SHOP, SHOP_HINT_NEXT, clear, 0, shopsanity=True),
-            [314, 315, 316, 273],
+            [367, 368, 369, 273],
         )
         self.assertEqual(
             shop_hint_locations(MAP_LURVY_SHOP, SHOP_HINT_NEXT, clear, 0, shopsanity=True),
-            [317, 318, 319, 320, 266],
+            [370, 371, 372, 373, 266],
         )
         self.assertEqual(
             shop_hint_locations(MAP_NAOMI_SHOP, SHOP_HINT_ALL, clear, 0, shopsanity=True),
-            [314, 315, 316, 273],
+            [367, 368, 369, 273],
         )
         self.assertEqual(
             shop_hint_locations(MAP_LURVY_SHOP, SHOP_HINT_ALL, clear, 0, shopsanity=True),
-            [317, 318, 319, 320, 266, 267],
+            [370, 371, 372, 373, 266, 267],
         )
 
 

@@ -1248,5 +1248,58 @@
         "fromId": "melzas_fight",
         "toId": "end",
         "requiredItems": [ "Fire Wand" ]
+    },
+    {
+        "fromId": "inoa",
+        "toId": "wendells_dream",
+        "twoWay": true
+    },
+    {
+        "fromId": "overworld_c2",
+        "toId": "olens_nightmare",
+        "twoWay": true
+    },
+    {
+        "fromId": "inoa",
+        "toId": "bonaires_dream",
+        "twoWay": true,
+        "requiredItems": [ "Bomb" ]
+    },
+    {
+        "fromId": "inoa",
+        "toId": "klines_nightmare",
+        "twoWay": true
+    },
+    {
+        "fromId": "inoa",
+        "toId": "giless_dream",
+        "twoWay": true,
+        "requiredItems": [
+            "Iron Flail",
+            "Hunter's Bow",
+            "Bomb"
+        ]
+    },
+    {
+        "fromId": "inoa",
+        "toId": "meias_dream",
+        "twoWay": true,
+        "requiredItems": [ "Merman Boots" ]
+    },
+    {
+        "fromId": "inoa",
+        "toId": "elenes_dream",
+        "twoWay": true,
+        "requiredItems": [
+            "Iron Flail",
+            "Merman Boots",
+            "Sand Cape"
+        ]
+    },
+    {
+        "fromId": "inoa",
+        "toId": "nestuss_dream",
+        "twoWay": true,
+        "requiredItems": [ "Fire Wand" ]
     }
 ]

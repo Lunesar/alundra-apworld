@@ -45,7 +45,7 @@ def _native_placements() -> dict[int, int]:
     return {
         source.id: (index % (ITEM_COUNT - 1)) + 1
         for index, source in enumerate(GAME_DATA.sources)
-        if not source.shopsanity
+        if not source.shopsanity and not source.dreamsanity
     }
 
 
@@ -101,8 +101,9 @@ class PlacementTests(unittest.TestCase):
             player="YourName",
         )
         self.assertTrue(document["gameSettings"]["shopSanity"])
-        self.assertIn("314", document["placements"])
-        self.assertIn("320", document["placements"])
+        self.assertIn("367", document["placements"])
+        self.assertIn("373", document["placements"])
+        self.assertNotIn("314", document["placements"])
 
     def test_gameplay_shoulder_equipment_can_be_turned_off(self) -> None:
         document = build_placement_document(
@@ -141,7 +142,7 @@ class PlacementTests(unittest.TestCase):
         )
         self.assertEqual(document["format"], FORMAT_MULTIWORLD)
         self.assertEqual(document["apworldVersion"], apworld_version())
-        self.assertEqual(apworld_version(), "0.3.4")
+        self.assertEqual(apworld_version(), "0.3.5")
         # The login name is kept whole. The disc line on the placement is not.
         self.assertEqual(document["player"], "Néstor\\Room")
         self.assertEqual(document["seed"], 7)
@@ -292,7 +293,7 @@ class PlacementTests(unittest.TestCase):
         }
         # Naomi's Item #4, Lurvy's Item #5, the Life Vessel that replaces it,
         # and Shop Sanity's seven unique shelves.
-        self.assertEqual(priced, {266, 267, 273, 314, 315, 316, 317, 318, 319, 320})
+        self.assertEqual(priced, {266, 267, 273, 367, 368, 369, 370, 371, 372, 373})
 
         placements = _native_placements()
         placements[273] = OutsidePlacement(player="Player", item="Key Item", flags=0b00001, price=100)

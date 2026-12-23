@@ -262,9 +262,15 @@ class CheckTests(unittest.TestCase):
         fill_ids = {source.id for source in location_sources(GAME_DATA)}
         shuffled_ids = {source.id for source in GAME_DATA.sources}
         watched = {check.location_id: check for check in LOCATION_CHECKS}
-        self.assertEqual(len(GAME_DATA.vanilla_checks), 22)
-        self.assertEqual(GAME_DATA.vanilla_checks[0].id, 292)
-        self.assertEqual(GAME_DATA.vanilla_checks[-1].id, 313)
+        base = [source for source in GAME_DATA.vanilla_checks if not source.dreamsanity]
+        dreams = [source for source in GAME_DATA.vanilla_checks if source.dreamsanity]
+        self.assertEqual([source.id for source in base], list(range(292, 314)))
+        self.assertEqual([source.id for source in dreams], list(range(355, 367)))
+        dream_chests = [source for source in GAME_DATA.sources if source.dreamsanity]
+        self.assertEqual([source.id for source in dream_chests], list(range(314, 355)))
+        self.assertEqual(GAME_DATA.source_by_id[316].event_code, 1795)
+        self.assertEqual(GAME_DATA.source_by_id[349].event_code, 1797)
+        self.assertEqual(GAME_DATA.source_by_id[350].event_code, 1064)
         for source in GAME_DATA.vanilla_checks:
             self.assertIn(source.vanilla_item, ("Key", "Elevator Key"), source.pretty_name)
             self.assertIsNotNone(source.event_code, source.pretty_name)
@@ -389,24 +395,24 @@ class ShopHintTests(unittest.TestCase):
         )
         self.assertEqual(
             shop_hint_locations(MAP_LURVY_SHOP, SHOP_HINT_NEXT, clear, 0, shopsanity=True),
-            [317, 318, 319, 320, 266],
+            [370, 371, 372, 373, 266],
         )
         self.assertEqual(
             shop_hint_locations(MAP_NAOMI_SHOP, SHOP_HINT_NEXT, clear, 0, shopsanity=True),
-            [314, 315, 316, 273],
+            [367, 368, 369, 273],
         )
-        bought_one_unique = _purchase_flags({317})
+        bought_one_unique = _purchase_flags({370})
         self.assertEqual(
             shop_hint_locations(
                 MAP_LURVY_SHOP, SHOP_HINT_NEXT, bought_one_unique, 0, shopsanity=True,
             ),
-            [318, 319, 320, 266],
+            [371, 372, 373, 266],
         )
         self.assertEqual(
             shop_hint_locations(
                 MAP_LURVY_SHOP, SHOP_HINT_ALL, bought_one_unique, 0, shopsanity=True,
             ),
-            [318, 319, 320, 266, 267],
+            [371, 372, 373, 266, 267],
         )
         bought_first = _purchase_flags({266})
         self.assertEqual(

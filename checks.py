@@ -160,8 +160,8 @@ SHOP_CHECK_GROUPS: dict[int, tuple[tuple[int, ...], ...]] = {
 }
 
 SHOP_SANITY_CHECK_GROUPS: dict[int, tuple[tuple[int, ...], ...]] = {
-    MAP_LURVY_SHOP: ((317, 318, 319, 320, 266), (267,)),
-    MAP_NAOMI_SHOP: ((314, 315, 316, 273),),
+    MAP_LURVY_SHOP: ((370, 371, 372, 373, 266), (267,)),
+    MAP_NAOMI_SHOP: ((367, 368, 369, 273),),
     MAP_MERRICK_SHOP: SHOP_CHECK_GROUPS[MAP_MERRICK_SHOP],
 }
 

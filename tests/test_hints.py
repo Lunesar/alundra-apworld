@@ -61,7 +61,7 @@ class HintDataTests(unittest.TestCase):
         self.assertEqual(speakers["jess"].node_id, "inoa")
         self.assertEqual(speakers["jess"].name, "Jess (Inoa)")
         hinted = [region for region in GAME_DATA.regions if region.can_be_hinted_as_required]
-        self.assertEqual(len(hinted), 14)
+        self.assertEqual(len(hinted), 22)
         by_name = {region.name: region for region in GAME_DATA.regions}
         self.assertEqual(by_name["Lars Crypt"].hint_phrase, "Lars Crypt")
         self.assertEqual(by_name["Overworld C2 (Sanctuary sector)"].hint_phrase, "near Sanctuary")

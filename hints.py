@@ -16,6 +16,7 @@ from .data import (
     END_NODE,
     GameData,
     RegionRecord,
+    fillable_sources,
     location_sources,
 )
 from .logic import LogicError, LogicGraph, search_world
@@ -125,6 +126,8 @@ def roll_hints(
     incoming: Mapping[str, int] | None = None,
     progressive_items: bool = True,
     split_boots_effects: bool = True,
+    shopsanity: bool = False,
+    dreamsanity: bool = False,
     goal: str = END_NODE,
     region_hint_limit: int = _REGION_HINT_LIMIT,
 ) -> tuple[SpeakerHint, ...]:
@@ -158,7 +161,15 @@ def roll_hints(
     speakers = list(game_data.hint_sources)
     rng.shuffle(speakers)
 
-    check_ids = {source.id for source in location_sources(game_data)}
+    # Checks an option leaves out of the seed, such as the dream chests, are not
+    # in the region, so a dream is not hinted as an area while Dream Sanity is off.
+    enabled_ids = {
+        source.id
+        for source in fillable_sources(game_data, shopsanity, dreamsanity)
+    }
+    check_ids = {
+        source.id for source in location_sources(game_data) if source.id in enabled_ids
+    }
     walks = _Walks(graph, game_data, placements, tuple(starting_inventory), incoming)
     hints: list[SpeakerHint] = []
     remaining_regions = region_hint_limit

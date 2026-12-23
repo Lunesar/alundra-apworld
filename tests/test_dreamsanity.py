@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import importlib.machinery
 import itertools
+import random
 import json
 import sys
 import types
@@ -36,12 +37,14 @@ from alundra.data import (
     priced_shelf_allows_item,
     shopsanity_sources,
 )
+from alundra.hints import roll_hints
 from alundra.logic import (
     LogicSettings,
     build_graph,
     build_item_pool,
     explore,
     full_inventory,
+    search_world,
     settings_from_slot_data,
 )
 from alundra.placement import PlacementError, build_placement_document
@@ -146,12 +149,13 @@ class DreamSanityDataTests(unittest.TestCase):
             fillable = {source.id for source in fillable_sources(GAME_DATA, shopsanity, dreamsanity)}
             self.assertTrue(set(DREAM_KEY_IDS).isdisjoint(fillable), (shopsanity, dreamsanity))
 
-    def test_dream_regions_are_not_hinted_as_required(self) -> None:
+    def test_dream_regions_can_be_hinted_as_required(self) -> None:
         regions = {region.name: region for region in GAME_DATA.regions}
         for node_id in DREAM_NODES:
             owners = [region for region in GAME_DATA.regions if node_id in region.node_ids]
             self.assertEqual(len(owners), 1, node_id)
-            self.assertFalse(owners[0].can_be_hinted_as_required, owners[0].name)
+            self.assertTrue(owners[0].can_be_hinted_as_required, owners[0].name)
+            self.assertEqual(owners[0].hint_phrase, f"in {owners[0].name}")
         self.assertEqual(len([name for name in regions if "Dream" in name or "Nightmare" in name]), 8)
 
 
@@ -314,6 +318,62 @@ class ShippedDataIntegrityTests(unittest.TestCase):
         self.assertEqual(shelves, list(UNIQUE_SHELF_IDS))
         self.assertEqual(dream_keys, list(DREAM_KEY_IDS))
         self.assertEqual([entry["id"] for entry in sources if entry.get("dreamsanity") and entry.get("shopsanity")], [])
+
+
+
+
+def _place_progression(settings: LogicSettings, seed: int) -> tuple[object, dict[int, str]]:
+    """Park the progression copies on checks the walk can already reach, so the seed is beatable."""
+    graph = build_graph(GAME_DATA, settings)
+    needed = full_inventory(graph)
+    remaining = Counter({name: count for name, count in needed.items() if count})
+    placements: dict[int, str] = {}
+    unused = [
+        source for source in fillable_sources(GAME_DATA, settings.shopsanity, settings.dreamsanity)
+        if not source.forbid_precious
+    ]
+    random.Random(seed).shuffle(unused)
+    while sum(remaining.values()):
+        found = search_world(graph, GAME_DATA, placements, REQUIRED_STARTING_ITEMS)
+        open_ids = [source.id for source in unused if source.node_id in found.nodes]
+        if not open_ids:
+            raise AssertionError("no open check for the remaining progression")
+        choice = next(name for name, count in remaining.items() if count)
+        placements[open_ids[0]] = choice
+        remaining[choice] -= 1
+        unused = [source for source in unused if source.id != open_ids[0]]
+    return graph, placements
+
+
+class DreamSanityHintTests(unittest.TestCase):
+    def _area_hints(self, dreamsanity: bool) -> tuple[list[str], list[int]]:
+        settings = LogicSettings(dreamsanity=dreamsanity)
+        texts: list[str] = []
+        registered: list[int] = []
+        for seed in range(40):
+            graph, placements = _place_progression(settings, seed)
+            hints = roll_hints(
+                graph, GAME_DATA, random.Random(seed), placements,
+                starting_inventory=REQUIRED_STARTING_ITEMS,
+                dreamsanity=dreamsanity,
+            )
+            for hint in hints:
+                if hint.text.startswith(("nothing of interest", "something useful")):
+                    texts.append(hint.text)
+                    registered.append(hint.check.location)
+        return texts, registered
+
+    def test_dream_areas_are_hinted_when_dream_sanity_is_on(self) -> None:
+        texts, registered = self._area_hints(True)
+        self.assertTrue([text for text in texts if "Dream" in text or "Nightmare" in text])
+        self.assertTrue(set(DREAM_CHEST_IDS).intersection(registered))
+        self.assertTrue(set(DREAM_KEY_IDS).isdisjoint(registered))
+
+    def test_dream_areas_are_not_hinted_when_dream_sanity_is_off(self) -> None:
+        texts, registered = self._area_hints(False)
+        self.assertFalse([text for text in texts if "Dream" in text or "Nightmare" in text])
+        self.assertTrue(set(DREAM_CHEST_IDS).isdisjoint(registered))
+        self.assertTrue(set(DREAM_KEY_IDS).isdisjoint(registered))
 
 
 if __name__ == "__main__":

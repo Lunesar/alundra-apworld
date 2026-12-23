@@ -382,6 +382,7 @@
         "nodeIds": [
             "wendells_dream"
         ],
+        "canBeHintedAsRequired": true,
         "hintName": "in Wendell's Dream"
     },
     {
@@ -389,6 +390,7 @@
         "nodeIds": [
             "olens_nightmare"
         ],
+        "canBeHintedAsRequired": true,
         "hintName": "in Olen's Nightmare"
     },
     {
@@ -396,6 +398,7 @@
         "nodeIds": [
             "bonaires_dream"
         ],
+        "canBeHintedAsRequired": true,
         "hintName": "in Bonaire's Dream"
     },
     {
@@ -403,6 +406,7 @@
         "nodeIds": [
             "klines_nightmare"
         ],
+        "canBeHintedAsRequired": true,
         "hintName": "in Kline's Nightmare"
     },
     {
@@ -410,6 +414,7 @@
         "nodeIds": [
             "giless_dream"
         ],
+        "canBeHintedAsRequired": true,
         "hintName": "in Giles's Dream"
     },
     {
@@ -417,6 +422,7 @@
         "nodeIds": [
             "meias_dream"
         ],
+        "canBeHintedAsRequired": true,
         "hintName": "in Meia's Dream"
     },
     {
@@ -424,6 +430,7 @@
         "nodeIds": [
             "elenes_dream"
         ],
+        "canBeHintedAsRequired": true,
         "hintName": "in Elene's Dream"
     },
     {
@@ -431,6 +438,7 @@
         "nodeIds": [
             "nestuss_dream"
         ],
+        "canBeHintedAsRequired": true,
         "hintName": "in Nestus's Dream"
     }
 ]

@@ -472,6 +472,8 @@ class AlundraWorld(World):
                 incoming=self._incoming_item_counts(),
                 progressive_items=self._settings.progressive_items,
                 split_boots_effects=self._settings.split_boots_effects,
+                shopsanity=self._settings.shopsanity,
+                dreamsanity=self._settings.dreamsanity,
             )
         except LogicError as error:
             raise RuntimeError(str(error)) from error

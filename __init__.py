@@ -41,6 +41,7 @@ from .data import (
     CRESTS,
     DEFEAT_MELZAS,
     classification_name_for,
+    disabled_option_name,
     priced_shelf_allows_item,
     GILDED_FALCON_ID,
     ITEM_ID_BASE,
@@ -222,6 +223,8 @@ class AlundraWorld(World):
                 settings = settings_from_slot_data(settings, slot_data)
             except LogicError as error:
                 raise OptionError(str(error)) from error
+        # After the slot data, so a tracker rebuild checks the options the seed used.
+        self._check_locations_enabled(settings)
         if settings.active_crests is None:
             settings = replace(settings, active_crests=choose_active_crests(self.random, settings.crest_count))
         try:
@@ -598,6 +601,20 @@ class AlundraWorld(World):
     def _check_non_progression_location(self, pretty: str) -> None:
         if pretty not in GAME_DATA.source_by_pretty_name:
             raise OptionError(f"Non-progression location '{pretty}' is not an Alundra location.")
+
+    def _check_locations_enabled(self, settings: LogicSettings) -> None:
+        for pretty, _item_name in settings.fixed_item_sources:
+            self._check_location_enabled("Fixed location", pretty, settings)
+        for pretty in settings.non_progression_locations:
+            self._check_location_enabled("Non-progression location", pretty, settings)
+
+    def _check_location_enabled(self, kind: str, pretty: str, settings: LogicSettings) -> None:
+        source = GAME_DATA.source_by_pretty_name.get(pretty)
+        if source is None:
+            return
+        option = disabled_option_name(source, settings.shopsanity, settings.dreamsanity)
+        if option is not None:
+            raise OptionError(f"{kind} '{pretty}' needs {option}, which is off.")
 
     def _settings_from_options(self, seed: int) -> LogicSettings:
         options = self.options

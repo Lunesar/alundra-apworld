@@ -100,6 +100,19 @@ def classification_name_for(name: str, progression: Collection[str]) -> str:
     return "useful"
 
 
+def disabled_option_name(
+    source: ItemSourceRecord, shopsanity: bool, dreamsanity: bool,
+) -> str | None:
+    # The option that leaves this source out of the seed, or None while it is in.
+    # A fixed item or a no-progression mark on a source that is left out names a
+    # location the seed does not have.
+    if source.shopsanity and not shopsanity:
+        return "ShopSanity"
+    if source.dreamsanity and not dreamsanity:
+        return "DreamSanity"
+    return None
+
+
 def priced_shelf_allows_item(source: ItemSourceRecord, item: ItemRecord) -> bool:
     # A shelf that charges gilder refuses an item with no gold value, and refuses
     # a gilder pickup. Other sources, including Merrick's falcon trades, are not

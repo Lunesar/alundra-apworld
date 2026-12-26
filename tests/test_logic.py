@@ -511,5 +511,31 @@ class B4StumpSplitTest(unittest.TestCase):
         self.assertIn(_B3_ELEVATED, explore(graph, full_inventory(graph)))
 
 
+# The Murgg chest in the Murgg woods, item 84, is past the vines, the bomb wall,
+# and the stump. Reaching it needs the Fire Wand, a Bomb, and the Flail.
+_A2_MURGG_CHEST = 84
+_A2_PAST_STUMP = "overworld_a2_behind_vines_bomb_and_flail"
+_LITERAL_ITEMS = LogicSettings(progressive_items=False)
+
+
+class A2MurggChestTest(unittest.TestCase):
+    def test_chest_is_past_the_vines_bomb_wall_and_stump(self) -> None:
+        self.assertEqual(GAME_DATA.source_by_id[_A2_MURGG_CHEST].node_id, _A2_PAST_STUMP)
+
+    def test_chest_needs_the_bomb_and_the_flail(self) -> None:
+        for settings, flail in ((_LITERAL_ITEMS, "Iron Flail"), (SPLIT, "Flail upgrade")):
+            with self.subTest(flail=flail):
+                graph = build_graph(GAME_DATA, settings)
+                self.assertIn(_A2_PAST_STUMP, explore(graph, full_inventory(graph)))
+
+                without_bomb = full_inventory(graph)
+                without_bomb["Bomb"] = 0
+                self.assertNotIn(_A2_PAST_STUMP, explore(graph, without_bomb))
+
+                without_flail = full_inventory(graph)
+                without_flail[flail] = 0
+                self.assertNotIn(_A2_PAST_STUMP, explore(graph, without_flail))
+
+
 if __name__ == "__main__":
     unittest.main()

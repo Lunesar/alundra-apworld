@@ -687,7 +687,7 @@
     {
         "id": 84,
         "name": "Overworld A2: Chest dropped by Murggs",
-        "nodeId": "overworld_a2",
+        "nodeId": "overworld_a2_behind_vines_bomb_and_flail",
         "address": "13F8FE",
         "vanillaItem": "Willow Bow",
         "eventCode": 611

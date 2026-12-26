@@ -344,6 +344,10 @@
         "hints": [],
         "graphPos": [18,-2]
     },
+    "overworld_e3_bottom_left_behind_bricks": {
+        "hints": [],
+        "graphPos": [19,-6]
+    },
     "overworld_e3_bottom_left_island": {
         "hints": [],
         "graphPos": [16,-4]
@@ -496,6 +500,14 @@
     "river_network": {
         "hints": [],
         "graphPos": [-18,-7]
+    },
+    "river_west": {
+        "hints": [],
+        "graphPos": [-22,-7]
+    },
+    "river_east": {
+        "hints": [],
+        "graphPos": [14,10]
     },
     "crest_ruby": {
         "graphPos": [-6,22]

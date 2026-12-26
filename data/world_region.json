@@ -198,6 +198,7 @@
         "nodeIds": [
             "overworld_e3",
             "overworld_e3_bottom_left",
+            "overworld_e3_bottom_left_behind_bricks",
             "overworld_e3_bottom_left_island",
             "overworld_e3_cape_cave",
             "overworld_e3_behind_cape_or_boots"
@@ -374,7 +375,9 @@
     {
         "name": "River network",
         "nodeIds": [
-            "river_network"
+            "river_network",
+            "river_west",
+            "river_east"
         ]
     },
     {

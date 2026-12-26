@@ -392,13 +392,14 @@ class A3LowerChestTest(unittest.TestCase):
         self.assertEqual(_edges(graph, _A3_LEFT, _A3_BEHIND_MERMAN), [])
         self.assertEqual(_edges(graph, "inoa", _A3_BEHIND_MERMAN), [])
 
-    def test_boots_alone_reach_the_lower_ground_and_not_the_chest(self) -> None:
+    def test_boots_alone_reach_the_lower_ground_and_the_chest(self) -> None:
         graph = build_graph(GAME_DATA, SPLIT)
-        # The river lands on the lower ground. That ground is below the chest.
+        # The river lands on the lower ground. river_west also leads up to
+        # overworld_a3_left, so the Merman Boots alone reach the ledge and chest 73.
         from_the_river = explore(graph, Counter({"Merman Boots": 1}))
         self.assertIn(_A3_BEHIND_MERMAN, from_the_river)
-        self.assertNotIn(_A3_LEDGE, from_the_river)
-        self.assertNotIn(_A3_LEFT, from_the_river)
+        self.assertIn(_A3_LEFT, from_the_river)
+        self.assertIn(_A3_LEDGE, from_the_river)
 
         # The climb does not need the boots. Reaching overworld_a3_left
         # reaches the ledge and the chest. The river edge still needs them.
@@ -535,6 +536,117 @@ class A2MurggChestTest(unittest.TestCase):
                 without_flail = full_inventory(graph)
                 without_flail[flail] = 0
                 self.assertNotIn(_A2_PAST_STUMP, explore(graph, without_flail))
+
+
+# river_west joins overworld_a4_middle to overworld_a3_left through the river,
+# so the Merman Boots reach the left ruins of A3 and A4 without the Fire Wand.
+# river_east joins D2, D3, the E3 island, the Underground Waterway, and the
+# pool below the cliffs. From it the Merman Boots reach Lurvy's shop and
+# return to Inoa.
+_RIVER_WEST = "river_west"
+_RIVER_EAST = "river_east"
+_A4_MIDDLE = "overworld_a4_middle"
+_A4_LEFT = "overworld_a4_left"
+_E3_BOTTOM_LEFT = "overworld_e3_bottom_left"
+_E3_BEHIND_BRICKS = "overworld_e3_bottom_left_behind_bricks"
+_E4 = "overworld_e4"
+_E4_BEHIND_MERMAN = "overworld_e4_behind_merman"
+_LURVY = "lurvy_shop_repeatable"
+_WATERWAY = "underground_waterway"
+_RIVER_SETTINGS = (
+    (LogicSettings(progressive_items=False), "Iron Flail"),
+    (SPLIT, "Flail upgrade"),
+)
+
+
+def _river_edges(graph: LogicGraph, nodes: set[str]) -> set[tuple[str, str, tuple[tuple[str, int], ...]]]:
+    return {
+        (edge.origin, edge.destination, edge.requirement.items)
+        for edge in graph.edges
+        if edge.origin in nodes or edge.destination in nodes
+    }
+
+
+class RiverWestTest(unittest.TestCase):
+    def test_west_river_edges(self) -> None:
+        boots = (("Merman Boots", 1),)
+        for settings, _flail in _RIVER_SETTINGS:
+            graph = build_graph(GAME_DATA, settings)
+            self.assertEqual(_river_edges(graph, {_RIVER_WEST}), {
+                (_A4_MIDDLE, _RIVER_WEST, boots),
+                (_A3_LEFT, _RIVER_WEST, boots),
+                (_RIVER_WEST, _A3_LEFT, boots),
+            })
+        region = GAME_DATA.nodes["river_network"].region_name
+        self.assertEqual(GAME_DATA.nodes[_RIVER_WEST].region_name, region)
+
+    def test_merman_boots_reach_the_left_ruins_without_the_fire_wand(self) -> None:
+        for settings, _flail in _RIVER_SETTINGS:
+            with self.subTest(progressive=settings.progressive_items):
+                graph = build_graph(GAME_DATA, settings)
+                boots_only = Counter({"Merman Boots": 1})
+                reached = explore(graph, boots_only)
+                self.assertIn(_A4_MIDDLE, reached)
+                self.assertIn(_RIVER_WEST, reached)
+                self.assertIn(_A3_LEFT, reached)
+                self.assertIn(_A4_LEFT, reached)
+
+                no_boots = full_inventory(graph)
+                no_boots["Merman Boots"] = 0
+                no_boots["Fire Wand"] = 0
+                reached = explore(graph, no_boots)
+                self.assertNotIn(_A3_LEFT, reached)
+                self.assertNotIn(_A4_LEFT, reached)
+
+
+class RiverEastTest(unittest.TestCase):
+    def test_east_river_edges(self) -> None:
+        boots = (("Merman Boots", 1),)
+        for settings, flail in _RIVER_SETTINGS:
+            graph = build_graph(GAME_DATA, settings)
+            self.assertEqual(_river_edges(graph, {_RIVER_EAST}), {
+                ("overworld_d2", _RIVER_EAST, boots),
+                (_RIVER_EAST, "overworld_d2", boots),
+                ("overworld_d3", _RIVER_EAST, boots),
+                ("overworld_e3_bottom_left_island", _RIVER_EAST, boots),
+                (_RIVER_EAST, "overworld_e3_bottom_left_island", boots),
+                (_WATERWAY, _RIVER_EAST, boots),
+                (_E3_BEHIND_BRICKS, _RIVER_EAST, boots),
+                (_RIVER_EAST, _E4_BEHIND_MERMAN, boots),
+                (_RIVER_EAST, _WATERWAY, (("Merman Boots", 1), ("Spring Bean", 1))),
+            })
+            self.assertEqual(_edges(graph, "overworld_d2", _WATERWAY), [])
+            self.assertEqual(_edges(graph, _WATERWAY, "overworld_d2"), [])
+        region = GAME_DATA.nodes["river_network"].region_name
+        self.assertEqual(GAME_DATA.nodes[_RIVER_EAST].region_name, region)
+
+    def test_bricks_node_sits_between_the_lower_desert_and_the_cliffs(self) -> None:
+        for settings, flail in _RIVER_SETTINGS:
+            graph = build_graph(GAME_DATA, settings)
+            self.assertEqual(_edges(graph, _E3_BOTTOM_LEFT, _E4), [])
+            self.assertEqual(_edges(graph, _E4, _E3_BOTTOM_LEFT), [])
+            self.assertEqual(_only(graph, _E3_BOTTOM_LEFT, _E3_BEHIND_BRICKS).requirement.items, ((flail, 1),))
+            self.assertEqual(_only(graph, _E3_BEHIND_BRICKS, _E3_BOTTOM_LEFT).requirement.items, ((flail, 1),))
+            self.assertEqual(_only(graph, _E3_BEHIND_BRICKS, _E4).requirement.items, ())
+            self.assertEqual(_only(graph, _E4, _E3_BEHIND_BRICKS).requirement.items, ())
+        self.assertEqual(
+            GAME_DATA.nodes[_E3_BEHIND_BRICKS].region_name,
+            GAME_DATA.nodes[_E3_BOTTOM_LEFT].region_name,
+        )
+
+    def test_merman_boots_reach_lurvys_shop_and_return_to_inoa(self) -> None:
+        for settings, _flail in _RIVER_SETTINGS:
+            with self.subTest(progressive=settings.progressive_items):
+                graph = build_graph(GAME_DATA, settings)
+                boots_only = Counter({"Merman Boots": 1})
+                reached = explore(graph, boots_only)
+                self.assertIn(_RIVER_EAST, reached)
+                self.assertIn(_LURVY, reached)
+                self.assertNotIn(_WATERWAY, reached)
+                self.assertIn("inoa", explore(graph, boots_only, _LURVY))
+
+                self.assertNotIn(_WATERWAY, explore(graph, boots_only, _RIVER_EAST))
+                self.assertIn(_WATERWAY, explore(graph, Counter({"Merman Boots": 1, "Spring Bean": 1}), _RIVER_EAST))
 
 
 if __name__ == "__main__":

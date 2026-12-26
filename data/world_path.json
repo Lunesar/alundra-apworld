@@ -167,8 +167,7 @@
     },
     {
         "fromId": "overworld_d3",
-        "toId": "overworld_e3_bottom_left_island",
-        "twoWay": true,
+        "toId": "river_east",
         "requiredItems": [
             "Merman Boots"
         ]
@@ -716,6 +715,21 @@
         ]
     },
     {
+        "fromId": "overworld_a4_middle",
+        "toId": "river_west",
+        "requiredItems": [
+            "Merman Boots"
+        ]
+    },
+    {
+        "fromId": "overworld_a3_left",
+        "toId": "river_west",
+        "twoWay": true,
+        "requiredItems": [
+            "Merman Boots"
+        ]
+    },
+    {
         "fromId": "overworld_a3_left_behind_merman",
         "toId": "inoa"
     },
@@ -907,11 +921,16 @@
 
     {
         "fromId": "overworld_e3_bottom_left",
-        "toId": "overworld_e4",
+        "toId": "overworld_e3_bottom_left_behind_bricks",
         "twoWay": true,
         "requiredItems": [
             "Iron Flail"
         ]
+    },
+    {
+        "fromId": "overworld_e3_bottom_left_behind_bricks",
+        "toId": "overworld_e4",
+        "twoWay": true
     },
 
     {
@@ -1040,6 +1059,14 @@
 
     {
         "fromId": "overworld_d2",
+        "toId": "river_east",
+        "twoWay": true,
+        "requiredItems": [
+            "Merman Boots"
+        ]
+    },
+    {
+        "fromId": "river_east",
         "toId": "underground_waterway",
         "requiredItems": [
             "Merman Boots",
@@ -1048,7 +1075,29 @@
     },
     {
         "fromId": "underground_waterway",
-        "toId": "overworld_d2",
+        "toId": "river_east",
+        "requiredItems": [
+            "Merman Boots"
+        ]
+    },
+    {
+        "fromId": "overworld_e3_bottom_left_island",
+        "toId": "river_east",
+        "twoWay": true,
+        "requiredItems": [
+            "Merman Boots"
+        ]
+    },
+    {
+        "fromId": "overworld_e3_bottom_left_behind_bricks",
+        "toId": "river_east",
+        "requiredItems": [
+            "Merman Boots"
+        ]
+    },
+    {
+        "fromId": "river_east",
+        "toId": "overworld_e4_behind_merman",
         "requiredItems": [
             "Merman Boots"
         ]

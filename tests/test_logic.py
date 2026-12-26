@@ -649,5 +649,38 @@ class RiverEastTest(unittest.TestCase):
                 self.assertIn(_WATERWAY, explore(graph, Counter({"Merman Boots": 1, "Spring Bean": 1}), _RIVER_EAST))
 
 
+# The Coastal Cave 2nd and 3rd key chests are past the Merman Boots water.
+# They are tracked vanilla checks in item_sources_unused.json, not shuffled.
+_COASTAL_FIRST_KEY = 297
+_COASTAL_SECOND_KEY = 298
+_COASTAL_THIRD_KEY = 299
+_COASTAL = "coastal_cave"
+_COASTAL_BEHIND_MERMAN = "coastal_cave_behind_merman"
+
+
+class CoastalCaveKeyChestTest(unittest.TestCase):
+    def test_second_and_third_key_chests_are_behind_the_merman(self) -> None:
+        checks = {source.id: source for source in GAME_DATA.vanilla_checks}
+        self.assertEqual(checks[_COASTAL_FIRST_KEY].node_id, _COASTAL)
+        self.assertEqual(checks[_COASTAL_SECOND_KEY].node_id, _COASTAL_BEHIND_MERMAN)
+        self.assertEqual(checks[_COASTAL_THIRD_KEY].node_id, _COASTAL_BEHIND_MERMAN)
+        self.assertEqual(checks[_COASTAL_SECOND_KEY].name, "Coastal Cave: Second key chest")
+        self.assertEqual(checks[_COASTAL_THIRD_KEY].name, "Coastal Cave: Third key chest")
+
+    def test_second_and_third_key_chests_need_the_merman_boots(self) -> None:
+        for settings in (_LITERAL_ITEMS, SPLIT):
+            with self.subTest(progressive=settings.progressive_items):
+                graph = build_graph(GAME_DATA, settings)
+                reached = explore(graph, full_inventory(graph))
+                self.assertIn(_COASTAL, reached)
+                self.assertIn(_COASTAL_BEHIND_MERMAN, reached)
+
+                without_boots = full_inventory(graph)
+                without_boots["Merman Boots"] = 0
+                reached_without_boots = explore(graph, without_boots)
+                self.assertIn(_COASTAL, reached_without_boots)
+                self.assertNotIn(_COASTAL_BEHIND_MERMAN, reached_without_boots)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -61,7 +61,7 @@
     {
         "id": 298,
         "name": "Coastal Cave: Second key chest",
-        "nodeId": "coastal_cave",
+        "nodeId": "coastal_cave_behind_merman",
         "address": "1192076",
         "vanillaItem": "Key",
         "eventCode": 301
@@ -69,7 +69,7 @@
     {
         "id": 299,
         "name": "Coastal Cave: Third key chest",
-        "nodeId": "coastal_cave",
+        "nodeId": "coastal_cave_behind_merman",
         "address": "11CE2FE",
         "vanillaItem": "Key",
         "eventCode": 304

@@ -185,7 +185,7 @@ class RestockingShopItems(Choice):
     default = 1
 
 
-class DreamSanity(Toggle):
+class Dreamsanity(Toggle):
     """Add the chests inside the eight dream and nightmare dungeons.
 
     Off is the default. Those chests stay out of the item pool. On adds 39
@@ -197,11 +197,11 @@ class DreamSanity(Toggle):
     an item that is inside a dream you cannot walk into. Leave this off until
     those warps exist.
     """
-    display_name = "Dream Sanity"
+    display_name = "Dreamsanity"
     default = 0
 
 
-class ShopSanity(Toggle):
+class Shopsanity(Toggle):
     """Put a one-time purchase in front of every restocking shelf at Naomi's and Lurvy's.
 
     Off is the default. Those shelves restock from the first visit, and they
@@ -212,7 +212,7 @@ class ShopSanity(Toggle):
     as they are. The unique shelves can hold any item, including another
     slot's. You cannot buy that unique item again.
     """
-    display_name = "Shop Sanity"
+    display_name = "Shopsanity"
     default = 0
 
 
@@ -222,7 +222,7 @@ class ShopHints(Choice):
     Next is the default. With control inside Naomi's, Lurvy's, or Merrick's,
     the room learns every check on the counter. That is Naomi's Item #4,
     Lurvy's Item #5 until it is bought and then its replacement, or Merrick's
-    lowest remaining falcon trade. Shop Sanity adds Naomi's Items #1-#3 and
+    lowest remaining falcon trade. Shopsanity adds Naomi's Items #1-#3 and
     Lurvy's Items #1-#4 to that counter, and Next reports all of them that
     are still for sale.
 
@@ -267,8 +267,8 @@ class AlundraOptions(PerGameCommonOptions):
     fixed_item_sources: FixedItemSources
     item_sources_without_progression: ItemSourcesWithoutProgression
     restocking_shop_items: RestockingShopItems
-    shopsanity: ShopSanity
-    dreamsanity: DreamSanity
+    shopsanity: Shopsanity
+    dreamsanity: Dreamsanity
     shop_hints: ShopHints
     hint_lurvy_repair: HintLurvyRepair
     gameplay_shoulder_equipment: GameplayShoulderEquipment
@@ -283,8 +283,8 @@ option_groups = [
         FixedItemSources,
         ItemSourcesWithoutProgression,
         RestockingShopItems,
-        ShopSanity,
-        DreamSanity,
+        Shopsanity,
+        Dreamsanity,
     ]),
     OptionGroup("Client", [
         ShopHints,

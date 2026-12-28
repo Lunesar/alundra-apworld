@@ -440,7 +440,7 @@ def build_item_pool(
 ) -> list[str]:
     # Item names to submit to the multiworld pool, not counting locked locations.
     # The length is the number of item sources minus locked placements. Extra copies,
-    # from Shop Sanity, Dream Sanity, or a lower crest count, are a filler mix.
+    # from Shopsanity, Dreamsanity, or a lower crest count, are a filler mix.
     # rng chooses that mix. Without one, the mix follows settings.seed, so the
     # same settings give the same pool.
     # A locked restocking shelf is not an open location and does not take its item

@@ -18,9 +18,9 @@ Crests past the crest count are already on their pedestals.
 
 Chests, one-time shop purchases, and Merrick's trades are checks. The client reports a check once you have control.
 
-Shop Sanity, off by default, puts a unique one-time purchase in front of every restocking shelf at Naomi's and Lurvy's. That is Naomi's Items #1-#3 and Lurvy's Items #1-#4. Buying one replaces that shelf with the restocking item Restocking Shop Items already placed. Naomi's Item #4, Lurvy's Item #5 chain, the Silver Armor display, the armor repair, and Merrick stay as they are. The unique shelves can hold any item, including another slot's.
+Shopsanity, off by default, puts a unique one-time purchase in front of every restocking shelf at Naomi's and Lurvy's. That is Naomi's Items #1-#3 and Lurvy's Items #1-#4. Buying one replaces that shelf with the restocking item Restocking Shop Items already placed. Naomi's Item #4, Lurvy's Item #5 chain, the Silver Armor display, the armor repair, and Merrick stay as they are. The unique shelves can hold any item, including another slot's.
 
-Dream Sanity, off by default, adds 39 chests in the dream and nightmare dungeons and watches 12 vanilla dream keys. Those keys stay Key and are not shuffled. The dreams cannot be entered yet. Entrances and exits are not patched. Turning it on places checks the logic can reach, and a seed can require an item inside a dream you cannot walk into. Leave it off until those warps exist.
+Dreamsanity, off by default, adds 39 chests in the dream and nightmare dungeons and watches 12 vanilla dream keys. Those keys stay Key and are not shuffled. The dreams cannot be entered yet. Entrances and exits are not patched. Turning it on places checks the logic can reach, and a seed can require an item inside a dream you cannot walk into. Leave it off until those warps exist.
 
 Dungeon keys stay in their vanilla chests, including the Elevator Key. Those chests are checks. They are not randomized, they are not in logic, and they are not hinted.
 
@@ -30,7 +30,7 @@ Archipelago leaves the following out of the check list. Each one still receives 
 
 NPC hints are written into the dialogue when the disc is patched. Those lines are not sent to the room.
 
-Entering Naomi's shop, Lurvy's shop, or Merrick's shop reports that shop's checks. Shop Hints chooses how many. Next, the default, reports every check on the counter. That is Naomi's Item #4, Lurvy's Item #5 until it is bought and then its replacement, or Merrick's lowest remaining trade. Shop Sanity adds Naomi's Items #1-#3 and Lurvy's Items #1-#4 to that counter. All also reports checks the shop still has that are not on the counter yet: Lurvy's Life Vessel replacement and Merrick's later trades. Shelves that restock are not checks, and Lurvy's armor repair is not reported from the doorway. Jumping down his chimney reports that repair. Hint Lurvy's Repair turns the chimney report off. Handing over the Broken Armor is still the check. A check you have already found is not reported again. This does not spend hint points.
+Entering Naomi's shop, Lurvy's shop, or Merrick's shop reports that shop's checks. Shop Hints chooses how many. Next, the default, reports every check on the counter. That is Naomi's Item #4, Lurvy's Item #5 until it is bought and then its replacement, or Merrick's lowest remaining trade. Shopsanity adds Naomi's Items #1-#3 and Lurvy's Items #1-#4 to that counter. All also reports checks the shop still has that are not on the counter yet: Lurvy's Life Vessel replacement and Merrick's later trades. Shelves that restock are not checks, and Lurvy's armor repair is not reported from the doorway. Jumping down his chimney reports that repair. Hint Lurvy's Repair turns the chimney report off. Handing over the Broken Armor is still the check. A check you have already found is not reported again. This does not spend hint points.
 
 The signs outside Slime Smash, Hit Your Mark, and Wheel of Fortune name that game's two prizes. Reading a sign reports those two checks, the chest and then the second reward. A prize you have already found is left out. This does not spend hint points.
 
@@ -38,7 +38,7 @@ Another player's item is shown as "player - item". The player name is kept to 16
 
 ## Shop prices for another player's item
 
-Naomi's Item #4, Lurvy's Item #5, the Life Vessel that replaces Lurvy's Item #5, and Shop Sanity's unique shelves can sell another player's item. The price follows how early that shelf can be reached, and whether the item is progression, useful, filler, or a trap. Sphere 1 is the first set of checks reachable at the start, the same numbering as the room's sphere tracker.
+Naomi's Item #4, Lurvy's Item #5, the Life Vessel that replaces Lurvy's Item #5, and Shopsanity's unique shelves can sell another player's item. The price follows how early that shelf can be reached, and whether the item is progression, useful, filler, or a trap. Sphere 1 is the first set of checks reachable at the start, the same numbering as the room's sphere tracker.
 
 | Item | Price |
 | --- | --- |

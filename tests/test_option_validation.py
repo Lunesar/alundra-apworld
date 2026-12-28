@@ -37,7 +37,7 @@ class DisabledOptionNameTests(unittest.TestCase):
             source = _source(source_id)
             for shopsanity in (False, True):
                 self.assertEqual(
-                    disabled_option_name(source, shopsanity, False), "DreamSanity",
+                    disabled_option_name(source, shopsanity, False), "Dreamsanity",
                     (source.pretty_name, shopsanity),
                 )
                 self.assertIsNone(disabled_option_name(source, shopsanity, True), source.pretty_name)
@@ -45,7 +45,7 @@ class DisabledOptionNameTests(unittest.TestCase):
     def test_dream_keys_need_dreamsanity(self) -> None:
         for source_id in range(353, 365):
             source = _source(source_id)
-            self.assertEqual(disabled_option_name(source, True, False), "DreamSanity", source.pretty_name)
+            self.assertEqual(disabled_option_name(source, True, False), "Dreamsanity", source.pretty_name)
             self.assertIsNone(disabled_option_name(source, False, True), source.pretty_name)
 
     def test_unique_shelves_need_shopsanity(self) -> None:
@@ -53,7 +53,7 @@ class DisabledOptionNameTests(unittest.TestCase):
             source = _source(source_id)
             for dreamsanity in (False, True):
                 self.assertEqual(
-                    disabled_option_name(source, False, dreamsanity), "ShopSanity",
+                    disabled_option_name(source, False, dreamsanity), "Shopsanity",
                     (source.pretty_name, dreamsanity),
                 )
                 self.assertIsNone(disabled_option_name(source, True, dreamsanity), source.pretty_name)

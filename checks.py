@@ -159,7 +159,7 @@ SHOP_CHECK_GROUPS: dict[int, tuple[tuple[int, ...], ...]] = {
     MAP_MERRICK_SHOP: tuple((location_id,) for location_id in range(254, 262)),
 }
 
-SHOP_SANITY_CHECK_GROUPS: dict[int, tuple[tuple[int, ...], ...]] = {
+SHOPSANITY_CHECK_GROUPS: dict[int, tuple[tuple[int, ...], ...]] = {
     MAP_LURVY_SHOP: ((368, 369, 370, 371, 266), (267,)),
     MAP_NAOMI_SHOP: ((365, 366, 367, 273),),
     MAP_MERRICK_SHOP: SHOP_CHECK_GROUPS[MAP_MERRICK_SHOP],
@@ -187,7 +187,7 @@ def shop_hint_locations(
     another purchase. ``next`` returns every remaining check on the counter.
     A flag byte outside ``flag_bytes`` returns nothing.
     """
-    groups = (SHOP_SANITY_CHECK_GROUPS if shopsanity else SHOP_CHECK_GROUPS).get(loaded_map)
+    groups = (SHOPSANITY_CHECK_GROUPS if shopsanity else SHOP_CHECK_GROUPS).get(loaded_map)
     if groups is None:
         return []
     report_all = mode != SHOP_HINT_NEXT

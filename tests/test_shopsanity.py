@@ -1,4 +1,4 @@
-# Shop Sanity on vs off. Runs without an Archipelago install.
+# Shopsanity on vs off. Runs without an Archipelago install.
 
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def _placements(shopsanity: bool) -> dict[int, int]:
     }
 
 
-class ShopSanityOffTests(unittest.TestCase):
+class ShopsanityOffTests(unittest.TestCase):
     def test_unique_shelves_are_not_fillable(self) -> None:
         fillable = {source.id for source in fillable_sources(GAME_DATA, False)}
         self.assertTrue(set(UNIQUE_IDS).isdisjoint(fillable))
@@ -81,7 +81,7 @@ class ShopSanityOffTests(unittest.TestCase):
             [*REQUIRED_STARTING_ITEMS, "Iron Flail"],
             player="YourName",
         )
-        self.assertFalse(document["gameSettings"]["shopSanity"])
+        self.assertFalse(document["gameSettings"]["shopsanity"])
         self.assertEqual(document["gameSettings"]["startingGold"], 9999)
         self.assertIn("Iron Flail", document["randomizerSettings"]["startingInventory"])
         for location_id in UNIQUE_IDS:
@@ -95,7 +95,7 @@ class ShopSanityOffTests(unittest.TestCase):
         self.assertEqual(shop_hint_locations(MAP_LURVY_SHOP, SHOP_HINT_ALL, clear, 0), [266, 267])
 
 
-class ShopSanityOnTests(unittest.TestCase):
+class ShopsanityOnTests(unittest.TestCase):
     def test_unique_shelves_are_one_time_checks(self) -> None:
         sources = shopsanity_sources(GAME_DATA)
         self.assertEqual([source.id for source in sources], list(UNIQUE_IDS))
@@ -123,7 +123,7 @@ class ShopSanityOnTests(unittest.TestCase):
             [*REQUIRED_STARTING_ITEMS, "Iron Flail"],
             player="YourName",
         )
-        self.assertTrue(document["gameSettings"]["shopSanity"])
+        self.assertTrue(document["gameSettings"]["shopsanity"])
         self.assertEqual(document["gameSettings"]["startingGold"], 9999)
         self.assertIn("Iron Flail", document["randomizerSettings"]["startingInventory"])
         for location_id in UNIQUE_IDS:

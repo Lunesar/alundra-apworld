@@ -281,7 +281,7 @@ class ClassificationTests(unittest.TestCase):
 class ShopRuleTests(unittest.TestCase):
     def test_no_gilder_item_is_allowed_on_a_shelf_that_charges_gilder(self) -> None:
         priced = [source for source in GAME_DATA.sources if source.has_price]
-        # 11 shelves without Shop Sanity, plus its 7 unique shelves.
+        # 11 shelves without Shopsanity, plus its 7 unique shelves.
         self.assertEqual(len(priced), 18)
         self.assertEqual(sum(1 for source in priced if source.shopsanity), 7)
         self.assertEqual(sum(1 for source in priced if source.forbid_precious), 8)

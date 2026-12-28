@@ -1,4 +1,4 @@
-# Dream Sanity on vs off. Runs without an Archipelago install.
+# Dreamsanity on vs off. Runs without an Archipelago install.
 
 from __future__ import annotations
 
@@ -119,7 +119,7 @@ def _option_default(class_name: str) -> object:
     raise AssertionError(f"{class_name} has no default in options.py")
 
 
-class DreamSanityDataTests(unittest.TestCase):
+class DreamsanityDataTests(unittest.TestCase):
     def test_dream_chests_are_39_sources_in_the_eight_dream_nodes(self) -> None:
         chests = _dream_chests()
         self.assertEqual([source.id for source in chests], list(DREAM_CHEST_IDS))
@@ -159,10 +159,10 @@ class DreamSanityDataTests(unittest.TestCase):
         self.assertEqual(len([name for name in regions if "Dream" in name or "Nightmare" in name]), 8)
 
 
-class DreamSanityOptionTests(unittest.TestCase):
+class DreamsanityOptionTests(unittest.TestCase):
     def test_defaults_off(self) -> None:
         self.assertFalse(LogicSettings().dreamsanity)
-        self.assertEqual(_option_default("DreamSanity"), 0)
+        self.assertEqual(_option_default("Dreamsanity"), 0)
 
     def test_slot_data_sets_dreamsanity_and_a_missing_key_keeps_it(self) -> None:
         self.assertTrue(settings_from_slot_data(LogicSettings(), {"dreamsanity": True}).dreamsanity)
@@ -174,7 +174,7 @@ class DreamSanityOptionTests(unittest.TestCase):
         self.assertFalse(settings_from_slot_data(LogicSettings(), {"shopsanity": True}).dreamsanity)
 
 
-class DreamSanityFillTests(unittest.TestCase):
+class DreamsanityFillTests(unittest.TestCase):
     def test_fillable_sources_follow_each_option_on_its_own(self) -> None:
         everything = {source.id for source in GAME_DATA.sources}
         for shopsanity, dreamsanity in itertools.product((False, True), repeat=2):
@@ -184,7 +184,7 @@ class DreamSanityFillTests(unittest.TestCase):
                 self.assertEqual(set(UNIQUE_SHELF_IDS) <= fillable, shopsanity)
                 expected = len(everything) - (0 if shopsanity else 7) - (0 if dreamsanity else 39)
                 self.assertEqual(len(fillable), expected)
-                # Toggling Dream Sanity changes nothing outside the dream chests.
+                # Toggling Dreamsanity changes nothing outside the dream chests.
                 self.assertEqual(
                     fillable - set(DREAM_CHEST_IDS),
                     {source.id for source in fillable_sources(GAME_DATA, shopsanity, False)}
@@ -199,8 +199,8 @@ class DreamSanityFillTests(unittest.TestCase):
                     LogicSettings(shopsanity=shopsanity, dreamsanity=dreamsanity),
                     _placements(shopsanity, dreamsanity),
                 )
-                self.assertIs(document["gameSettings"]["dreamSanity"], dreamsanity)
-                self.assertIs(document["gameSettings"]["shopSanity"], shopsanity)
+                self.assertIs(document["gameSettings"]["dreamsanity"], dreamsanity)
+                self.assertIs(document["gameSettings"]["shopsanity"], shopsanity)
                 placed = {int(location_id) for location_id in document["placements"]}
                 self.assertEqual(set(DREAM_CHEST_IDS) <= placed, dreamsanity)
                 self.assertEqual(set(UNIQUE_SHELF_IDS) <= placed, shopsanity)
@@ -238,7 +238,7 @@ class DreamSanityFillTests(unittest.TestCase):
                 )
 
 
-class DreamSanityLogicTests(unittest.TestCase):
+class DreamsanityLogicTests(unittest.TestCase):
     def test_each_dream_opens_with_its_gate_items(self) -> None:
         # Named tiers, so the gate items are the ones world_path.json lists.
         graph = build_graph(GAME_DATA, LogicSettings(dreamsanity=True, progressive_items=False))
@@ -345,7 +345,7 @@ def _place_progression(settings: LogicSettings, seed: int) -> tuple[object, dict
     return graph, placements
 
 
-class DreamSanityHintTests(unittest.TestCase):
+class DreamsanityHintTests(unittest.TestCase):
     def _area_hints(self, dreamsanity: bool) -> tuple[list[str], list[int]]:
         settings = LogicSettings(dreamsanity=dreamsanity)
         texts: list[str] = []
@@ -363,13 +363,13 @@ class DreamSanityHintTests(unittest.TestCase):
                     registered.append(hint.check.location)
         return texts, registered
 
-    def test_dream_areas_are_hinted_when_dream_sanity_is_on(self) -> None:
+    def test_dream_areas_are_hinted_when_dreamsanity_is_on(self) -> None:
         texts, registered = self._area_hints(True)
         self.assertTrue([text for text in texts if "Dream" in text or "Nightmare" in text])
         self.assertTrue(set(DREAM_CHEST_IDS).intersection(registered))
         self.assertTrue(set(DREAM_KEY_IDS).isdisjoint(registered))
 
-    def test_dream_areas_are_not_hinted_when_dream_sanity_is_off(self) -> None:
+    def test_dream_areas_are_not_hinted_when_dreamsanity_is_off(self) -> None:
         texts, registered = self._area_hints(False)
         self.assertFalse([text for text in texts if "Dream" in text or "Nightmare" in text])
         self.assertTrue(set(DREAM_CHEST_IDS).isdisjoint(registered))

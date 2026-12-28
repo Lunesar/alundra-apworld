@@ -162,7 +162,7 @@ def roll_hints(
     rng.shuffle(speakers)
 
     # Checks an option leaves out of the seed, such as the dream chests, are not
-    # in the region, so a dream is not hinted as an area while Dream Sanity is off.
+    # in the region, so a dream is not hinted as an area while Dreamsanity is off.
     enabled_ids = {
         source.id
         for source in fillable_sources(game_data, shopsanity, dreamsanity)

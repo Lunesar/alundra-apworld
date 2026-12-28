@@ -219,8 +219,8 @@ _GAME_SETTING_KEYS = (
     "startingMana",
     "startingGold",
     "gameplayShoulderEquipment",
-    "shopSanity",
-    "dreamSanity",
+    "shopsanity",
+    "dreamsanity",
 )
 
 
@@ -466,8 +466,8 @@ def _game_settings(settings: LogicSettings) -> dict:
         "startingMana": settings.starting_mana,
         "startingGold": settings.starting_gold,
         "gameplayShoulderEquipment": settings.gameplay_shoulder_equipment,
-        "shopSanity": settings.shopsanity,
-        "dreamSanity": settings.dreamsanity,
+        "shopsanity": settings.shopsanity,
+        "dreamsanity": settings.dreamsanity,
     }
     if set(game_settings) != set(_GAME_SETTING_KEYS):
         raise PlacementError("gameSettings keys drifted from the randomizer reader.")

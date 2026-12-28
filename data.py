@@ -66,7 +66,7 @@ HEALING_ITEMS: tuple[str, ...] = (
 )
 
 # The four gilder pickups. They have no gold value, so no shelf that charges
-# gilder sells one: Naomi's and Lurvy's one-time shelves, the Shop Sanity
+# gilder sells one: Naomi's and Lurvy's one-time shelves, the Shopsanity
 # unique shelves, and the shelves that restock. Merrick trades for Gilded
 # Falcons, not gilder, and may still hold one.
 GILDER_ITEMS: tuple[str, ...] = (
@@ -107,9 +107,9 @@ def disabled_option_name(
     # A fixed item or a no-progression mark on a source that is left out names a
     # location the seed does not have.
     if source.shopsanity and not shopsanity:
-        return "ShopSanity"
+        return "Shopsanity"
     if source.dreamsanity and not dreamsanity:
-        return "DreamSanity"
+        return "Dreamsanity"
     return None
 
 
@@ -675,8 +675,8 @@ def shopsanity_sources(game_data: GameData) -> tuple[ItemSourceRecord, ...]:
 def fillable_sources(
     game_data: GameData, shopsanity: bool, dreamsanity: bool = False,
 ) -> tuple[ItemSourceRecord, ...]:
-    # Shop Sanity shelves and Dream Sanity chests are item sources only while
-    # that option is on. Dream Sanity defaults off so a shops-only caller
+    # Shopsanity shelves and Dreamsanity chests are item sources only while
+    # that option is on. Dreamsanity defaults off so a shops-only caller
     # still leaves the dream chests out.
     return tuple(
         source for source in game_data.sources

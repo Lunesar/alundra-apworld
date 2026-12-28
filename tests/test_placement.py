@@ -80,7 +80,7 @@ class PlacementTests(unittest.TestCase):
         self.assertEqual(document["player"], "YourName")
         self.assertTrue(all(isinstance(value, int) for value in document["placements"].values()))
         self.assertTrue(document["gameSettings"]["gameplayShoulderEquipment"])
-        self.assertFalse(document["gameSettings"]["shopSanity"])
+        self.assertFalse(document["gameSettings"]["shopsanity"])
         self.assertEqual(
             sum(document["randomizerSettings"]["itemsDistribution"].values()),
             len(fillable_sources(GAME_DATA, False)),
@@ -100,7 +100,7 @@ class PlacementTests(unittest.TestCase):
             list(REQUIRED_STARTING_ITEMS),
             player="YourName",
         )
-        self.assertTrue(document["gameSettings"]["shopSanity"])
+        self.assertTrue(document["gameSettings"]["shopsanity"])
         self.assertIn("365", document["placements"])
         self.assertIn("371", document["placements"])
         self.assertNotIn("314", document["placements"])
@@ -292,7 +292,7 @@ class PlacementTests(unittest.TestCase):
             )
         }
         # Naomi's Item #4, Lurvy's Item #5, the Life Vessel that replaces it,
-        # and Shop Sanity's seven unique shelves.
+        # and Shopsanity's seven unique shelves.
         self.assertEqual(priced, {266, 267, 273, 365, 366, 367, 368, 369, 370, 371})
 
         placements = _native_placements()

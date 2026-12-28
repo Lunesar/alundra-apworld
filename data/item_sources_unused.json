@@ -202,7 +202,7 @@
         "eventCode": 1288
     },
     {
-        "id": 355,
+        "id": 353,
         "name": "Bonaire's Dream: First key chest on cliff across the gap",
         "nodeId": "bonaires_dream",
         "address": "A4BD9E",
@@ -211,7 +211,7 @@
         "dreamsanity": true
     },
     {
-        "id": 356,
+        "id": 354,
         "name": "Bonaire's Dream: Second key chest falling after killing 4 Pukus in cave",
         "nodeId": "bonaires_dream",
         "address": "A8C63A",
@@ -220,7 +220,7 @@
         "dreamsanity": true
     },
     {
-        "id": 357,
+        "id": 355,
         "name": "Bonaire's Dream: Third key chest on ledge right of the blue block",
         "nodeId": "bonaires_dream",
         "address": "A8C676",
@@ -229,7 +229,7 @@
         "dreamsanity": true
     },
     {
-        "id": 358,
+        "id": 356,
         "name": "Kline's Nightmare: East Tower Key chest in southeast corner of top floor",
         "nodeId": "klines_nightmare",
         "address": "1DE454A",
@@ -238,7 +238,7 @@
         "dreamsanity": true
     },
     {
-        "id": 359,
+        "id": 357,
         "name": "Kline's Nightmare: Center Tower Key chest in middle of large staircase room",
         "nodeId": "klines_nightmare",
         "address": "1D6CD5E",
@@ -247,7 +247,7 @@
         "dreamsanity": true
     },
     {
-        "id": 360,
+        "id": 358,
         "name": "Kline's Nightmare: West Tower Key chest reached by falling from above",
         "nodeId": "klines_nightmare",
         "address": "1DE45AE",
@@ -256,8 +256,8 @@
         "dreamsanity": true
     },
     {
-        "id": 361,
-        "name": "Elene's Dream: Key chest on high ledge in first room reached with barrel",
+        "id": 359,
+        "name": "Elene's Dream: Key chest on high ledge in first room",
         "nodeId": "elenes_dream",
         "address": "D1D102",
         "vanillaItem": "Key",
@@ -265,8 +265,8 @@
         "dreamsanity": true
     },
     {
-        "id": 362,
-        "name": "Elene's Dream: Purple Crystal Key chest on left high column past wooden bridge",
+        "id": 360,
+        "name": "Elene's Dream: Water key chest in water and sand passageway",
         "nodeId": "elenes_dream",
         "address": "BD38AA",
         "vanillaItem": "Key",
@@ -274,8 +274,8 @@
         "dreamsanity": true
     },
     {
-        "id": 363,
-        "name": "Elene's Dream: Key chest beside the west herb in the crystal hall",
+        "id": 361,
+        "name": "Elene's Dream: Ice key chest in ice and fire passageway",
         "nodeId": "elenes_dream",
         "address": "BD36B6",
         "vanillaItem": "Key",
@@ -283,8 +283,8 @@
         "dreamsanity": true
     },
     {
-        "id": 364,
-        "name": "Elene's Dream: Key chest beside the east herb in the crystal hall",
+        "id": 362,
+        "name": "Elene's Dream: Fire key chest in fire and water passageway",
         "nodeId": "elenes_dream",
         "address": "BD3756",
         "vanillaItem": "Key",
@@ -292,8 +292,8 @@
         "dreamsanity": true
     },
     {
-        "id": 365,
-        "name": "Elene's Dream: Key chest on the ledge after the waterfall maze",
+        "id": 363,
+        "name": "Elene's Dream: Sand key chest in sand and ice passageway",
         "nodeId": "elenes_dream",
         "address": "D1D26A",
         "vanillaItem": "Key",
@@ -301,7 +301,7 @@
         "dreamsanity": true
     },
     {
-        "id": 366,
+        "id": 364,
         "name": "Nestus's Dream: Key chest appearing after lighting 4 torches in order",
         "nodeId": "nestuss_dream",
         "address": "1A39B7A",

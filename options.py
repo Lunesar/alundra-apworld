@@ -30,7 +30,7 @@ class ProgressiveItems(Toggle):
 class SplitBootsEffects(Toggle):
     """Each pair of boots grants only its own effect.
 
-    Turn this off, with Progressive Items on, to fold boots into Boots upgrade.
+    Turn this off, with Progressive Items on, converts boots into Boots Upgrades.
     """
     display_name = "Split Boots Effects"
     default = 1
@@ -188,7 +188,7 @@ class RestockingShopItems(Choice):
 class DreamSanity(Toggle):
     """Add the chests inside the eight dream and nightmare dungeons.
 
-    Off is the default. Those chests stay out of the item pool. On adds 41
+    Off is the default. Those chests stay out of the item pool. On adds 39
     chests and watches the 12 vanilla dream keys. The keys stay Key. They are
     checks, and they are not shuffled.
 

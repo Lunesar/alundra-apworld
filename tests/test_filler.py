@@ -89,7 +89,7 @@ class FillerMixTests(unittest.TestCase):
         off = Counter(build_item_pool(GAME_DATA, _full_variety(LogicSettings())))
         on = Counter(build_item_pool(GAME_DATA, _full_variety(LogicSettings(dreamsanity=True))))
         added = on - off
-        self.assertEqual(sum(added.values()), 41)
+        self.assertEqual(sum(added.values()), 39)
         self.assertTrue(set(added) <= _FILLER, added)
         seen: set[str] = set()
         for seed in range(30):

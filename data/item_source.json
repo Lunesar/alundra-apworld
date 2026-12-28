@@ -2727,7 +2727,7 @@
     },
     {
         "id": 336,
-        "name": "Elene's Dream: Chest below northwest arrow block",
+        "name": "Elene's Dream: Chest below arrow block",
         "nodeId": "elenes_dream",
         "address": "D67142",
         "vanillaItem": "Strength Elixyr",
@@ -2736,7 +2736,7 @@
     },
     {
         "id": 337,
-        "name": "Elene's Dream: Chest on south ledge of lava pool room with Meia",
+        "name": "Elene's Dream: Left chest in jump off Meia area",
         "nodeId": "elenes_dream",
         "address": "D6725A",
         "vanillaItem": "Herbs",
@@ -2745,7 +2745,7 @@
     },
     {
         "id": 338,
-        "name": "Elene's Dream: Chest on high right wall of lava pool room with Meia",
+        "name": "Elene's Dream: Right chest in jump off Meia area",
         "nodeId": "elenes_dream",
         "address": "D6726E",
         "vanillaItem": "Herbs",
@@ -2754,7 +2754,7 @@
     },
     {
         "id": 339,
-        "name": "Elene's Dream: Chest west of the waterfalls",
+        "name": "Elene's Dream: Left chest in waterfalls",
         "nodeId": "elenes_dream",
         "address": "D1D1A2",
         "vanillaItem": "Herbs",
@@ -2763,7 +2763,7 @@
     },
     {
         "id": 340,
-        "name": "Elene's Dream: Chest in hidden path under the waterfalls",
+        "name": "Elene's Dream: Right chest in waterfalls",
         "nodeId": "elenes_dream",
         "address": "D1D1B6",
         "vanillaItem": "Herbs",
@@ -2772,7 +2772,7 @@
     },
     {
         "id": 341,
-        "name": "Elene's Dream: Chest on ledge east of the hidden-path pool",
+        "name": "Elene's Dream: Chest on ledge right of waterfalls",
         "nodeId": "elenes_dream",
         "address": "D1D1CA",
         "vanillaItem": "Herbs",
@@ -2781,7 +2781,7 @@
     },
     {
         "id": 342,
-        "name": "Elene's Dream: Chest on ledge north of lever in hidden path",
+        "name": "Elene's Dream: Chest on ledge left of waterfalls",
         "nodeId": "elenes_dream",
         "address": "D1D1DE",
         "vanillaItem": "Gilded Falcon",
@@ -2790,7 +2790,7 @@
     },
     {
         "id": 343,
-        "name": "Elene's Dream: Chest in Purple Crystal ice area",
+        "name": "Elene's Dream: Chest in ice area",
         "nodeId": "elenes_dream",
         "address": "C562DE",
         "vanillaItem": "Life Vessel",
@@ -2799,7 +2799,7 @@
     },
     {
         "id": 344,
-        "name": "Elene's Dream: Chest on right high column past wooden bridge (Purple Crystal)",
+        "name": "Elene's Dream: Left chest in water and sand passageway",
         "nodeId": "elenes_dream",
         "address": "BD3896",
         "vanillaItem": "Herbs",
@@ -2808,7 +2808,7 @@
     },
     {
         "id": 345,
-        "name": "Elene's Dream: Chest at top of Blue Crystal area",
+        "name": "Elene's Dream: Left chest in fire area with bricks",
         "nodeId": "elenes_dream",
         "address": "CD8916",
         "vanillaItem": "Herbs",
@@ -2817,7 +2817,7 @@
     },
     {
         "id": 346,
-        "name": "Elene's Dream: Second chest at the top of the Blue Crystal area",
+        "name": "Elene's Dream: Right chest in fire area with bricks",
         "nodeId": "elenes_dream",
         "address": "CD892A",
         "vanillaItem": "Herbs",
@@ -2826,7 +2826,7 @@
     },
     {
         "id": 347,
-        "name": "Elene's Dream: Left chest on raised platform in sand room (Gold Crystal)",
+        "name": "Elene's Dream: Left chest on raised platform in sand room",
         "nodeId": "elenes_dream",
         "address": "C95D1E",
         "vanillaItem": "Herbs",
@@ -2835,7 +2835,7 @@
     },
     {
         "id": 348,
-        "name": "Elene's Dream: Right chest on raised platform in sand room (Gold Crystal)",
+        "name": "Elene's Dream: Right chest on raised platform in sand room",
         "nodeId": "elenes_dream",
         "address": "C95D32",
         "vanillaItem": "30 Gilder",
@@ -2844,25 +2844,7 @@
     },
     {
         "id": 349,
-        "name": "Elene's Dream: Right chest on column reached by jumping off Meia's head (fire area)",
-        "nodeId": "elenes_dream",
-        "address": "D67246",
-        "vanillaItem": "Herbs",
-        "eventCode": 1797,
-        "dreamsanity": true
-    },
-    {
-        "id": 350,
-        "name": "Elene's Dream: Left chest on column reached by jumping off Meia's head (fire area)",
-        "nodeId": "elenes_dream",
-        "address": "D67232",
-        "vanillaItem": "Herbs",
-        "eventCode": 1064,
-        "dreamsanity": true
-    },
-    {
-        "id": 351,
-        "name": "Elene's Dream: Chest beside the west key in the crystal hall",
+        "name": "Elene's Dream: Right chest in ice and fire passageway",
         "nodeId": "elenes_dream",
         "address": "BD36CA",
         "vanillaItem": "Herbs",
@@ -2870,8 +2852,8 @@
         "dreamsanity": true
     },
     {
-        "id": 352,
-        "name": "Elene's Dream: Chest beside the east key in the crystal hall",
+        "id": 350,
+        "name": "Elene's Dream: Right chest in fire and water passageway",
         "nodeId": "elenes_dream",
         "address": "BD376A",
         "vanillaItem": "Herbs",
@@ -2879,7 +2861,7 @@
         "dreamsanity": true
     },
     {
-        "id": 353,
+        "id": 351,
         "name": "Nestus's Dream: Right Chest in statue room before boss",
         "nodeId": "nestuss_dream",
         "address": "1A004D6",
@@ -2888,7 +2870,7 @@
         "dreamsanity": true
     },
     {
-        "id": 354,
+        "id": 352,
         "name": "Nestus's Dream: Left Chest in statue room before boss",
         "nodeId": "nestuss_dream",
         "address": "1A004C2",
@@ -2897,7 +2879,7 @@
         "dreamsanity": true
     },
     {
-        "id": 367,
+        "id": 365,
         "name": "Naomi's Shop: Item #1 unique",
         "nodeId": "naomi_shop_unique",
         "address": [],
@@ -2907,7 +2889,7 @@
         "shopsanity": true
     },
     {
-        "id": 368,
+        "id": 366,
         "name": "Naomi's Shop: Item #2 unique",
         "nodeId": "naomi_shop_unique",
         "address": [],
@@ -2917,7 +2899,7 @@
         "shopsanity": true
     },
     {
-        "id": 369,
+        "id": 367,
         "name": "Naomi's Shop: Item #3 unique",
         "nodeId": "naomi_shop_unique",
         "address": [],
@@ -2927,7 +2909,7 @@
         "shopsanity": true
     },
     {
-        "id": 370,
+        "id": 368,
         "name": "Lurvy's Shop: Item #1 unique",
         "nodeId": "lurvy_shop_unique",
         "address": [],
@@ -2937,7 +2919,7 @@
         "shopsanity": true
     },
     {
-        "id": 371,
+        "id": 369,
         "name": "Lurvy's Shop: Item #2 unique",
         "nodeId": "lurvy_shop_unique",
         "address": [],
@@ -2947,7 +2929,7 @@
         "shopsanity": true
     },
     {
-        "id": 372,
+        "id": 370,
         "name": "Lurvy's Shop: Item #3 unique",
         "nodeId": "lurvy_shop_unique",
         "address": [],
@@ -2957,7 +2939,7 @@
         "shopsanity": true
     },
     {
-        "id": 373,
+        "id": 371,
         "name": "Lurvy's Shop: Item #4 unique",
         "nodeId": "lurvy_shop_unique",
         "address": [],

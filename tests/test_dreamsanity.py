@@ -60,9 +60,9 @@ DREAM_NODES = (
     "elenes_dream",
     "nestuss_dream",
 )
-DREAM_CHEST_IDS = tuple(range(314, 355))
-DREAM_KEY_IDS = tuple(range(355, 367))
-UNIQUE_SHELF_IDS = tuple(range(367, 374))
+DREAM_CHEST_IDS = tuple(range(314, 353))
+DREAM_KEY_IDS = tuple(range(353, 365))
+UNIQUE_SHELF_IDS = tuple(range(365, 372))
 
 # Items that open each dream on the placeholder edges from Inoa and overworld_c2.
 DREAM_GATES = {
@@ -120,10 +120,10 @@ def _option_default(class_name: str) -> object:
 
 
 class DreamSanityDataTests(unittest.TestCase):
-    def test_dream_chests_are_41_sources_in_the_eight_dream_nodes(self) -> None:
+    def test_dream_chests_are_39_sources_in_the_eight_dream_nodes(self) -> None:
         chests = _dream_chests()
         self.assertEqual([source.id for source in chests], list(DREAM_CHEST_IDS))
-        self.assertEqual(len(chests), 41)
+        self.assertEqual(len(chests), 39)
         self.assertEqual({source.node_id for source in chests}, set(DREAM_NODES))
         for source in chests:
             self.assertFalse(source.shopsanity, source.pretty_name)
@@ -182,7 +182,7 @@ class DreamSanityFillTests(unittest.TestCase):
             with self.subTest(shopsanity=shopsanity, dreamsanity=dreamsanity):
                 self.assertEqual(set(DREAM_CHEST_IDS) <= fillable, dreamsanity)
                 self.assertEqual(set(UNIQUE_SHELF_IDS) <= fillable, shopsanity)
-                expected = len(everything) - (0 if shopsanity else 7) - (0 if dreamsanity else 41)
+                expected = len(everything) - (0 if shopsanity else 7) - (0 if dreamsanity else 39)
                 self.assertEqual(len(fillable), expected)
                 # Toggling Dream Sanity changes nothing outside the dream chests.
                 self.assertEqual(
@@ -212,21 +212,21 @@ class DreamSanityFillTests(unittest.TestCase):
         with self.assertRaises(PlacementError):
             _document(LogicSettings(dreamsanity=True), _placements(False, False))
 
-    def test_pool_grows_by_41_filler_with_shopsanity_on_or_off(self) -> None:
+    def test_pool_grows_by_39_filler_with_shopsanity_on_or_off(self) -> None:
         for shopsanity in (False, True):
             base = LogicSettings(shopsanity=shopsanity, restocking_shop_items="randomized")
             off = build_item_pool(GAME_DATA, base)
             on = build_item_pool(GAME_DATA, replace(base, dreamsanity=True))
             with self.subTest(shopsanity=shopsanity):
-                self.assertEqual(len(on), len(off) + 41)
+                self.assertEqual(len(on), len(off) + 39)
                 added = Counter(on) - Counter(off)
-                self.assertEqual(sum(added.values()), 41)
+                self.assertEqual(sum(added.values()), 39)
                 self.assertTrue(set(added) <= set(FILLER_ITEMS), added)
 
     def test_both_options_on_add_48_locations(self) -> None:
         neither = len(fillable_sources(GAME_DATA, False, False))
         both = len(fillable_sources(GAME_DATA, True, True))
-        self.assertEqual(both, neither + 7 + 41)
+        self.assertEqual(both, neither + 7 + 39)
 
     def test_dream_chests_are_not_priced_shelves(self) -> None:
         # A chest has no price, so the no-gilder rule for priced shelves does not apply.
@@ -279,7 +279,7 @@ class ShippedDataIntegrityTests(unittest.TestCase):
         unused = [entry for entry in _load("item_sources_unused.json") if "id" in entry]
         ids = [entry["id"] for entry in (*sources, *unused)]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(sorted(ids), list(range(1, 374)))
+        self.assertEqual(sorted(ids), list(range(1, 372)))
 
     def test_names_and_addresses_are_unique(self) -> None:
         entries = [*_load("item_source.json"), *_load("item_sources_unused.json")]

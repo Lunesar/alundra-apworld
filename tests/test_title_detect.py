@@ -429,7 +429,14 @@ def _install_stand_ins() -> None:
 
     net_utils.ClientStatus = ClientStatus
     utils = types.ModuleType("Utils")
-    utils.async_start = lambda *args, **kwargs: None
+
+    def async_start(coro, *args, **kwargs):
+        # The real helper schedules the coroutine on the client loop. There is
+        # no loop here, so close it instead of dropping it un-awaited, which
+        # would warn "coroutine was never awaited" when it is collected.
+        coro.close()
+
+    utils.async_start = async_start
     for name, module in {
         "worlds": worlds,
         "worlds._bizhawk": bizhawk,

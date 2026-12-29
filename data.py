@@ -115,9 +115,10 @@ def disabled_option_name(
 
 def priced_shelf_allows_item(source: ItemSourceRecord, item: ItemRecord) -> bool:
     # A shelf that charges gilder refuses an item with no gold value, and refuses
-    # a gilder pickup. Other sources, including Merrick's falcon trades, are not
-    # limited by this rule.
-    if not source.has_price:
+    # a gilder pickup. Shopsanity unique shelves charge gilder too, so they
+    # follow the same rule. Other sources, including Merrick's falcon trades,
+    # are not limited by this rule.
+    if not source.has_price and not source.shopsanity:
         return True
     if item.gold_value == 0 or item.name in GILDER_ITEMS:
         return False

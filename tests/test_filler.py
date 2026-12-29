@@ -33,6 +33,7 @@ from alundra.data import (
     exposed_item_records,
     priced_shelf_allows_item,
 )
+from alundra.placement import remote_shop_price_applies
 from alundra.logic import (
     FILLER_MIX_WEIGHTS,
     LogicSettings,
@@ -294,6 +295,48 @@ class ShopRuleTests(unittest.TestCase):
             # Herbs is filler with a price, so the shelf still takes it.
             self.assertTrue(
                 priced_shelf_allows_item(source, GAME_DATA.item_by_name["Herbs"]),
+                source.pretty_name,
+            )
+
+    def test_shopsanity_shelves_match_the_one_time_priced_shelves(self) -> None:
+        shopsanity = [source for source in GAME_DATA.sources if source.shopsanity]
+        self.assertEqual(len(shopsanity), 7)
+        one_time = [
+            source for source in GAME_DATA.sources
+            if source.has_price and not source.forbid_precious and not source.shopsanity
+        ]
+        self.assertEqual(len(one_time), 3)
+        zero_gold = [
+            name for name, item in GAME_DATA.item_by_name.items()
+            if item.gold_value == 0 and name != "Nothing"
+        ]
+        for name in (*GILDER_ITEMS, "Gilded Falcon"):
+            self.assertIn(name, zero_gold)
+        self.assertTrue(any(name.endswith(" upgrade") for name in zero_gold), zero_gold)
+        for source in (*shopsanity, *one_time):
+            for name in zero_gold:
+                self.assertFalse(
+                    priced_shelf_allows_item(source, GAME_DATA.item_by_name[name]),
+                    (source.pretty_name, name),
+                )
+            for name in ("Herbs", "Life Vessel", "Leather Armor"):
+                self.assertTrue(
+                    priced_shelf_allows_item(source, GAME_DATA.item_by_name[name]),
+                    (source.pretty_name, name),
+                )
+
+    def test_shopsanity_shelves_still_take_remote_items(self) -> None:
+        # Another slot's item is not checked by the priced-shelf rule. A one-time
+        # shelf, including a Shopsanity shelf, can hold one and charges for it.
+        for source in GAME_DATA.sources:
+            if not source.shopsanity:
+                continue
+            self.assertTrue(source.has_price)
+            self.assertFalse(source.forbid_precious)
+            self.assertTrue(
+                remote_shop_price_applies(
+                    has_price=source.has_price, forbid_precious=source.forbid_precious,
+                ),
                 source.pretty_name,
             )
 

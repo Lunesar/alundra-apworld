@@ -137,6 +137,11 @@ def _extract_patcher(layout: tuple[str, tuple[str, ...]], work: Path) -> None:
         target.chmod(target.stat().st_mode | stat.S_IEXEC | stat.S_IXGRP | stat.S_IXOTH)
 
 
+# A placement.json is well under 1 MB. Refuse a member that claims to be larger
+# than this before reading it, so a crafted .apalundra file cannot fill memory.
+_MAX_PLACEMENT_SIZE = 16 * 1024 * 1024
+
+
 def _read_placement(patch_path: Path) -> bytes:
     if not patch_path.is_file():
         raise PatchError(f"Patch file was not found: {patch_path}")
@@ -144,14 +149,44 @@ def _read_placement(patch_path: Path) -> bytes:
         raise PatchError("The .apalundra file is not a zip, so placement.json cannot be read.")
     with zipfile.ZipFile(patch_path) as archive:
         try:
-            return archive.read("placement.json")
+            info = archive.getinfo("placement.json")
         except KeyError as error:
             raise PatchError("The .apalundra file has no placement.json.") from error
+        if info.file_size > _MAX_PLACEMENT_SIZE:
+            raise PatchError(
+                f"placement.json inside the .apalundra file is {info.file_size} bytes, "
+                f"larger than the {_MAX_PLACEMENT_SIZE} byte limit."
+            )
+        return archive.read(info)
+
+
+# Characters Windows does not allow in a file name, plus the path separators.
+_INVALID_NAME_CHARACTERS = frozenset('<>:"/\\|?*')
+_DEFAULT_OUTPUT_NAME = "Alundra"
+
+
+def _output_folder_name(patch: Path) -> str:
+    """Name the output folder after the .apalundra file, made safe as a folder name.
+
+    The patch file may have been downloaded and renamed by someone else. Drop
+    characters that are invalid in Windows file names and control characters,
+    and drop trailing dots and spaces, which Windows removes itself. An empty
+    name, "." or ".." would point at the disc folder or its parent, so those
+    become "Alundra".
+    """
+    name = "".join(
+        character
+        for character in patch.stem
+        if character not in _INVALID_NAME_CHARACTERS and ord(character) >= 0x20 and ord(character) != 0x7F
+    ).rstrip(" .")
+    if name in ("", ".", ".."):
+        return _DEFAULT_OUTPUT_NAME
+    return name
 
 
 def _output_directory(disc: Path, patch: Path, work: Path) -> Path:
     """A directory next to the disc, outside the temporary working directory."""
-    stem = patch.stem or "Alundra"
+    stem = _output_folder_name(patch)
     directory = disc.parent / stem
     if _conflicts(directory, disc, work):
         directory = disc.parent / f"{stem} patched"

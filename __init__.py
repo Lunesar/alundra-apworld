@@ -592,7 +592,9 @@ class AlundraWorld(World):
         seed = getattr(multiworld, "seed", None) if multiworld is not None else None
         if seed is None:
             return 0
-        return int(seed) & 0xFFFFFFFF
+        # Give each slot its own hash words and output filenames, following FF4FE's
+        # seed + slot convention. The value is easy to derive from the spoiler seed.
+        return (int(seed) + self.player) & 0xFFFFFFFF
 
     def _check_fixed_location(self, pretty: str, item_name: Any) -> None:
         if pretty not in GAME_DATA.source_by_pretty_name:

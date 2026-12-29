@@ -158,8 +158,9 @@ def live_slot_action(
     is not a slot swap, even when a session is connected. A loaded gameplay
     executable with no usable block is vanilla or another release. A usable
     block whose player or seed differs from the cached slot is a swap. Player
-    is compared as well as seed, because two Alundra slots in one multiworld
-    share a seed.
+    is compared as well as seed. Each slot now has its own seed, but comparing
+    the player still catches a swap to another player's disc with the same seed,
+    including discs from older multiworlds where slots shared a seed.
     """
     if not prologue_matches:
         return WAIT_TITLE

@@ -1317,7 +1317,34 @@
     {
         "fromId": "inoa",
         "toId": "klines_nightmare",
-        "twoWay": true
+        "requiredItems": [
+            "Bomb"
+        ]
+    },
+    {
+        "fromId": "inoa",
+        "toId": "klines_nightmare",
+        "requiredItems": [
+            "Hunter's Bow"
+        ]
+    },
+    {
+        "fromId": "inoa",
+        "toId": "klines_nightmare",
+        "requiredItems": [
+            "Fire Wand"
+        ]
+    },
+    {
+        "fromId": "inoa",
+        "toId": "klines_nightmare",
+        "requiredItems": [
+            "Ice Wand"
+        ]
+    },
+    {
+        "fromId": "klines_nightmare",
+        "toId": "inoa"
     },
     {
         "fromId": "inoa",

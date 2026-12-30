@@ -65,11 +65,12 @@ DREAM_KEY_IDS = tuple(range(353, 365))
 UNIQUE_SHELF_IDS = tuple(range(365, 372))
 
 # Items that open each dream on the placeholder edges from Inoa and overworld_c2.
+# Kline's Nightmare is not listed: any one of four ranged weapons opens it.
+KLINE_WEAPONS = ("Bomb", "Hunter's Bow", "Fire Wand", "Ice Wand")
 DREAM_GATES = {
     "wendells_dream": (),
     "olens_nightmare": (),
     "bonaires_dream": ("Bomb",),
-    "klines_nightmare": (),
     "giless_dream": ("Iron Flail", "Hunter's Bow", "Bomb"),
     "meias_dream": ("Merman Boots",),
     "elenes_dream": ("Iron Flail", "Merman Boots", "Sand Cape"),
@@ -251,6 +252,39 @@ class DreamsanityLogicTests(unittest.TestCase):
                     without = owned.copy()
                     without[missing] -= 1
                     self.assertNotIn(node_id, explore(graph, without), missing)
+
+    def test_klines_nightmare_opens_with_any_one_ranged_weapon(self) -> None:
+        # Playtesting: the boss needs a ranged weapon. Bombs are the vanilla
+        # choice, and the bow, the Fire Wand, and the Ice Wand also work.
+        paths = [
+            path for path in _load("world_path.json")
+            if {path["fromId"], path["toId"]} == {"inoa", "klines_nightmare"}
+        ]
+        into = [path for path in paths if path["fromId"] == "inoa"]
+        back = [path for path in paths if path["fromId"] == "klines_nightmare"]
+        self.assertEqual(sorted(tuple(path.get("requiredItems", ())) for path in into),
+                         sorted((weapon,) for weapon in KLINE_WEAPONS))
+        self.assertTrue(all(not path.get("twoWay", False) for path in into))
+        self.assertEqual(len(back), 1)
+        self.assertEqual(back[0].get("requiredItems", []), [])
+
+        base = Counter(REQUIRED_STARTING_ITEMS)
+        for progressive in (False, True):
+            graph = build_graph(GAME_DATA, LogicSettings(dreamsanity=True, progressive_items=progressive))
+            with self.subTest(progressive_items=progressive):
+                self.assertNotIn("klines_nightmare", explore(graph, base))
+                for weapon in KLINE_WEAPONS:
+                    if progressive and weapon == "Hunter's Bow":
+                        continue
+                    self.assertIn("klines_nightmare", explore(graph, base + Counter([weapon])), weapon)
+                # Progressive mode turns the Hunter's Bow into one Bow upgrade.
+                # The wands and Bombs are not progressive.
+                if progressive:
+                    self.assertIn("klines_nightmare", explore(graph, base + Counter(["Bow upgrade"])))
+                # Leaving needs nothing, even with none of the four.
+                reached = explore(graph, base + Counter(["Bomb"]))
+                self.assertIn("klines_nightmare", reached)
+                self.assertIn("inoa", reached)
 
     def test_every_dream_is_reachable_with_everything_and_returns(self) -> None:
         graph = build_graph(GAME_DATA, LogicSettings(dreamsanity=True))

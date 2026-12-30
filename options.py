@@ -201,6 +201,22 @@ class Dreamsanity(Toggle):
     default = 0
 
 
+class MeiaPuzzlesPresolved(Toggle):
+    """Start Meia's Dream with its six puzzles already solved.
+
+    Off is the default. You solve the six puzzles to reach the end of the
+    dream. On starts the game with all six solved and their doors open, so
+    you can go straight to the Spy the Guy game. You still have to win that
+    game to leave.
+
+    This only has an effect while dreamsanity is on. It does not change the
+    logic. Both chests are on the hub, and the dream still needs the Merman
+    Boots.
+    """
+    display_name = "Meia Puzzles Presolved"
+    default = 0
+
+
 class Shopsanity(Toggle):
     """Put a one-time purchase in front of every restocking shelf at Naomi's and Lurvy's.
 
@@ -269,6 +285,7 @@ class AlundraOptions(PerGameCommonOptions):
     restocking_shop_items: RestockingShopItems
     shopsanity: Shopsanity
     dreamsanity: Dreamsanity
+    meia_puzzles_presolved: MeiaPuzzlesPresolved
     shop_hints: ShopHints
     hint_lurvy_repair: HintLurvyRepair
     gameplay_shoulder_equipment: GameplayShoulderEquipment
@@ -300,5 +317,6 @@ option_groups = [
         StartingGold,
         AllowSpoilerLog,
         GameplayShoulderEquipment,
+        MeiaPuzzlesPresolved,
     ]),
 ]

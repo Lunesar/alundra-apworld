@@ -159,6 +159,7 @@ class AlundraWebWorld(WebWorld):
             "restocking_shop_items": "full_variety",
             "shopsanity": False,
             "dreamsanity": False,
+            "meia_puzzles_presolved": False,
             "shop_hints": "next",
             "hint_lurvy_repair": True,
             "start_inventory": {
@@ -651,6 +652,7 @@ class AlundraWorld(World):
                 restocking_shop_items=options.restocking_shop_items.current_key,
                 shopsanity=bool(options.shopsanity.value),
                 dreamsanity=bool(options.dreamsanity.value),
+                meia_puzzles_presolved=bool(options.meia_puzzles_presolved.value),
                 fixed_item_sources=tuple(fixed),
                 non_progression_locations=tuple(sorted(non_progression)),
             )

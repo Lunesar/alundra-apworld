@@ -22,6 +22,8 @@ Shopsanity, off by default, puts a unique one-time purchase in front of every re
 
 Dreamsanity, off by default, adds 39 chests in the dream and nightmare dungeons and watches 12 vanilla dream keys. Those keys stay Key and are not shuffled. The dreams cannot be entered yet. Entrances and exits are not patched. Turning it on places checks the logic can reach, and a seed can require an item inside a dream you cannot walk into. Leave it off until those warps exist.
 
+Meia Puzzles Presolved, off by default, starts Meia's Dream with its six puzzles solved and their doors open. The Spy the Guy game still has to be won to leave. It only has an effect with dreamsanity on, and it does not change the logic.
+
 Dungeon keys stay in their vanilla chests, including the Elevator Key. Those chests are checks. They are not randomized, they are not in logic, and they are not hinted.
 
 Archipelago leaves the following out of the check list. Each one still receives an item. That item is never progression, and never from another slot.

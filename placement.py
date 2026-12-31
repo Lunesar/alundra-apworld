@@ -221,7 +221,7 @@ _GAME_SETTING_KEYS = (
     "gameplayShoulderEquipment",
     "shopsanity",
     "dreamsanity",
-    "meiaPuzzlesPresolved",
+    "skipMeiaPuzzles",
 )
 
 
@@ -469,7 +469,7 @@ def _game_settings(settings: LogicSettings) -> dict:
         "gameplayShoulderEquipment": settings.gameplay_shoulder_equipment,
         "shopsanity": settings.shopsanity,
         "dreamsanity": settings.dreamsanity,
-        "meiaPuzzlesPresolved": settings.meia_puzzles_presolved,
+        "skipMeiaPuzzles": settings.skip_meia_puzzles,
     }
     if set(game_settings) != set(_GAME_SETTING_KEYS):
         raise PlacementError("gameSettings keys drifted from the randomizer reader.")

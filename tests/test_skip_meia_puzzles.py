@@ -1,4 +1,4 @@
-# meia_puzzles_presolved on vs off. Runs without an Archipelago install.
+# skip_meia_puzzles on vs off. Runs without an Archipelago install.
 
 from __future__ import annotations
 
@@ -29,9 +29,9 @@ from alundra.logic import LogicSettings, build_graph, build_item_pool, explore, 
 from alundra.placement import build_placement_document
 
 
-OPTION = "meia_puzzles_presolved"
-OPTION_CLASS = "MeiaPuzzlesPresolved"
-KEY = "meiaPuzzlesPresolved"
+OPTION = "skip_meia_puzzles"
+OPTION_CLASS = "SkipMeiaPuzzles"
+KEY = "skipMeiaPuzzles"
 # The six solved puzzles and the six open hub doors that the randomizer sets.
 PRESOLVED_CODES = frozenset(range(0x020B, 0x0211)) | {0x01F4, 0x01F5, 0x01F7, 0x01F9, 0x01FC, 0x0209}
 
@@ -58,7 +58,7 @@ def _document(settings: LogicSettings) -> dict:
     )
 
 
-class MeiaPuzzlesPresolvedOptionTests(unittest.TestCase):
+class SkipMeiaPuzzlesOptionTests(unittest.TestCase):
     def test_option_is_a_toggle_that_defaults_off(self) -> None:
         option = _class(_tree("options.py"), OPTION_CLASS)
         self.assertEqual([ast.unparse(base) for base in option.bases], ["Toggle"])
@@ -68,9 +68,9 @@ class MeiaPuzzlesPresolvedOptionTests(unittest.TestCase):
             for statement in option.body if isinstance(statement, ast.Assign)
         }
         self.assertFalse(values["default"])
-        self.assertIs(LogicSettings().meia_puzzles_presolved, False)
+        self.assertIs(LogicSettings().skip_meia_puzzles, False)
 
-    def test_option_is_declared_and_grouped_under_patch(self) -> None:
+    def test_option_is_declared_and_grouped_under_locations(self) -> None:
         tree = _tree("options.py")
         declared = {
             ast.unparse(statement.target): ast.unparse(statement.annotation)
@@ -83,7 +83,7 @@ class MeiaPuzzlesPresolvedOptionTests(unittest.TestCase):
             if isinstance(node, ast.Call) and ast.unparse(node.func) == "OptionGroup"
             and OPTION_CLASS in [ast.unparse(member) for member in node.args[1].elts]
         ]
-        self.assertEqual(groups, ["Patch"])
+        self.assertEqual(groups, ["Locations"])
 
     def test_world_passes_the_option_to_the_settings(self) -> None:
         tree = _tree("__init__.py")
@@ -103,26 +103,26 @@ class MeiaPuzzlesPresolvedOptionTests(unittest.TestCase):
         self.assertEqual(presets, [False])
 
 
-class MeiaPuzzlesPresolvedPlacementTests(unittest.TestCase):
+class SkipMeiaPuzzlesPlacementTests(unittest.TestCase):
     def test_placement_records_the_option_and_nothing_else_changes(self) -> None:
         for dreamsanity, presolved in itertools.product((False, True), repeat=2):
             with self.subTest(dreamsanity=dreamsanity, presolved=presolved):
                 base = LogicSettings(dreamsanity=dreamsanity)
-                document = _document(replace(base, meia_puzzles_presolved=presolved))
+                document = _document(replace(base, skip_meia_puzzles=presolved))
                 self.assertIs(document["gameSettings"].pop(KEY), presolved)
                 expected = _document(base)
                 self.assertIs(expected["gameSettings"].pop(KEY), False)
                 self.assertEqual(document, expected)
 
 
-class MeiaPuzzlesPresolvedLogicTests(unittest.TestCase):
+class SkipMeiaPuzzlesLogicTests(unittest.TestCase):
     def test_graph_and_pool_are_unchanged(self) -> None:
         for dreamsanity, progressive in itertools.product((False, True), repeat=2):
             with self.subTest(dreamsanity=dreamsanity, progressive=progressive):
                 off = LogicSettings(
                     dreamsanity=dreamsanity, progressive_items=progressive, restocking_shop_items="randomized",
                 )
-                on = replace(off, meia_puzzles_presolved=True)
+                on = replace(off, skip_meia_puzzles=True)
                 graph = build_graph(GAME_DATA, on)
                 self.assertEqual(graph, build_graph(GAME_DATA, off))
                 self.assertEqual(build_item_pool(GAME_DATA, on), build_item_pool(GAME_DATA, off))
@@ -133,7 +133,7 @@ class MeiaPuzzlesPresolvedLogicTests(unittest.TestCase):
 
     def test_meias_dream_still_needs_the_merman_boots(self) -> None:
         graph = build_graph(GAME_DATA, LogicSettings(
-            dreamsanity=True, progressive_items=False, meia_puzzles_presolved=True,
+            dreamsanity=True, progressive_items=False, skip_meia_puzzles=True,
         ))
         owned = Counter(REQUIRED_STARTING_ITEMS)
         self.assertNotIn("meias_dream", explore(graph, owned))

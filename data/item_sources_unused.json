@@ -12,7 +12,7 @@
     },
     {
         "id": 292,
-        "name": "Tarn's Manor: Chest in underground pillars room",
+        "name": "Tarn's Manor: Underground pillar room chest",
         "nodeId": "tarn_manor",
         "address": "1BA5CFE",
         "vanillaItem": "Key",
@@ -36,7 +36,7 @@
     },
     {
         "id": 295,
-        "name": "Coal Mine: Chest near Zane's dead body",
+        "name": "Coal Mine: Chest near Zane's body",
         "nodeId": "coal_mine",
         "address": "F7455E",
         "vanillaItem": "Key",
@@ -44,7 +44,7 @@
     },
     {
         "id": 296,
-        "name": "Ancient Shrine: Falling chest in room with symbols in grass",
+        "name": "Ancient Shrine: Symbols in grass room chest",
         "nodeId": "ancient_shrine",
         "address": "82EF9E",
         "vanillaItem": "Key",
@@ -90,7 +90,7 @@
     },
     {
         "id": 301,
-        "name": "Tower of the Great Tree (Branches): Chest in locked shack",
+        "name": "Tower of the Great Tree (Branches): Locked shack chest",
         "nodeId": "great_tree_tower",
         "address": "232A1D6",
         "vanillaItem": "Elevator Key",
@@ -171,7 +171,7 @@
     },
     {
         "id": 310,
-        "name": "Torla Mountain: Left chest in checkpoint teleporter room",
+        "name": "Torla Mountain: Checkpoint room left chest",
         "nodeId": "torla_mountain",
         "address": "60B048A",
         "vanillaItem": "Key",
@@ -179,7 +179,7 @@
     },
     {
         "id": 311,
-        "name": "Nirude's Lair: Left elevated chest in entrance room",
+        "name": "Nirude's Lair: Entrance left elevated chest",
         "nodeId": "nirude_lair",
         "address": "5BF183E",
         "vanillaItem": "Key",
@@ -187,7 +187,7 @@
     },
     {
         "id": 312,
-        "name": "Nirude's Lair: Chest inside left hand room",
+        "name": "Nirude's Lair: Left hand room chest",
         "nodeId": "nirude_lair",
         "address": "5C56ADA",
         "vanillaItem": "Key",
@@ -195,7 +195,7 @@
     },
     {
         "id": 313,
-        "name": "Nirude's Lair: Miniboss chest reward",
+        "name": "Nirude's Lair: Miniboss reward chest",
         "nodeId": "nirude_lair",
         "address": "5B8355E",
         "vanillaItem": "Key",
@@ -203,7 +203,7 @@
     },
     {
         "id": 353,
-        "name": "Bonaire's Dream: First key chest on cliff across the gap",
+        "name": "Bonaire's Dream: Key chest on cliff",
         "nodeId": "bonaires_dream",
         "address": "A4BD9E",
         "vanillaItem": "Key",
@@ -212,7 +212,7 @@
     },
     {
         "id": 354,
-        "name": "Bonaire's Dream: Second key chest falling after killing 4 Pukus in cave",
+        "name": "Bonaire's Dream: Key chest from defeating enemies",
         "nodeId": "bonaires_dream",
         "address": "A8C63A",
         "vanillaItem": "Key",
@@ -221,7 +221,7 @@
     },
     {
         "id": 355,
-        "name": "Bonaire's Dream: Third key chest on ledge right of the blue block",
+        "name": "Bonaire's Dream: Key chest right of blue block",
         "nodeId": "bonaires_dream",
         "address": "A8C676",
         "vanillaItem": "Key",
@@ -230,7 +230,7 @@
     },
     {
         "id": 356,
-        "name": "Kline's Nightmare: East Tower Key chest in southeast corner of top floor",
+        "name": "Kline's Nightmare: Right tower key chest",
         "nodeId": "klines_nightmare",
         "address": "1DE454A",
         "vanillaItem": "Key",
@@ -239,7 +239,7 @@
     },
     {
         "id": 357,
-        "name": "Kline's Nightmare: Center Tower Key chest in middle of large staircase room",
+        "name": "Kline's Nightmare: Center tower key chest",
         "nodeId": "klines_nightmare",
         "address": "1D6CD5E",
         "vanillaItem": "Key",
@@ -248,7 +248,7 @@
     },
     {
         "id": 358,
-        "name": "Kline's Nightmare: West Tower Key chest reached by falling from above",
+        "name": "Kline's Nightmare: Left tower key chest",
         "nodeId": "klines_nightmare",
         "address": "1DE45AE",
         "vanillaItem": "Key",
@@ -257,7 +257,7 @@
     },
     {
         "id": 359,
-        "name": "Elene's Dream: Key chest on high ledge in first room",
+        "name": "Elene's Dream: First room high ledge key chest",
         "nodeId": "elenes_dream",
         "address": "D1D102",
         "vanillaItem": "Key",
@@ -302,7 +302,7 @@
     },
     {
         "id": 364,
-        "name": "Nestus's Dream: Key chest appearing after lighting 4 torches in order",
+        "name": "Nestus's Dream: Key chest after lighting 4 torches",
         "nodeId": "nestuss_dream",
         "address": "1A39B7A",
         "vanillaItem": "Key",

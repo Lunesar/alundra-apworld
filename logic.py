@@ -66,7 +66,7 @@ class LogicSettings:
     dreamsanity: bool = False
     # Meia's Dream starts with its six puzzles solved. Only the patch uses
     # this, and only with dreamsanity on. The graph and the pool ignore it.
-    meia_puzzles_presolved: bool = False
+    skip_meia_puzzles: bool = False
     # None derives the locks from the mode. Full variety stores its roll here
     # so the pool and the locked items use the same shelves.
     restock_locks: tuple[tuple[str, str], ...] | None = None

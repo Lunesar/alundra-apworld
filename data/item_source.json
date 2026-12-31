@@ -1,7 +1,7 @@
 [
     {
         "id": 1,
-        "name": "Inoa: Chest in Lutas's house",
+        "name": "Inoa: Lutas's house chest",
         "nodeId": "inoa",
         "address": "49969AE",
         "vanillaItem": "Secret Pass",
@@ -9,7 +9,7 @@
     },
     {
         "id": 2,
-        "name": "Inoa: First item in Jess's blue chest",
+        "name": "Inoa: Jess's blue chest, 1st item",
         "nodeId": "inoa_jess_chest",
         "address": "3AEAB91",
         "spriteAddress": "3AEAD72",
@@ -18,7 +18,7 @@
     },
     {
         "id": 3,
-        "name": "Inoa: Second item in Jess's blue chest",
+        "name": "Inoa: Jess's blue chest, 2nd item",
         "nodeId": "inoa_jess_chest",
         "address": "3AEABD2",
         "spriteAddress": "3AEAD86",
@@ -27,7 +27,7 @@
     },
     {
         "id": 4,
-        "name": "Overworld C2: Chest in Olen's house",
+        "name": "Overworld C2: Olen's house chest",
         "nodeId": "overworld_c2",
         "address": "44591EE",
         "vanillaItem": "Gilded Falcon",
@@ -35,7 +35,7 @@
     },
     {
         "id": 5,
-        "name": "Overworld C2: First chest in top-left cave",
+        "name": "Overworld C2: Top-left cave chest",
         "nodeId": "overworld_c2",
         "address": "21230B6",
         "vanillaItem": "Herbs",
@@ -43,7 +43,7 @@
     },
     {
         "id": 6,
-        "name": "Overworld C2: Chest in graveyard house basement",
+        "name": "Overworld C2: Graveyard house basement chest",
         "nodeId": "overworld_c2_graveyard_house",
         "address": "44592A2",
         "vanillaItem": "Nava's Charm",
@@ -51,7 +51,7 @@
     },
     {
         "id": 7,
-        "name": "Overworld C2: Chest in top-left cave behind springs",
+        "name": "Overworld C2: Top-left cave elevated chest",
         "nodeId": "overworld_c2_cave_behind_spring",
         "address": "21230CA",
         "vanillaItem": "Gilded Falcon",
@@ -83,7 +83,7 @@
     },
     {
         "id": 11,
-        "name": "Overworld D2: Chest in cave next to Underground Waterway",
+        "name": "Overworld D2: Cave chest by Underground Waterway",
         "nodeId": "overworld_d2",
         "address": "12B0472",
         "vanillaItem": "Herbs",
@@ -91,7 +91,7 @@
     },
     {
         "id": 12,
-        "name": "Overworld D2: Left chest in watermill",
+        "name": "Overworld D2: Watermill left chest",
         "nodeId": "overworld_d2_watermill",
         "address": "564935E",
         "vanillaItem": "30 Gilder",
@@ -99,7 +99,7 @@
     },
     {
         "id": 13,
-        "name": "Overworld D2: Middle chest in watermill",
+        "name": "Overworld D2: Watermill middle chest",
         "nodeId": "overworld_d2_watermill",
         "address": "5649372",
         "vanillaItem": "Gilded Falcon",
@@ -107,7 +107,7 @@
     },
     {
         "id": 14,
-        "name": "Overworld D2: Right chest in watermill",
+        "name": "Overworld D2: Watermill right chest",
         "nodeId": "overworld_d2_watermill",
         "address": "5649386",
         "vanillaItem": "Strength Tonic",
@@ -115,7 +115,7 @@
     },
     {
         "id": 15,
-        "name": "Overworld D2 (Cavern): Chest in left half of cavern",
+        "name": "Overworld D2 (Cavern): Left area chest",
         "nodeId": "overworld_d2_cave",
         "address": "21636B6",
         "vanillaItem": "Herbs",
@@ -123,7 +123,7 @@
     },
     {
         "id": 16,
-        "name": "Overworld D2 (Cavern): Chest falling after beating all slimes",
+        "name": "Overworld D2 (Cavern): Defeat slimes chest",
         "nodeId": "overworld_d2_cave",
         "address": "21636CA",
         "vanillaItem": "Wonder Essence",
@@ -131,7 +131,7 @@
     },
     {
         "id": 17,
-        "name": "Overworld D2 (Cavern): Upper chest in right half of cavern",
+        "name": "Overworld D2 (Cavern): Right area upper chest",
         "nodeId": "overworld_d2_cave_behind_merman",
         "address": "216367A",
         "vanillaItem": "30 Gilder",
@@ -139,7 +139,7 @@
     },
     {
         "id": 18,
-        "name": "Overworld D2 (Cavern): Lower chest in right half of cavern",
+        "name": "Overworld D2 (Cavern): Right area lower chest",
         "nodeId": "overworld_d2_cave_behind_merman",
         "address": "216368E",
         "vanillaItem": "Gilded Falcon",
@@ -155,7 +155,7 @@
     },
     {
         "id": 20,
-        "name": "Overworld D3: Elevated chest near left border",
+        "name": "Overworld D3: Elevated chest near left edge",
         "nodeId": "overworld_d3_behind_spring",
         "address": "4C3A76",
         "vanillaItem": "Gilded Falcon",
@@ -163,7 +163,7 @@
     },
     {
         "id": 21,
-        "name": "Overworld D3: Leftmost chest in 3-chest group",
+        "name": "Overworld D3: 3-chest group, left chest",
         "nodeId": "overworld_d3_behind_spring",
         "address": "4C3B52",
         "vanillaItem": "Herbs",
@@ -171,7 +171,7 @@
     },
     {
         "id": 22,
-        "name": "Overworld D3: Middle chest in 3-chest group",
+        "name": "Overworld D3: 3-chest group, middle chest",
         "nodeId": "overworld_d3_behind_spring",
         "address": "4C3B3E",
         "vanillaItem": "Herbs",
@@ -179,7 +179,7 @@
     },
     {
         "id": 23,
-        "name": "Overworld D3: Rightmost chest in 3-chest group",
+        "name": "Overworld D3: 3-chest group, right chest",
         "nodeId": "overworld_d3_behind_spring",
         "address": "4C3B66",
         "vanillaItem": "Herbs",
@@ -187,7 +187,7 @@
     },
     {
         "id": 24,
-        "name": "Overworld D3: 1st chest in 4-chest group",
+        "name": "Overworld D3: 4-chest group, 1st chest",
         "nodeId": "overworld_d3_behind_vines",
         "address": "4C39FE",
         "vanillaItem": "30 Gilder",
@@ -195,7 +195,7 @@
     },
     {
         "id": 25,
-        "name": "Overworld D3: 2nd chest in 4-chest group",
+        "name": "Overworld D3: 4-chest group, 2nd chest",
         "nodeId": "overworld_d3_behind_vines",
         "address": "4C3B02",
         "vanillaItem": "30 Gilder",
@@ -203,7 +203,7 @@
     },
     {
         "id": 26,
-        "name": "Overworld D3: 3rd chest in 4-chest group",
+        "name": "Overworld D3: 4-chest group, 3rd chest",
         "nodeId": "overworld_d3_behind_vines",
         "address": "4C3B16",
         "vanillaItem": "30 Gilder",
@@ -211,7 +211,7 @@
     },
     {
         "id": 27,
-        "name": "Overworld D3: Rightmost chest in 4-chest group",
+        "name": "Overworld D3: 4-chest group, 4th chest",
         "nodeId": "overworld_d3_behind_vines",
         "address": "4C3B2A",
         "vanillaItem": "30 Gilder",
@@ -219,7 +219,7 @@
     },
     {
         "id": 28,
-        "name": "Overworld D4: Elevated chest at top-left corner",
+        "name": "Overworld D4: Top-left elevated chest",
         "nodeId": "overworld_d4_elevated",
         "address": "50120A",
         "vanillaItem": "Life Vessel",
@@ -227,7 +227,7 @@
     },
     {
         "id": 29,
-        "name": "Overworld D4: Second chest at top-left corner",
+        "name": "Overworld D4: Top-left chest",
         "nodeId": "overworld_d4",
         "address": "5011F6",
         "vanillaItem": "Herbs",
@@ -235,7 +235,7 @@
     },
     {
         "id": 30,
-        "name": "Overworld D4: Chest to the left of the swamp",
+        "name": "Overworld D4: Chest left of swamp",
         "nodeId": "overworld_d4",
         "address": "5011CE",
         "vanillaItem": "30 Gilder",
@@ -243,7 +243,7 @@
     },
     {
         "id": 31,
-        "name": "Overworld D4: Chest on left swamp island",
+        "name": "Overworld D4: Left swamp island chest",
         "nodeId": "overworld_d4_behind_long_boots",
         "address": "5010F2",
         "vanillaItem": "Gilded Falcon",
@@ -292,7 +292,7 @@
     },
     {
         "id": 36,
-        "name": "Overworld C4: Chest inside forest near the right border",
+        "name": "Overworld C4: Forest chest near right edge",
         "nodeId": "overworld_c4",
         "address": [
             "3F8BAA",
@@ -303,7 +303,7 @@
     },
     {
         "id": 37,
-        "name": "Overworld C4: Chest hidden among the trees near the middle",
+        "name": "Overworld C4: Hidden chest in middle trees",
         "nodeId": "overworld_c4",
         "address": [
             "3F8BBE",
@@ -325,7 +325,7 @@
     },
     {
         "id": 39,
-        "name": "Overworld C1: Chest accessible from cave",
+        "name": "Overworld C1: Chest reached from cave",
         "nodeId": "overworld_c1_elevated_cavern",
         "address": "327B86",
         "vanillaItem": "Life Vessel",
@@ -333,7 +333,7 @@
     },
     {
         "id": 40,
-        "name": "Overworld C1: Chest on cliff accessible from right map",
+        "name": "Overworld C1: Right cliff chest",
         "nodeId": "overworld_c1_cliff",
         "address": "327D2A",
         "vanillaItem": "Gilded Falcon",
@@ -341,7 +341,7 @@
     },
     {
         "id": 41,
-        "name": "Overworld C1: Chest in right section",
+        "name": "Overworld C1: Right section chest",
         "nodeId": "overworld_c1_right_sector",
         "address": "327D8E",
         "vanillaItem": "30 Gilder",
@@ -357,7 +357,7 @@
     },
     {
         "id": 43,
-        "name": "Overworld C1: Left chest in two chests group",
+        "name": "Overworld C1: Left chest of pair",
         "nodeId": "overworld_c1",
         "address": "327D66",
         "vanillaItem": "10 Gilder",
@@ -365,7 +365,7 @@
     },
     {
         "id": 44,
-        "name": "Overworld C1: Right chest in two chests group",
+        "name": "Overworld C1: Right chest of pair",
         "nodeId": "overworld_c1",
         "address": "327D7A",
         "vanillaItem": "10 Gilder",
@@ -373,7 +373,7 @@
     },
     {
         "id": 45,
-        "name": "Overworld D1: Elevated chest in cliffs labyrinth",
+        "name": "Overworld D1: Cliff labyrinth elevated chest",
         "nodeId": "overworld_d1_cliff_maze",
         "address": "43FB26",
         "vanillaItem": "Strength Elixyr",
@@ -381,7 +381,7 @@
     },
     {
         "id": 46,
-        "name": "Overworld D1: Left chest in two chests group",
+        "name": "Overworld D1: Left chest of pair",
         "nodeId": "overworld_d1",
         "address": "43FBB2",
         "vanillaItem": "Herbs",
@@ -389,7 +389,7 @@
     },
     {
         "id": 47,
-        "name": "Overworld D1: Right chest in two chests group",
+        "name": "Overworld D1: Right chest of pair",
         "nodeId": "overworld_d1",
         "address": "43FBC6",
         "vanillaItem": "Strength Tonic",
@@ -405,7 +405,7 @@
     },
     {
         "id": 49,
-        "name": "Overworld B4: Chest hidden behind cabins on the pier",
+        "name": "Overworld B4: Hidden chest behind pier",
         "nodeId": "overworld_b4_behind_merman",
         "address": "2E501E",
         "vanillaItem": "Gilded Falcon",
@@ -413,7 +413,7 @@
     },
     {
         "id": 50,
-        "name": "Overworld B4: Chest behind the tree stump",
+        "name": "Overworld B4: Chest behind tree stump",
         "nodeId": "overworld_b4_behind_bomb_middle",
         "address": "2E5082",
         "vanillaItem": "Gilded Falcon",
@@ -421,7 +421,7 @@
     },
     {
         "id": 51,
-        "name": "Overworld B4: Chest accessible from left map",
+        "name": "Overworld B4: Chest reached from left map",
         "nodeId": "overworld_b4_behind_power_glove",
         "address": "2E4F56",
         "vanillaItem": "Gilded Falcon",
@@ -429,7 +429,7 @@
     },
     {
         "id": 52,
-        "name": "Overworld B4: Chest in Nava's cabin",
+        "name": "Overworld B4: Nava's cabin chest",
         "nodeId": "overworld_b4_nava_hut_behind_spring",
         "address": "20EB10E",
         "vanillaItem": "Gilded Falcon",
@@ -437,7 +437,7 @@
     },
     {
         "id": 53,
-        "name": "Overworld B3: Elevated chest accessible from bottom map",
+        "name": "Overworld B3: Elevated chest reached from bottom map",
         "nodeId": "overworld_b3_elevated",
         "address": "29B6CE",
         "vanillaItem": "Magic Seed",
@@ -453,7 +453,7 @@
     },
     {
         "id": 55,
-        "name": "Overworld B3: King Snow reward for dying a specified amount of times",
+        "name": "Overworld B3: King Snow reward",
         "nodeId": "overworld_b3_behind_power_glove",
         "address": "29B530",
         "spriteAddress": "29B87A",
@@ -462,7 +462,7 @@
     },
     {
         "id": 56,
-        "name": "Riverside Casino: 'Wheel of Fortune' chest",
+        "name": "Riverside Casino: Wheel of Fortune chest",
         "nodeId": "riverside_casino",
         "address": "65FD322",
         "vanillaItem": "Life Vessel",
@@ -470,7 +470,7 @@
     },
     {
         "id": 57,
-        "name": "Riverside Casino: 'Wheel of Fortune' second reward",
+        "name": "Riverside Casino: Wheel of Fortune 2nd prize",
         "nodeId": "riverside_casino",
         "address": "65FD0C1",
         "vanillaItem": "Gilded Falcon",
@@ -478,7 +478,7 @@
     },
     {
         "id": 58,
-        "name": "Riverside Casino: 'Hit Your Mark' chest",
+        "name": "Riverside Casino: Hit Your Mark chest",
         "nodeId": "riverside_casino_shooting_range",
         "address": "65C7BD6",
         "vanillaItem": "Life Vessel",
@@ -486,7 +486,7 @@
     },
     {
         "id": 59,
-        "name": "Riverside Casino: 'Hit Your Mark' second reward",
+        "name": "Riverside Casino: Hit Your Mark 2nd prize",
         "nodeId": "riverside_casino_shooting_range",
         "address": "65C7A80",
         "vanillaItem": "Gilded Falcon",
@@ -494,7 +494,7 @@
     },
     {
         "id": 60,
-        "name": "Riverside Casino: 'Slime Smash' chest",
+        "name": "Riverside Casino: Slime Smash chest",
         "nodeId": "riverside_casino",
         "address": "65979FA",
         "vanillaItem": "Life Vessel",
@@ -502,7 +502,7 @@
     },
     {
         "id": 61,
-        "name": "Riverside Casino: 'Slime Smash' second reward",
+        "name": "Riverside Casino: Slime Smash 2nd prize",
         "nodeId": "riverside_casino",
         "address": "65978F9",
         "vanillaItem": "Gilded Falcon",
@@ -510,7 +510,7 @@
     },
     {
         "id": 62,
-        "name": "Overworld B2: Chest hidden behind musician's house",
+        "name": "Overworld B2: Hidden chest behind musician's house",
         "nodeId": "overworld_b2",
         "address": "24646A",
         "vanillaItem": "Strength Tonic",
@@ -526,7 +526,7 @@
     },
     {
         "id": 64,
-        "name": "Overworld B2: First upper mines chest",
+        "name": "Overworld B2: Upper mines, 1st chest",
         "nodeId": "overworld_b2_upper_mines",
         "address": "208947A",
         "vanillaItem": "30 Gilder",
@@ -534,7 +534,7 @@
     },
     {
         "id": 65,
-        "name": "Overworld B2: Chest falling after beating 50 slimes in upper mines",
+        "name": "Overworld B2: Upper mines, defeat 50 slimes chest",
         "nodeId": "overworld_b2_upper_mines",
         "address": "2089466",
         "vanillaItem": "Herbs",
@@ -542,7 +542,7 @@
     },
     {
         "id": 66,
-        "name": "Overworld B2: Chest in house near Coal Mine",
+        "name": "Overworld B2: House near Coal Mine chest",
         "nodeId": "overworld_b2_upper_mines",
         "address": "20BACBA",
         "vanillaItem": "Gilded Falcon",
@@ -566,7 +566,7 @@
     },
     {
         "id": 69,
-        "name": "Overworld A4: Chest in cave on the way to Fire Manor rewarded for beating circle of fishes",
+        "name": "Overworld A4: Fire Manor caves, defeat fish circle chest",
         "nodeId": "overworld_a4_manor_caves",
         "address": "1FE97DA",
         "vanillaItem": "Strength Elixyr",
@@ -574,7 +574,7 @@
     },
     {
         "id": 70,
-        "name": "Overworld A4: Chest in left branch of final cave before Fire Manor",
+        "name": "Overworld A4: Fire Manor caves, final cave chest",
         "nodeId": "overworld_a4_manor_caves_behind_flail",
         "address": "1FE98DE",
         "vanillaItem": "Magic Elixyr",
@@ -590,7 +590,7 @@
     },
     {
         "id": 72,
-        "name": "Overworld A3: Elevated chest at top-left corner",
+        "name": "Overworld A3: Top-left elevated chest",
         "nodeId": "overworld_a3_left",
         "address": "1866CE",
         "vanillaItem": "Wonder Essence",
@@ -598,7 +598,7 @@
     },
     {
         "id": 73,
-        "name": "Overworld A3: Lower chest in left ruins",
+        "name": "Overworld A3: Left ruins lower chest",
         "nodeId": "overworld_a3_left_elevated_behind_merman",
         "address": "1866E2",
         "vanillaItem": "Gilded Falcon",
@@ -606,7 +606,7 @@
     },
     {
         "id": 74,
-        "name": "Overworld A3: Left chest in 3 chests group",
+        "name": "Overworld A3: Left chest of trio",
         "nodeId": "overworld_a3_left_behind_power_glove",
         "address": "186782",
         "vanillaItem": "30 Gilder",
@@ -614,7 +614,7 @@
     },
     {
         "id": 75,
-        "name": "Overworld A3: Middle chest in 3 chests group",
+        "name": "Overworld A3: Middle chest of trio",
         "nodeId": "overworld_a3_left_behind_power_glove",
         "address": "186796",
         "vanillaItem": "Strength Elixyr",
@@ -622,7 +622,7 @@
     },
     {
         "id": 76,
-        "name": "Overworld A3: Right chest in 3 chests group",
+        "name": "Overworld A3: Right chest of trio",
         "nodeId": "overworld_a3_left_behind_power_glove",
         "address": "1867AA",
         "vanillaItem": "30 Gilder",
@@ -630,7 +630,7 @@
     },
     {
         "id": 77,
-        "name": "Overworld A3: Left elevated chest in mimics cave",
+        "name": "Overworld A3: Mimic cave, left elevated chest",
         "nodeId": "overworld_a3_mimics_cave",
         "address": "538B372",
         "vanillaItem": "Gilded Falcon",
@@ -638,7 +638,7 @@
     },
     {
         "id": 78,
-        "name": "Overworld A3: Right elevated chest in mimics cave",
+        "name": "Overworld A3: Mimic cave, right elevated chest",
         "nodeId": "overworld_a3_mimics_cave",
         "address": "538B386",
         "vanillaItem": "Herbs",
@@ -646,7 +646,7 @@
     },
     {
         "id": 79,
-        "name": "Overworld A3: Left ground chest in mimics cave",
+        "name": "Overworld A3: Mimic cave, left ground chest",
         "nodeId": "overworld_a3_mimics_cave",
         "address": "538B34A",
         "vanillaItem": "Life Vessel",
@@ -654,7 +654,7 @@
     },
     {
         "id": 80,
-        "name": "Overworld A3: Right ground chest in mimics cave",
+        "name": "Overworld A3: Mimic cave, right ground chest",
         "nodeId": "overworld_a3_mimics_cave",
         "address": "538B35E",
         "vanillaItem": "Magic Elixyr",
@@ -662,7 +662,7 @@
     },
     {
         "id": 81,
-        "name": "Overworld A3: Lower chest in right ruins",
+        "name": "Overworld A3: Right ruins lower chest",
         "nodeId": "overworld_a3_right",
         "address": "186642",
         "vanillaItem": "Herbs",
@@ -670,7 +670,7 @@
     },
     {
         "id": 82,
-        "name": "Overworld A3: Chest behind the trees in right ruins",
+        "name": "Overworld A3: Right ruins chest behind trees",
         "nodeId": "overworld_a3_right_behind_vines",
         "address": "186732",
         "vanillaItem": "Gilded Falcon",
@@ -678,7 +678,7 @@
     },
     {
         "id": 83,
-        "name": "Overworld A3: Elevated chest in middle ruins",
+        "name": "Overworld A3: Right ruins elevated chest",
         "nodeId": "overworld_a3_right_behind_vines",
         "address": "18670A",
         "vanillaItem": "Water Book",
@@ -694,7 +694,7 @@
     },
     {
         "id": 85,
-        "name": "Overworld A2: Chest in circular cave behind vines",
+        "name": "Overworld A2: Circular cave behind vines chest",
         "nodeId": "overworld_a2_behind_vines",
         "address": "53CAFEA",
         "vanillaItem": "Herbs",
@@ -702,7 +702,7 @@
     },
     {
         "id": 86,
-        "name": "Overworld A2: Left chest in bridge cave with 3 chests",
+        "name": "Overworld A2: Bridge cave, left chest",
         "nodeId": "overworld_a2_behind_vines_and_bomb",
         "address": "53CB1B6",
         "vanillaItem": "Herbs",
@@ -710,7 +710,7 @@
     },
     {
         "id": 87,
-        "name": "Overworld A2: Middle chest in bridge cave with 3 chests",
+        "name": "Overworld A2: Bridge cave, middle chest",
         "nodeId": "overworld_a2_behind_vines_and_bomb",
         "address": "53CB1A2",
         "vanillaItem": "Strength Elixyr",
@@ -718,7 +718,7 @@
     },
     {
         "id": 88,
-        "name": "Overworld A2: Right chest in bridge cave with 3 chests",
+        "name": "Overworld A2: Bridge cave, right chest",
         "nodeId": "overworld_a2_behind_vines_and_bomb",
         "address": "53CB1CA",
         "vanillaItem": "30 Gilder",
@@ -766,7 +766,7 @@
     },
     {
         "id": 94,
-        "name": "Overworld B1: Chest on isolated island",
+        "name": "Overworld B1: Isolated island chest",
         "nodeId": "overworld_b1_island",
         "address": [
             "206F96",
@@ -777,7 +777,7 @@
     },
     {
         "id": 95,
-        "name": "Overworld E1: Chest near bottom right corner",
+        "name": "Overworld E1: Bottom-right corner chest",
         "nodeId": "overworld_e1",
         "address": [
             "547E02",
@@ -788,7 +788,7 @@
     },
     {
         "id": 96,
-        "name": "Overworld E1: Chest near top right corner",
+        "name": "Overworld E1: Top-right corner chest",
         "nodeId": "overworld_e1_behind_spring",
         "address": [
             "54805A",
@@ -832,7 +832,7 @@
     },
     {
         "id": 100,
-        "name": "Overworld E2: First chest in cave",
+        "name": "Overworld E2: Cave chest",
         "nodeId": "overworld_e2_behind_long_boots",
         "address": "5670C5A",
         "vanillaItem": "Sluice Key",
@@ -840,7 +840,7 @@
     },
     {
         "id": 101,
-        "name": "Overworld E2: Chest in cave behind burning pillars",
+        "name": "Overworld E2: Cave chest behind pillars",
         "nodeId": "overworld_e2_cave_behind_ice_wand",
         "address": "5670C46",
         "vanillaItem": "Life Vessel",
@@ -848,7 +848,7 @@
     },
     {
         "id": 102,
-        "name": "Overworld E3: Top-right chest in Sand Cape locked ruins",
+        "name": "Overworld E3: Top-right ruins chest",
         "nodeId": "overworld_e3_behind_cape_or_boots",
         "address": "5CA6C2",
         "vanillaItem": "Herbs",
@@ -864,7 +864,7 @@
     },
     {
         "id": 104,
-        "name": "Overworld E3: Chest on island outside desert",
+        "name": "Overworld E3: Island outside desert chest",
         "nodeId": "overworld_e3_bottom_left_island",
         "address": "5CA79E",
         "vanillaItem": "Life Vessel",
@@ -872,7 +872,7 @@
     },
     {
         "id": 105,
-        "name": "Overworld E3: Chest on middle ruins",
+        "name": "Overworld E3: Middle ruins chest",
         "nodeId": "overworld_e3",
         "address": "5CA852",
         "vanillaItem": "Gilded Falcon",
@@ -888,7 +888,7 @@
     },
     {
         "id": 107,
-        "name": "Overworld E4: Top-left chest hidden in grass",
+        "name": "Overworld E4: Top-level waterfall chest",
         "nodeId": "overworld_e4_behind_merman",
         "address": "60BA0E",
         "vanillaItem": "Gilded Falcon",
@@ -896,7 +896,7 @@
     },
     {
         "id": 108,
-        "name": "Overworld E4: Chest at mid-level near waterfalls",
+        "name": "Overworld E4: Mid-level waterfall chest",
         "nodeId": "overworld_e4_behind_merman",
         "address": "60BA4A",
         "vanillaItem": "Strength Tonic",
@@ -912,7 +912,7 @@
     },
     {
         "id": 110,
-        "name": "Overworld E4: Chest in left rocky alcove",
+        "name": "Overworld E4: Left rocky alcove chest",
         "nodeId": "overworld_e4",
         "address": "60BAC2",
         "vanillaItem": "Magic Elixyr",
@@ -920,7 +920,7 @@
     },
     {
         "id": 111,
-        "name": "Overworld E4: Left chest in 3 chests group",
+        "name": "Overworld E4: Left chest of trio",
         "nodeId": "overworld_e4",
         "address": "60BAD6",
         "vanillaItem": "30 Gilder",
@@ -928,7 +928,7 @@
     },
     {
         "id": 112,
-        "name": "Overworld E4: Middle chest in 3 chests group",
+        "name": "Overworld E4: Middle chest of trio",
         "nodeId": "overworld_e4",
         "address": "60BAEA",
         "vanillaItem": "30 Gilder",
@@ -936,7 +936,7 @@
     },
     {
         "id": 113,
-        "name": "Overworld E4: Right chest in 3 chests group",
+        "name": "Overworld E4: Right chest of trio",
         "nodeId": "overworld_e4",
         "address": "60BAFE",
         "vanillaItem": "30 Gilder",
@@ -944,7 +944,7 @@
     },
     {
         "id": 114,
-        "name": "Overworld E4: Chest between two cliffs",
+        "name": "Overworld E4: Chest between cliffs",
         "nodeId": "overworld_e4",
         "address": "60BB12",
         "vanillaItem": "Herbs",
@@ -960,7 +960,7 @@
     },
     {
         "id": 116,
-        "name": "Overworld E4: Lower chest in the well",
+        "name": "Overworld E4: Well lower chest",
         "nodeId": "overworld_e4_well",
         "address": [
             "45FC646",
@@ -971,7 +971,7 @@
     },
     {
         "id": 117,
-        "name": "Overworld E4: Upper chest in the well",
+        "name": "Overworld E4: Well upper chest",
         "nodeId": "overworld_e4_well_behind_vines",
         "address": [
             "45FC66E",
@@ -982,7 +982,7 @@
     },
     {
         "id": 118,
-        "name": "Overworld B2: First chest in cave to lake",
+        "name": "Overworld B2: Lake cave, 1st chest",
         "nodeId": "overworld_b2_cave_to_lake",
         "address": "205504E",
         "vanillaItem": "10 Gilder",
@@ -990,7 +990,7 @@
     },
     {
         "id": 119,
-        "name": "Overworld B2: Chest behind deep water in cave to lake",
+        "name": "Overworld B2: Lake cave, 2nd chest",
         "nodeId": "overworld_b2_cave_to_lake_behind_merman",
         "address": "2055062",
         "vanillaItem": "Wonder Essence",
@@ -998,7 +998,7 @@
     },
     {
         "id": 120,
-        "name": "Tarn's Manor: Falling chest in dining room after slaying Murggs",
+        "name": "Tarn's Manor: Dining room chest",
         "nodeId": "tarn_manor",
         "address": "1B49342",
         "vanillaItem": "Strength Tonic",
@@ -1038,7 +1038,7 @@
     },
     {
         "id": 125,
-        "name": "Tarn's Manor: Chest in watery hallway with spikeball",
+        "name": "Tarn's Manor: Spikeball water hallway chest",
         "nodeId": "tarn_manor",
         "address": "1BA5B96",
         "vanillaItem": "Herbs",
@@ -1046,7 +1046,7 @@
     },
     {
         "id": 126,
-        "name": "Tarn's Manor: Chest in right room coming back from the underground",
+        "name": "Tarn's Manor: Underground exit room chest",
         "nodeId": "tarn_manor",
         "address": "1B49266",
         "vanillaItem": "Life Vessel",
@@ -1070,7 +1070,7 @@
     },
     {
         "id": 129,
-        "name": "Tarn's Manor: Item on table in final room",
+        "name": "Tarn's Manor: Final room table item",
         "nodeId": "tarn_manor",
         "address": "1BA5730",
         "spriteAddress": "1BA5D06",
@@ -1079,7 +1079,7 @@
     },
     {
         "id": 130,
-        "name": "Coal Mine: Chest #1 in room where Lyman dies",
+        "name": "Coal Mine: Chest #1 in room with Lyman",
         "nodeId": "coal_mine",
         "address": "EF34BE",
         "vanillaItem": "Herbs",
@@ -1087,7 +1087,7 @@
     },
     {
         "id": 131,
-        "name": "Coal Mine: Chest #2 in room where Lyman dies",
+        "name": "Coal Mine: Chest #2 in room with Lyman",
         "nodeId": "coal_mine",
         "address": "EF34D2",
         "vanillaItem": "30 Gilder",
@@ -1095,7 +1095,7 @@
     },
     {
         "id": 132,
-        "name": "Coal Mine: Chest #3 in room where Lyman dies",
+        "name": "Coal Mine: Chest #3 in room with Lyman",
         "nodeId": "coal_mine",
         "address": "EF34E6",
         "vanillaItem": "Herbs",
@@ -1103,7 +1103,7 @@
     },
     {
         "id": 133,
-        "name": "Coal Mine: Chest #4 in room where Lyman dies",
+        "name": "Coal Mine: Chest #4 in room with Lyman",
         "nodeId": "coal_mine",
         "address": "EF34FA",
         "vanillaItem": "30 Gilder",
@@ -1111,7 +1111,7 @@
     },
     {
         "id": 134,
-        "name": "Coal Mine: Elevated chest in room with many minecarts",
+        "name": "Coal Mine: Minecart room elevated chest",
         "nodeId": "coal_mine",
         "address": "F3BCC2",
         "vanillaItem": "Herbs",
@@ -1119,7 +1119,7 @@
     },
     {
         "id": 135,
-        "name": "Coal Mine: Lower chest in room with many minecarts",
+        "name": "Coal Mine: Minecart room lower chest",
         "nodeId": "coal_mine",
         "address": "F3BCD6",
         "vanillaItem": "Herbs",
@@ -1127,7 +1127,7 @@
     },
     {
         "id": 136,
-        "name": "Coal Mine: Elevated chest in last sector",
+        "name": "Coal Mine: Last sector elevated chest",
         "nodeId": "coal_mine",
         "address": "F7472A",
         "vanillaItem": "Gilded Falcon",
@@ -1135,7 +1135,7 @@
     },
     {
         "id": 137,
-        "name": "Coal Mine: Chest on wooden structure in last minecart starting room",
+        "name": "Coal Mine: Last minecart room chest",
         "nodeId": "coal_mine",
         "address": "10AE572",
         "vanillaItem": "Herbs",
@@ -1143,7 +1143,7 @@
     },
     {
         "id": 138,
-        "name": "Coal Mine: Reward chest for beating the Murggs",
+        "name": "Coal Mine: Murgg fight reward chest",
         "nodeId": "coal_mine",
         "address": "48DBB66",
         "vanillaItem": "Life Vessel",
@@ -1151,7 +1151,7 @@
     },
     {
         "id": 139,
-        "name": "Fairy Pond: First chest in spikeballs pit",
+        "name": "Fairy Pond: Spikeball pit, 1st chest",
         "nodeId": "fairy_pond",
         "address": "246A506",
         "vanillaItem": "Herbs",
@@ -1159,7 +1159,7 @@
     },
     {
         "id": 140,
-        "name": "Fairy Pond: Second chest in spikeballs pit",
+        "name": "Fairy Pond: Spikeball pit, 2nd chest",
         "nodeId": "fairy_pond",
         "address": "246A4DE",
         "vanillaItem": "Life Vessel",
@@ -1167,7 +1167,7 @@
     },
     {
         "id": 141,
-        "name": "Fairy Pond: Chest in bubble jumping room",
+        "name": "Fairy Pond: Bubble jumping room chest",
         "nodeId": "fairy_pond",
         "address": "242F4F6",
         "vanillaItem": "Herbs",
@@ -1175,7 +1175,7 @@
     },
     {
         "id": 142,
-        "name": "Fairy Pond: Top chest in second chained spikeballs room",
+        "name": "Fairy Pond: Spikeball room, top chest",
         "nodeId": "fairy_pond",
         "address": "246A362",
         "vanillaItem": "Herbs",
@@ -1183,7 +1183,7 @@
     },
     {
         "id": 143,
-        "name": "Fairy Pond: Middle chest in second chained spikeballs room",
+        "name": "Fairy Pond: Spikeball room, middle chest",
         "nodeId": "fairy_pond",
         "address": "246A376",
         "vanillaItem": "Herbs",
@@ -1191,7 +1191,7 @@
     },
     {
         "id": 144,
-        "name": "Fairy Pond: Bottom chest in second chained spikeballs room",
+        "name": "Fairy Pond: Spikeball room, bottom chest",
         "nodeId": "fairy_pond",
         "address": "246A38A",
         "vanillaItem": "Herbs",
@@ -1207,7 +1207,7 @@
     },
     {
         "id": 146,
-        "name": "Ancient Shrine: Chest in left aisle of main entrance room",
+        "name": "Ancient Shrine: Entrance, left aisle chest",
         "nodeId": "ancient_shrine",
         "address": "769FFE",
         "vanillaItem": "Herbs",
@@ -1215,7 +1215,7 @@
     },
     {
         "id": 147,
-        "name": "Ancient Shrine: Chest in right aisle of main entrance room",
+        "name": "Ancient Shrine: Entrance, right aisle chest",
         "nodeId": "ancient_shrine",
         "address": "76A012",
         "vanillaItem": "Herbs",
@@ -1223,7 +1223,7 @@
     },
     {
         "id": 148,
-        "name": "Ancient Shrine: Chest in room with sandcape holes and jars",
+        "name": "Ancient Shrine: Sand Cape holes room chest",
         "nodeId": "ancient_shrine_behind_cape",
         "address": "89ED1E",
         "vanillaItem": "Herbs",
@@ -1231,7 +1231,7 @@
     },
     {
         "id": 149,
-        "name": "Ancient Shrine: Chest near left exterior statue",
+        "name": "Ancient Shrine: Left exterior statue chest",
         "nodeId": "ancient_shrine_behind_cape",
         "address": "866AD2",
         "vanillaItem": "Gilded Falcon",
@@ -1239,7 +1239,7 @@
     },
     {
         "id": 150,
-        "name": "Ancient Shrine: Left reward chest after beating boss",
+        "name": "Ancient Shrine: Boss reward, left chest",
         "nodeId": "ancient_shrine_behind_cape",
         "address": "82F0DE",
         "vanillaItem": "Sword",
@@ -1247,7 +1247,7 @@
     },
     {
         "id": 151,
-        "name": "Ancient Shrine: Middle reward chest after beating boss",
+        "name": "Ancient Shrine: Boss reward, middle chest",
         "nodeId": "ancient_shrine_behind_cape",
         "address": "82F08E",
         "vanillaItem": "Long Boots",
@@ -1255,7 +1255,7 @@
     },
     {
         "id": 152,
-        "name": "Ancient Shrine: Right reward chest after beating boss",
+        "name": "Ancient Shrine: Boss reward, right chest",
         "nodeId": "ancient_shrine_behind_cape",
         "address": "82F0F2",
         "vanillaItem": "Life Vessel",
@@ -1263,7 +1263,7 @@
     },
     {
         "id": 153,
-        "name": "Coastal Cave: Chest hidden behind bricks near entrance",
+        "name": "Coastal Cave: Hidden chest behind bricks",
         "nodeId": "coastal_cave",
         "address": "10EDA52",
         "vanillaItem": "Herbs",
@@ -1279,7 +1279,7 @@
     },
     {
         "id": 155,
-        "name": "Coastal Cave: Chest reachable by throwing wood log on water near first key chest",
+        "name": "Coastal Cave: Log chest near 1st key chest",
         "nodeId": "coastal_cave_behind_merman",
         "address": "112683E",
         "vanillaItem": "Herbs",
@@ -1287,7 +1287,7 @@
     },
     {
         "id": 156,
-        "name": "Coastal Cave: Chest on floating wooden structure in 3-buttons hub",
+        "name": "Coastal Cave: 3-button hub dock chest",
         "nodeId": "coastal_cave_behind_merman",
         "address": "1242F92",
         "vanillaItem": "Herbs",
@@ -1295,7 +1295,7 @@
     },
     {
         "id": 157,
-        "name": "Coastal Cave: Chest hidden below bricks in 3-buttons seal room",
+        "name": "Coastal Cave: 3-button seal room hidden chest",
         "nodeId": "coastal_cave",
         "address": "1243596",
         "vanillaItem": "Herbs",
@@ -1311,7 +1311,7 @@
     },
     {
         "id": 159,
-        "name": "Coastal Cave: Chest in room revealed by hitting lever",
+        "name": "Coastal Cave: Prison chest",
         "nodeId": "coastal_cave_behind_merman",
         "address": "115DD9A",
         "vanillaItem": "Gilded Falcon",
@@ -1319,7 +1319,7 @@
     },
     {
         "id": 160,
-        "name": "Coastal Cave: First chest in room with checkpoint",
+        "name": "Coastal Cave: Checkpoint room, 1st chest",
         "nodeId": "coastal_cave_behind_merman",
         "address": "12068F2",
         "vanillaItem": "Life Vessel",
@@ -1327,7 +1327,7 @@
     },
     {
         "id": 161,
-        "name": "Coastal Cave: Second chest in room with checkpoint",
+        "name": "Coastal Cave: Checkpoint room, 2nd chest",
         "nodeId": "coastal_cave_behind_merman",
         "address": "1206852",
         "vanillaItem": "Strength Elixyr",
@@ -1335,7 +1335,7 @@
     },
     {
         "id": 162,
-        "name": "Coastal Cave: Chest on small island in room with elevated key chest",
+        "name": "Coastal Cave: Island by elevated key chest",
         "nodeId": "coastal_cave_behind_merman",
         "address": "1192396",
         "vanillaItem": "30 Gilder",
@@ -1343,7 +1343,7 @@
     },
     {
         "id": 163,
-        "name": "Coastal Cave: Chest reachable by throwing wood log on water near last key chest",
+        "name": "Coastal Cave: Log chest near last key chest",
         "nodeId": "coastal_cave_behind_merman",
         "address": "11CE4B6",
         "vanillaItem": "Wonder Essence",
@@ -1375,7 +1375,7 @@
     },
     {
         "id": 167,
-        "name": "Tower of the Great Tree (basement): Left chest among the two top chests",
+        "name": "Tower of the Great Tree (basement): Top pair, left chest",
         "nodeId": "great_tree_tower",
         "address": "236318A",
         "vanillaItem": "Strength Tonic",
@@ -1383,7 +1383,7 @@
     },
     {
         "id": 168,
-        "name": "Tower of the Great Tree (basement): Right chest among the two top chests",
+        "name": "Tower of the Great Tree (basement): Top pair, right chest",
         "nodeId": "great_tree_tower",
         "address": "236319E",
         "vanillaItem": "Herbs",
@@ -1391,7 +1391,7 @@
     },
     {
         "id": 169,
-        "name": "Tower of the Great Tree (ground): Chest in arena",
+        "name": "Tower of the Great Tree (ground): Arena chest",
         "nodeId": "great_tree_tower",
         "address": "21CE702",
         "vanillaItem": "1 Gilder",
@@ -1399,7 +1399,7 @@
     },
     {
         "id": 170,
-        "name": "Tower of the Great Tree (ground): Chest near left aisle entrance",
+        "name": "Tower of the Great Tree (ground): Left aisle chest",
         "nodeId": "great_tree_tower",
         "address": "21CE586",
         "vanillaItem": "Herbs",
@@ -1407,7 +1407,7 @@
     },
     {
         "id": 171,
-        "name": "Tower of the Great Tree (ground): Chest near right aisle entrance",
+        "name": "Tower of the Great Tree (ground): Right aisle chest",
         "nodeId": "great_tree_tower",
         "address": "21CE496",
         "vanillaItem": "Herbs",
@@ -1423,7 +1423,7 @@
     },
     {
         "id": 173,
-        "name": "Tower of the Great Tree (1F): Left chest in top-right room",
+        "name": "Tower of the Great Tree (1F): Top-right room, left chest",
         "nodeId": "great_tree_tower",
         "address": "220BB3A",
         "vanillaItem": "Herbs",
@@ -1431,7 +1431,7 @@
     },
     {
         "id": 174,
-        "name": "Tower of the Great Tree (1F): Right chest in top-right room",
+        "name": "Tower of the Great Tree (1F): Top-right room, right chest",
         "nodeId": "great_tree_tower",
         "address": "220BAEA",
         "vanillaItem": "Strength Tonic",
@@ -1439,7 +1439,7 @@
     },
     {
         "id": 175,
-        "name": "Tower of the Great Tree (2F): Left chest in top row of storage room",
+        "name": "Tower of the Great Tree (2F): Storage room, top-left chest",
         "nodeId": "great_tree_tower",
         "address": "224388A",
         "vanillaItem": "10 Gilder",
@@ -1447,7 +1447,7 @@
     },
     {
         "id": 176,
-        "name": "Tower of the Great Tree (2F): Right chest in top row of storage room",
+        "name": "Tower of the Great Tree (2F): Storage room, top-right chest",
         "nodeId": "great_tree_tower",
         "address": "224389E",
         "vanillaItem": "Herbs",
@@ -1455,7 +1455,7 @@
     },
     {
         "id": 177,
-        "name": "Tower of the Great Tree (2F): Left chest in bottom row of storage room",
+        "name": "Tower of the Great Tree (2F): Storage room, bottom-left chest",
         "nodeId": "great_tree_tower",
         "address": "22438B2",
         "vanillaItem": "Herbs",
@@ -1463,7 +1463,7 @@
     },
     {
         "id": 178,
-        "name": "Tower of the Great Tree (2F): Right chest in bottom row of storage room",
+        "name": "Tower of the Great Tree (2F): Storage room, bottom-right chest",
         "nodeId": "great_tree_tower",
         "address": "22436BE",
         "vanillaItem": "Strength Tonic",
@@ -1479,7 +1479,7 @@
     },
     {
         "id": 180,
-        "name": "Tower of the Great Tree (2F): Top chest in bottom-right room",
+        "name": "Tower of the Great Tree (2F): Bottom-right room, top chest",
         "nodeId": "great_tree_tower",
         "address": "22437D6",
         "vanillaItem": "30 Gilder",
@@ -1487,7 +1487,7 @@
     },
     {
         "id": 181,
-        "name": "Tower of the Great Tree (2F): Left chest in bottom-right room",
+        "name": "Tower of the Great Tree (2F): Bottom-right room, left chest",
         "nodeId": "great_tree_tower",
         "address": "22437EA",
         "vanillaItem": "1 Gilder",
@@ -1495,7 +1495,7 @@
     },
     {
         "id": 182,
-        "name": "Tower of the Great Tree (2F): Right chest in bottom-right room",
+        "name": "Tower of the Great Tree (2F): Bottom-right room, right chest",
         "nodeId": "great_tree_tower",
         "address": "22437FE",
         "vanillaItem": "Life Vessel",
@@ -1503,7 +1503,7 @@
     },
     {
         "id": 183,
-        "name": "Tower of the Great Tree (3F): Left chest in top-right room",
+        "name": "Tower of the Great Tree (3F): Top-right room, left chest",
         "nodeId": "great_tree_tower",
         "address": "227B1B2",
         "vanillaItem": "30 Gilder",
@@ -1511,7 +1511,7 @@
     },
     {
         "id": 184,
-        "name": "Tower of the Great Tree (3F): Right chest in top-right room",
+        "name": "Tower of the Great Tree (3F): Top-right room, right chest",
         "nodeId": "great_tree_tower",
         "address": "227B1C6",
         "vanillaItem": "Herbs",
@@ -1519,7 +1519,7 @@
     },
     {
         "id": 185,
-        "name": "Tower of the Great Tree (4F): Chest in fireball launcher room",
+        "name": "Tower of the Great Tree (4F): Fireball launcher room chest",
         "nodeId": "great_tree_tower",
         "address": "22B23DA",
         "vanillaItem": "30 Gilder",
@@ -1527,7 +1527,7 @@
     },
     {
         "id": 186,
-        "name": "Tower of the Great Tree (Summit): Left boss reward chest",
+        "name": "Tower of the Great Tree (Summit): Boss reward left chest",
         "nodeId": "great_tree_tower",
         "address": "22EAE3E",
         "vanillaItem": "Agate Crest",
@@ -1535,7 +1535,7 @@
     },
     {
         "id": 187,
-        "name": "Tower of the Great Tree (Summit): Right boss reward chest",
+        "name": "Tower of the Great Tree (Summit): Boss reward right chest",
         "nodeId": "great_tree_tower",
         "address": "22EAE52",
         "vanillaItem": "Garnet Crest",
@@ -1543,7 +1543,7 @@
     },
     {
         "id": 188,
-        "name": "Tower of the Great Tree (Branches): Left chest on great tree branches",
+        "name": "Tower of the Great Tree (Branches): Left chest",
         "nodeId": "great_tree_tower",
         "address": "1064EE",
         "vanillaItem": "Life Vessel",
@@ -1551,7 +1551,7 @@
     },
     {
         "id": 189,
-        "name": "Tower of the Great Tree (Branches): Right chest on great tree branches",
+        "name": "Tower of the Great Tree (Branches): Right chest",
         "nodeId": "great_tree_tower",
         "address": "1064DA",
         "vanillaItem": "Gilded Falcon",
@@ -1559,7 +1559,7 @@
     },
     {
         "id": 190,
-        "name": "Underground Waterway: First chest in entrance room",
+        "name": "Underground Waterway: Entrance, 1st chest",
         "nodeId": "underground_waterway",
         "address": "12B0486",
         "vanillaItem": "Life Vessel",
@@ -1567,7 +1567,7 @@
     },
     {
         "id": 191,
-        "name": "Underground Waterway: Second chest in entrance room",
+        "name": "Underground Waterway: Entrance, 2nd chest",
         "nodeId": "underground_waterway",
         "address": "12B049A",
         "vanillaItem": "Herbs",
@@ -1575,7 +1575,7 @@
     },
     {
         "id": 192,
-        "name": "Underground Waterway: Chest on pillar accessible by falling from engine room",
+        "name": "Underground Waterway: Pillar chest reached from engine room pit",
         "nodeId": "underground_waterway",
         "address": "12DFB96",
         "vanillaItem": "Gilded Falcon",
@@ -1583,7 +1583,7 @@
     },
     {
         "id": 193,
-        "name": "Underground Waterway: Chest in room behind waterfall",
+        "name": "Underground Waterway: Room behind waterfall chest",
         "nodeId": "underground_waterway",
         "address": [
             "1318B76",
@@ -1594,7 +1594,7 @@
     },
     {
         "id": 194,
-        "name": "Underground Waterway: Chest in last room top-right corner",
+        "name": "Underground Waterway: Last room top-right chest",
         "nodeId": "underground_waterway",
         "address": [
             "1318BEE",
@@ -1629,7 +1629,7 @@
     },
     {
         "id": 198,
-        "name": "Lars Crypt: Corner chest after climbing stairs from zombies' pit",
+        "name": "Lars Crypt: Chest by zombie pit stairs",
         "nodeId": "lars_crypt",
         "address": "67964E",
         "vanillaItem": "Herbs",
@@ -1637,7 +1637,7 @@
     },
     {
         "id": 199,
-        "name": "Lars Crypt: Chest in top-left corner of second pit",
+        "name": "Lars Crypt: Second pit top-left chest",
         "nodeId": "lars_crypt",
         "address": "6F1366",
         "vanillaItem": "Gilded Falcon",
@@ -1645,7 +1645,7 @@
     },
     {
         "id": 200,
-        "name": "Lars Crypt: Chest at the bottom of moving platforms vertical room",
+        "name": "Lars Crypt: Moving platforms room bottom chest",
         "nodeId": "lars_crypt",
         "address": "6F12DA",
         "vanillaItem": "Strength Tonic",
@@ -1653,7 +1653,7 @@
     },
     {
         "id": 201,
-        "name": "Lars Crypt: Upper boss reward chest",
+        "name": "Lars Crypt: Boss reward upper chest",
         "nodeId": "lars_crypt",
         "address": "72E61A",
         "vanillaItem": "Magic Seed",
@@ -1661,7 +1661,7 @@
     },
     {
         "id": 202,
-        "name": "Lars Crypt: Middle boss reward chest",
+        "name": "Lars Crypt: Boss reward middle chest",
         "nodeId": "lars_crypt",
         "address": "72E62E",
         "vanillaItem": "Earth Scroll",
@@ -1669,7 +1669,7 @@
     },
     {
         "id": 203,
-        "name": "Lars Crypt: Lower boss reward chest",
+        "name": "Lars Crypt: Boss reward lower chest",
         "nodeId": "lars_crypt",
         "address": "72E642",
         "vanillaItem": "Life Vessel",
@@ -1677,7 +1677,7 @@
     },
     {
         "id": 204,
-        "name": "Lars Crypt: Boss reward chest isolated to the left",
+        "name": "Lars Crypt: Boss reward isolated left chest",
         "nodeId": "lars_crypt",
         "address": "72E656",
         "vanillaItem": "Ruby Crest",
@@ -1685,7 +1685,7 @@
     },
     {
         "id": 205,
-        "name": "Magyscar: Left chest in watery triple chest room",
+        "name": "Magyscar: Water room, left chest",
         "nodeId": "magyscar",
         "address": "151BA8A",
         "vanillaItem": "30 Gilder",
@@ -1693,7 +1693,7 @@
     },
     {
         "id": 206,
-        "name": "Magyscar: Top-right chest in watery triple chest room",
+        "name": "Magyscar: Water room, top-right chest",
         "nodeId": "magyscar",
         "address": "151BA76",
         "vanillaItem": "30 Gilder",
@@ -1701,7 +1701,7 @@
     },
     {
         "id": 207,
-        "name": "Magyscar: Bottom-right chest in watery triple chest room",
+        "name": "Magyscar: Water room, bottom-right chest",
         "nodeId": "magyscar",
         "address": "151BDFA",
         "vanillaItem": "Strength Tonic",
@@ -1709,7 +1709,7 @@
     },
     {
         "id": 208,
-        "name": "Magyscar: Chest behind vines in switchable platforms room",
+        "name": "Magyscar: Switch platform room, behind vines",
         "nodeId": "magyscar_behind_bomb_or_fire_wand",
         "address": "14E252A",
         "vanillaItem": "Gilded Falcon",
@@ -1717,7 +1717,7 @@
     },
     {
         "id": 209,
-        "name": "Magyscar: Chest in room with pillars and smashing spikeballs",
+        "name": "Magyscar: Pillars and spikeballs room chest",
         "nodeId": "magyscar_behind_bomb_or_fire_wand",
         "address": "14E249E",
         "vanillaItem": "Life Vessel",
@@ -1725,7 +1725,7 @@
     },
     {
         "id": 210,
-        "name": "Magyscar: Elevated chest in small room with spinning spikeballs",
+        "name": "Magyscar: Spinning spikeball room chest",
         "nodeId": "magyscar_behind_bomb_or_fire_wand",
         "address": "151BA9E",
         "vanillaItem": "Herbs",
@@ -1741,7 +1741,7 @@
     },
     {
         "id": 212,
-        "name": "Magyscar: Upper chest in room with elevator controlled by switch",
+        "name": "Magyscar: Elevator room upper chest",
         "nodeId": "magyscar_behind_bomb_or_fire_wand",
         "address": "15551D6",
         "vanillaItem": "Magic Elixyr",
@@ -1749,7 +1749,7 @@
     },
     {
         "id": 213,
-        "name": "Magyscar: Lower hidden chest in room with elevator controlled by switch",
+        "name": "Magyscar: Elevator room lower hidden chest",
         "nodeId": "magyscar_behind_bomb_or_fire_wand",
         "address": "1555046",
         "vanillaItem": "Strength Tonic",
@@ -1757,7 +1757,7 @@
     },
     {
         "id": 214,
-        "name": "Magyscar: Chest behind vines in room with switch giving torch and lowering platforms",
+        "name": "Magyscar: Lowering platforms room, behind vines",
         "nodeId": "magyscar_behind_bomb_or_fire_wand",
         "address": "158F052",
         "vanillaItem": "30 Gilder",
@@ -1765,7 +1765,7 @@
     },
     {
         "id": 215,
-        "name": "Magyscar: First chest in vines hallway after room with 4 magic switches",
+        "name": "Magyscar: Vine hallway, 1st chest",
         "nodeId": "magyscar_behind_bomb",
         "address": "1627B7E",
         "vanillaItem": "Magic Elixyr",
@@ -1773,7 +1773,7 @@
     },
     {
         "id": 216,
-        "name": "Magyscar: Second chest in vines hallway after room with 4 magic switches",
+        "name": "Magyscar: Vine hallway, 2nd chest",
         "nodeId": "magyscar_behind_bomb",
         "address": "1627B92",
         "vanillaItem": "Wonder Essence",
@@ -1781,7 +1781,7 @@
     },
     {
         "id": 217,
-        "name": "Magyscar: Third chest in vines hallway after room with 4 magic switches",
+        "name": "Magyscar: Vine hallway, 3rd chest",
         "nodeId": "magyscar_behind_bomb",
         "address": "1627BA6",
         "vanillaItem": "Strength Elixyr",
@@ -1798,7 +1798,7 @@
 
     {
         "id": 219,
-        "name": "Reptile Lair: Chest in side cavern accessible from overworld",
+        "name": "Reptile Lair: Side cavern chest",
         "nodeId": "reptile_lair_side_cavern",
         "address": "1482332",
         "vanillaItem": "Herbs",
@@ -1806,7 +1806,7 @@
     },
     {
         "id": 220,
-        "name": "Reptile Lair: Lower chest in main flooded room",
+        "name": "Reptile Lair: Flooded room lower chest",
         "nodeId": "reptile_lair",
         "address": [
             "134C5A6",
@@ -1817,7 +1817,7 @@
     },
     {
         "id": 221,
-        "name": "Reptile Lair: Left elevated chest in main flooded room",
+        "name": "Reptile Lair: Flooded room left elevated chest",
         "nodeId": "reptile_lair",
         "address": [
             "134C5BA",
@@ -1828,7 +1828,7 @@
     },
     {
         "id": 222,
-        "name": "Reptile Lair: Chest on wooden structure to the right of main flooded room",
+        "name": "Reptile Lair: Flooded room right platform chest",
         "nodeId": "reptile_lair_behind_flail",
         "address": [
             "134C5CE",
@@ -1839,7 +1839,7 @@
     },
     {
         "id": 223,
-        "name": "Reptile Lair: Chest in room with 3 respawning lizard statues",
+        "name": "Reptile Lair: First key room chest",
         "nodeId": "reptile_lair_behind_flail",
         "address": "134C79A",
         "vanillaItem": "Herbs",
@@ -1847,7 +1847,7 @@
     },
     {
         "id": 224,
-        "name": "Reptile Lair: Chest next to stairs after leaving main flooded room using right stairs",
+        "name": "Reptile Lair: Pillar room chest by stairs",
         "nodeId": "reptile_lair_behind_flail",
         "address": "5881A86",
         "vanillaItem": "Herbs",
@@ -1855,7 +1855,7 @@
     },
     {
         "id": 225,
-        "name": "Reptile Lair: Chest next to stairs after moving fireballs room",
+        "name": "Reptile Lair: Chest by stairs after moving fireball",
         "nodeId": "reptile_lair_behind_flail",
         "address": [
             "1403696",
@@ -1866,7 +1866,7 @@
     },
     {
         "id": 226,
-        "name": "Reptile Lair: Chest in room with two wooden bridges",
+        "name": "Reptile Lair: Wooden bridge room chest",
         "nodeId": "reptile_lair_behind_flail",
         "address": [
             "1403786",
@@ -1877,7 +1877,7 @@
     },
     {
         "id": 227,
-        "name": "Reptile Lair: Chest in room with vibrating spikeballs",
+        "name": "Reptile Lair: Vibrating spikeball room chest",
         "nodeId": "reptile_lair_behind_flail",
         "address": [
             "1403BAA",
@@ -1888,7 +1888,7 @@
     },
     {
         "id": 228,
-        "name": "Reptile Lair: Left chest in boss reward room",
+        "name": "Reptile Lair: Boss reward left chest",
         "nodeId": "reptile_lair_behind_flail",
         "address": [
             "14430D2",
@@ -1899,7 +1899,7 @@
     },
     {
         "id": 229,
-        "name": "Reptile Lair: Right chest in boss reward room",
+        "name": "Reptile Lair: Boss reward right chest",
         "nodeId": "reptile_lair_behind_flail",
         "address": [
             "14430E6",
@@ -1918,7 +1918,7 @@
     },
     {
         "id": 231,
-        "name": "Torla Mountain: Chest in stompable flamethrowers hallway",
+        "name": "Torla Mountain: Flamethrower hallway chest",
         "nodeId": "torla_mountain",
         "address": "6034D7E",
         "vanillaItem": "Herbs",
@@ -1926,7 +1926,7 @@
     },
     {
         "id": 232,
-        "name": "Torla Mountain: Chest in top-right corner of room with phoenixes and flamethrowers",
+        "name": "Torla Mountain: Phoenix room top-right chest",
         "nodeId": "torla_mountain",
         "address": "60723FE",
         "vanillaItem": "Wonder Essence",
@@ -1934,7 +1934,7 @@
     },
     {
         "id": 233,
-        "name": "Torla Mountain: Right chest in checkpoint teleporter room",
+        "name": "Torla Mountain: Checkpoint room right chest",
         "nodeId": "torla_mountain",
         "address": "60B049E",
         "vanillaItem": "Charm Boots",
@@ -1942,7 +1942,7 @@
     },
     {
         "id": 234,
-        "name": "Torla Mountain: Chest in pit below wooden bridge",
+        "name": "Torla Mountain: Pit below wooden bridge",
         "nodeId": "torla_mountain_behind_spring",
         "address": "6132702",
         "vanillaItem": "Gilded Falcon",
@@ -1966,7 +1966,7 @@
     },
     {
         "id": 237,
-        "name": "Nirude's Lair: Chest hidden in passageway behind statue, accessible from outside",
+        "name": "Nirude's Lair: Hidden passage chest behind statue",
         "nodeId": "nirude_lair",
         "address": "5C29D26",
         "vanillaItem": "Gilded Falcon",
@@ -1974,7 +1974,7 @@
     },
     {
         "id": 238,
-        "name": "Nirude's Lair: Chest on left side of cavern hallway with statues",
+        "name": "Nirude's Lair: Statue hallway left side chest",
         "nodeId": "nirude_lair",
         "address": "5BF18B6",
         "vanillaItem": "Herbs",
@@ -1982,7 +1982,7 @@
     },
     {
         "id": 239,
-        "name": "Nirude's Lair: Right elevated chest in entrance room",
+        "name": "Nirude's Lair: Entrance right elevated chest",
         "nodeId": "nirude_lair",
         "address": "5BF1852",
         "vanillaItem": "Herbs",
@@ -1990,7 +1990,7 @@
     },
     {
         "id": 240,
-        "name": "Overworld E1: Left chest in two chests group",
+        "name": "Overworld E1: Left chest of pair",
         "nodeId": "nirude_lair",
         "address": [
             "5480AA",
@@ -2001,7 +2001,7 @@
     },
     {
         "id": 241,
-        "name": "Overworld E1: Right chest in two chests group",
+        "name": "Overworld E1: Right chest of pair",
         "nodeId": "nirude_lair",
         "address": [
             "5480BE",
@@ -2012,7 +2012,7 @@
     },
     {
         "id": 242,
-        "name": "Nirude's Lair: Chest in room with spikes and moving platforms",
+        "name": "Nirude's Lair: Spike and platform room chest",
         "nodeId": "nirude_lair",
         "address": "5B833CE",
         "vanillaItem": "Herbs",
@@ -2020,7 +2020,7 @@
     },
     {
         "id": 243,
-        "name": "Overworld E1: Chest on cliff near top-left corner",
+        "name": "Overworld E1: Top-left cliff chest",
         "nodeId": "nirude_lair",
         "address": [
             "548096",
@@ -2031,7 +2031,7 @@
     },
     {
         "id": 244,
-        "name": "Nirude's Lair: Chest hidden behind moving statue",
+        "name": "Nirude's Lair: Hidden chest behind moving statue",
         "nodeId": "nirude_lair",
         "address": "5B4BAFE",
         "vanillaItem": "Strength Elixyr",
@@ -2039,7 +2039,7 @@
     },
     {
         "id": 245,
-        "name": "Nirude's Lair: Upper falling chest in elevated arena room",
+        "name": "Nirude's Lair: Elevated arena, upper chest",
         "nodeId": "nirude_lair",
         "address": "5B4BAEA",
         "vanillaItem": "Life Vessel",
@@ -2047,7 +2047,7 @@
     },
     {
         "id": 246,
-        "name": "Nirude's Lair: Lower falling chest in elevated arena room",
+        "name": "Nirude's Lair: Elevated arena, lower chest",
         "nodeId": "nirude_lair",
         "address": "5B4BAD6",
         "vanillaItem": "Herbs",
@@ -2072,7 +2072,7 @@
     },
     {
         "id": 248,
-        "name": "Nirude's Lair: Boss reward item given by Miming",
+        "name": "Nirude's Lair: Boss reward from Miming",
         "nodeId": "nirude_lair",
         "address": [
             "547936",
@@ -2087,7 +2087,7 @@
     },
     {
         "id": 249,
-        "name": "Nava's Keep: Chest buried in ground, raising after beating enemies",
+        "name": "Nava's Keep: Buried chest raised after defeating enemies",
         "nodeId": "nava_keep",
         "address": "5CD9C82",
         "vanillaItem": "Gilded Falcon",
@@ -2095,7 +2095,7 @@
     },
     {
         "id": 250,
-        "name": "Nava's Keep: Chest in room with hidden paths",
+        "name": "Nava's Keep: Hidden path room chest",
         "nodeId": "nava_keep",
         "address": "5D14FEE",
         "vanillaItem": "Herbs",
@@ -2103,7 +2103,7 @@
     },
     {
         "id": 251,
-        "name": "Nava's Keep: Elevated chest on Nava's island",
+        "name": "Nava's Keep: Nava's island elevated chest",
         "nodeId": "nava_keep",
         "address": "5D47406",
         "vanillaItem": "Life Vessel",
@@ -2111,7 +2111,7 @@
     },
     {
         "id": 252,
-        "name": "Nava's Keep: Chest left to the house on Nava's island",
+        "name": "Nava's Keep: Nava's island left chest",
         "nodeId": "nava_keep",
         "address": "5D4742E",
         "vanillaItem": "Wind Book",
@@ -2119,7 +2119,7 @@
     },
     {
         "id": 253,
-        "name": "Nava's Keep: Falling item revealed using Zolist's Stone",
+        "name": "Nava's Keep: Zolist's Stone revealed item",
         "nodeId": "nava_keep",
         "address": "5D73782",
         "spriteAddress": "5D73962",
@@ -2128,7 +2128,7 @@
     },
     {
         "id": 254,
-        "name": "Merrick's Shop: Item traded for 15 Gilded Falcons",
+        "name": "Merrick's Shop: 15 Gilded Falcons",
         "nodeId": "merrick_shop_1",
         "address": "1EBF67C",
         "spriteAddress": [
@@ -2141,7 +2141,7 @@
     },
     {
         "id": 255,
-        "name": "Merrick's Shop: Item traded for 20 Gilded Falcons",
+        "name": "Merrick's Shop: 20 Gilded Falcons",
         "nodeId": "merrick_shop_2",
         "address": "1EBF6B4",
         "spriteAddress": [
@@ -2155,7 +2155,7 @@
     },
     {
         "id": 256,
-        "name": "Merrick's Shop: Item traded for 25 Gilded Falcons",
+        "name": "Merrick's Shop: 25 Gilded Falcons",
         "nodeId": "merrick_shop_3",
         "address": "1EBF774",
         "spriteAddress": [
@@ -2168,7 +2168,7 @@
     },
     {
         "id": 257,
-        "name": "Merrick's Shop: Item traded for 30 Gilded Falcons",
+        "name": "Merrick's Shop: 30 Gilded Falcons",
         "nodeId": "merrick_shop_4",
         "address": "1EBF6E4",
         "spriteAddress": [
@@ -2182,7 +2182,7 @@
     },
     {
         "id": 258,
-        "name": "Merrick's Shop: Item traded for 35 Gilded Falcons",
+        "name": "Merrick's Shop: 35 Gilded Falcons",
         "nodeId": "merrick_shop_5",
         "address": "1EBF7AC",
         "spriteAddress": [
@@ -2195,7 +2195,7 @@
     },
     {
         "id": 259,
-        "name": "Merrick's Shop: Item traded for 40 Gilded Falcons",
+        "name": "Merrick's Shop: 40 Gilded Falcons",
         "nodeId": "merrick_shop_6",
         "address": "1EBF714",
         "spriteAddress": [
@@ -2209,7 +2209,7 @@
     },
     {
         "id": 260,
-        "name": "Merrick's Shop: Item traded for 45 Gilded Falcons",
+        "name": "Merrick's Shop: 45 Gilded Falcons",
         "nodeId": "merrick_shop_7",
         "address": "1EBF7E4",
         "spriteAddress": [
@@ -2222,7 +2222,7 @@
     },
     {
         "id": 261,
-        "name": "Merrick's Shop: Item traded for 50 Gilded Falcons",
+        "name": "Merrick's Shop: 50 Gilded Falcons",
         "nodeId": "merrick_shop_8",
         "address": "1EBF742",
         "spriteAddress": "1EBF9BA",
@@ -2298,7 +2298,7 @@
     },
     {
         "id": 267,
-        "name": "Lurvy's Shop: Item #5 replacement when bought once",
+        "name": "Lurvy's Shop: Item #5, 2nd stock",
         "nodeId": "lurvy_shop_unique",
         "address": "56BFACF",
         "spriteAddress": "56C0046",
@@ -2311,7 +2311,7 @@
     },
     {
         "id": 268,
-        "name": "Lurvy's Shop: Item #5 replacement when bought twice",
+        "name": "Lurvy's Shop: Item #5, 3rd stock",
         "nodeId": "lurvy_shop_repeatable",
         "address": "56BFB8A",
         "spriteAddress": "56C005A",
@@ -2324,7 +2324,7 @@
     },
     {
         "id": 269,
-        "name": "Lurvy's Shop: Item obtained after repairing Broken Armor",
+        "name": "Lurvy's Shop: Broken Armor repair",
         "nodeId": "lurvy_shop_repair",
         "address": "56BFF51",
         "spriteAddress": "56C0096",
@@ -2385,7 +2385,7 @@
     },
     {
         "id": 274,
-        "name": "Lake Shrine Exterior (ramparts): Chest in red forcefield generator room",
+        "name": "Lake Shrine Exterior (ramparts): Red generator room chest",
         "nodeId": "lake_shrine_exterior_behind_bow",
         "address": "4D7AAAA",
         "vanillaItem": "Herbs",
@@ -2393,7 +2393,7 @@
     },
     {
         "id": 275,
-        "name": "Lake Shrine Exterior (ramparts): Chest in blue forcefield generator room",
+        "name": "Lake Shrine Exterior (ramparts): Blue generator room chest",
         "nodeId": "lake_shrine_exterior_behind_bow",
         "address": "4D7AABE",
         "vanillaItem": "Herbs",
@@ -2401,7 +2401,7 @@
     },
     {
         "id": 276,
-        "name": "Lake Shrine Exterior (ramparts): Left chest behind blue forcefield in left stairway room",
+        "name": "Lake Shrine Exterior (ramparts): Left stairway chest behind blue forcefield",
         "nodeId": "lake_shrine_exterior_behind_bow",
         "address": "4DA8A5E",
         "vanillaItem": "Herbs",
@@ -2409,7 +2409,7 @@
     },
     {
         "id": 277,
-        "name": "Lake Shrine Exterior (ramparts): Hidden chest in left aisle",
+        "name": "Lake Shrine Exterior (ramparts): Left aisle hidden chest",
         "nodeId": "lake_shrine_exterior_behind_bow",
         "address": "4D44D92",
         "vanillaItem": "Strength Tonic",
@@ -2417,7 +2417,7 @@
     },
     {
         "id": 278,
-        "name": "Lake Shrine Exterior (garden): Chest to the left of Lake Shrine Interior gate",
+        "name": "Lake Shrine Exterior (garden): Chest left of interior gate",
         "nodeId": "lake_shrine_exterior_behind_bow",
         "address": "5DE3796",
         "vanillaItem": "Gilded Falcon",
@@ -2425,7 +2425,7 @@
     },
     {
         "id": 279,
-        "name": "Lake Shrine Exterior (garden): Chest to the right of Lake Shrine Interior gate",
+        "name": "Lake Shrine Exterior (garden): Chest right of interior gate",
         "nodeId": "lake_shrine_exterior_behind_bow",
         "address": "5DE37AA",
         "vanillaItem": "Magic Seed",
@@ -2433,7 +2433,7 @@
     },
     {
         "id": 280,
-        "name": "Lake Shrine Interior (0F): Chest in left aisle kitchen opened after solving the dining room riddle",
+        "name": "Lake Shrine Interior (0F): Left aisle kitchen chest",
         "nodeId": "lake_shrine_interior",
         "address": "4AC97EA",
         "vanillaItem": "Life Vessel",
@@ -2441,7 +2441,7 @@
     },
     {
         "id": 281,
-        "name": "Lake Shrine Interior (0F): Elevated chest in left aisle armors room",
+        "name": "Lake Shrine Interior (0F): Left aisle armor room chest",
         "nodeId": "lake_shrine_interior",
         "address": "4AFD6A2",
         "vanillaItem": "Strength Tonic",
@@ -2449,7 +2449,7 @@
     },
     {
         "id": 282,
-        "name": "Lake Shrine Interior (0F): Chest in right aisle library",
+        "name": "Lake Shrine Interior (0F): Right aisle library chest",
         "nodeId": "lake_shrine_interior",
         "address": "4B7DF06",
         "vanillaItem": "Herbs",
@@ -2457,7 +2457,7 @@
     },
     {
         "id": 283,
-        "name": "Lake Shrine Interior (0F): Chest hidden inside armor in right aisle",
+        "name": "Lake Shrine Interior (0F): Right aisle, chest hidden in armor",
         "nodeId": "lake_shrine_interior",
         "address": "4B7DE02",
         "vanillaItem": "Herbs",
@@ -2465,7 +2465,7 @@
     },
     {
         "id": 284,
-        "name": "Lake Shrine Interior (0F): Chest obtained falling from above in right aisle",
+        "name": "Lake Shrine Interior (0F): Right aisle, chest reached by falling",
         "nodeId": "lake_shrine_interior_behind_spring",
         "address": "4B3D3CE",
         "vanillaItem": "Wonder Essence",
@@ -2473,7 +2473,7 @@
     },
     {
         "id": 285,
-        "name": "Lake Shrine Interior (left tower): Chest in left tower stairway",
+        "name": "Lake Shrine Interior (left tower): Stairway chest",
         "nodeId": "lake_shrine_interior",
         "address": "4AFD5C6",
         "vanillaItem": "Herbs",
@@ -2481,7 +2481,7 @@
     },
     {
         "id": 286,
-        "name": "Lake Shrine Interior (1F): Chest inside bedroom with flamethrowers",
+        "name": "Lake Shrine Interior (1F): Flamethrower bedroom chest",
         "nodeId": "lake_shrine_interior",
         "address": "4C237A2",
         "vanillaItem": "Magic Elixyr",
@@ -2489,7 +2489,7 @@
     },
     {
         "id": 287,
-        "name": "Lake Shrine Interior (1F): Chest inside bedroom with 6 switches",
+        "name": "Lake Shrine Interior (1F): Six-switch bedroom chest",
         "nodeId": "lake_shrine_interior",
         "address": "4C236C6",
         "vanillaItem": "Herbs",
@@ -2497,7 +2497,7 @@
     },
     {
         "id": 288,
-        "name": "Lake Shrine Interior (1F): Chest inside archery trial with 9 orbs",
+        "name": "Lake Shrine Interior (1F): Archery trial chest",
         "nodeId": "lake_shrine_interior",
         "address": "4C235FE",
         "vanillaItem": "Wonder Essence",
@@ -2505,7 +2505,7 @@
     },
     {
         "id": 289,
-        "name": "Lake Shrine Interior (1F): Chest hidden below bricks in room with hole",
+        "name": "Lake Shrine Interior (1F): Chest hidden below bricks",
         "nodeId": "lake_shrine_interior_behind_spring",
         "address": "4C58BD6",
         "vanillaItem": "Strength Tonic",
@@ -2513,7 +2513,7 @@
     },
     {
         "id": 290,
-        "name": "Lake Shrine Interior (balcony): Chest on left aisle balconies",
+        "name": "Lake Shrine Interior (balcony): Left aisle balcony chest",
         "nodeId": "lake_shrine_interior",
         "address": "4E104F6",
         "vanillaItem": "Wonder Essence",
@@ -2521,7 +2521,7 @@
     },
     {
         "id": 291,
-        "name": "Lake Shrine Interior (balcony): Chest on right aisle balconies",
+        "name": "Lake Shrine Interior (balcony): Right aisle balcony chest",
         "nodeId": "lake_shrine_interior_behind_spring",
         "address": "4E4660E",
         "vanillaItem": "Magic Elixyr",
@@ -2529,7 +2529,7 @@
     },
     {
         "id": 314,
-        "name": "Wendell's Dream: Chest hidden behind stone column",
+        "name": "Wendell's Dream: Hidden chest behind arch",
         "nodeId": "wendells_dream",
         "address": "B00A86",
         "vanillaItem": "Herbs",
@@ -2538,7 +2538,7 @@
     },
     {
         "id": 315,
-        "name": "Wendell's Dream: Chest reached by backtracking after hitting final lever",
+        "name": "Wendell's Dream: Final lever backtrack chest",
         "nodeId": "wendells_dream",
         "address": "B00A9A",
         "vanillaItem": "Gilded Falcon",
@@ -2547,7 +2547,7 @@
     },
     {
         "id": 316,
-        "name": "Olen's Nightmare: Chest dropped after killing the 4 Murggs (timed)",
+        "name": "Olen's Nightmare: Defeat murggs chest",
         "nodeId": "olens_nightmare",
         "address": "4F9F582",
         "vanillaItem": "Gilded Falcon",
@@ -2556,7 +2556,7 @@
     },
     {
         "id": 317,
-        "name": "Bonaire's Dream: Chest behind door guarded by two dragons",
+        "name": "Bonaire's Dream: Chest behind final locked door",
         "nodeId": "bonaires_dream",
         "address": "A8C6B2",
         "vanillaItem": "Life Vessel",
@@ -2565,7 +2565,7 @@
     },
     {
         "id": 318,
-        "name": "Bonaire's Dream: Chest after teleporter behind Life Vessel room",
+        "name": "Bonaire's Dream: Chest in final cave",
         "nodeId": "bonaires_dream",
         "address": "A8C69E",
         "vanillaItem": "Gilded Falcon",
@@ -2574,7 +2574,7 @@
     },
     {
         "id": 319,
-        "name": "Kline's Nightmare: Chest on high platform in angel statue room",
+        "name": "Kline's Nightmare: Angel statue room chest",
         "nodeId": "klines_nightmare",
         "address": "1D6CB56",
         "vanillaItem": "Gilded Falcon",
@@ -2583,7 +2583,7 @@
     },
     {
         "id": 320,
-        "name": "Kline's Nightmare: Chest in first ice pillar room of east tower",
+        "name": "Kline's Nightmare: Right tower first floor chest",
         "nodeId": "klines_nightmare",
         "address": "1D261F6",
         "vanillaItem": "Life Vessel",
@@ -2592,7 +2592,7 @@
     },
     {
         "id": 321,
-        "name": "Kline's Nightmare: Chest on small ledge in top center tower",
+        "name": "Kline's Nightmare: Top center tower lower ledge chest",
         "nodeId": "klines_nightmare",
         "address": "1DAA322",
         "vanillaItem": "Herbs",
@@ -2601,7 +2601,7 @@
     },
     {
         "id": 322,
-        "name": "Kline's Nightmare: Chest east of top door in top center tower",
+        "name": "Kline's Nightmare: Top center tower upper ledge chest",
         "nodeId": "klines_nightmare",
         "address": "1DAA336",
         "vanillaItem": "Strength Tonic",
@@ -2610,7 +2610,7 @@
     },
     {
         "id": 323,
-        "name": "Giles's Dream: Left chest in western spike room",
+        "name": "Giles's Dream: Spike pit left chest",
         "nodeId": "giless_dream",
         "address": "17F3D66",
         "vanillaItem": "Herbs",
@@ -2619,7 +2619,7 @@
     },
     {
         "id": 324,
-        "name": "Giles's Dream: Right chest in western spike room",
+        "name": "Giles's Dream: Spike pit right chest",
         "nodeId": "giless_dream",
         "address": "17F3D7A",
         "vanillaItem": "Herbs",
@@ -2628,7 +2628,7 @@
     },
     {
         "id": 325,
-        "name": "Giles's Dream: Left chest beside entrance of save point room",
+        "name": "Giles's Dream: Checkpoint room left chest",
         "nodeId": "giless_dream",
         "address": "183FFF6",
         "vanillaItem": "Herbs",
@@ -2637,7 +2637,7 @@
     },
     {
         "id": 326,
-        "name": "Giles's Dream: Right chest beside entrance of save point room",
+        "name": "Giles's Dream: Checkpoint room right chest",
         "nodeId": "giless_dream",
         "address": "183FFE2",
         "vanillaItem": "Herbs",
@@ -2646,7 +2646,7 @@
     },
     {
         "id": 327,
-        "name": "Giles's Dream: Chest in spike room below left hole of save point room",
+        "name": "Giles's Dream: Left spike pit chest",
         "nodeId": "giless_dream",
         "address": "19946E6",
         "vanillaItem": "Herbs",
@@ -2655,7 +2655,7 @@
     },
     {
         "id": 328,
-        "name": "Giles's Dream: First chest in lower room with 3 Soul Eaters",
+        "name": "Giles's Dream: Cross shaped pit, 1st chest",
         "nodeId": "giless_dream",
         "address": "187DF6A",
         "vanillaItem": "Herbs",
@@ -2664,7 +2664,7 @@
     },
     {
         "id": 329,
-        "name": "Giles's Dream: Second chest in lower room with 3 Soul Eaters",
+        "name": "Giles's Dream: Cross shaped pit, 2nd chest",
         "nodeId": "giless_dream",
         "address": "187DF7E",
         "vanillaItem": "Herbs",
@@ -2673,7 +2673,7 @@
     },
     {
         "id": 330,
-        "name": "Giles's Dream: Chest beside hole and ice cube",
+        "name": "Giles's Dream: Chest by hole and ice cube",
         "nodeId": "giless_dream",
         "address": "187DF1A",
         "vanillaItem": "Gilded Falcon",
@@ -2691,7 +2691,7 @@
     },
     {
         "id": 332,
-        "name": "Giles's Dream: Chest at end of maze room (timed)",
+        "name": "Giles's Dream: Maze room chest",
         "nodeId": "giless_dream",
         "address": "18C6706",
         "vanillaItem": "Life Vessel",
@@ -2700,7 +2700,7 @@
     },
     {
         "id": 333,
-        "name": "Giles's Dream: Chest appearing after killing 4 Bug Bags",
+        "name": "Giles's Dream: Teleport room chest",
         "nodeId": "giless_dream",
         "address": "194B5EE",
         "vanillaItem": "30 Gilder",
@@ -2709,7 +2709,7 @@
     },
     {
         "id": 334,
-        "name": "Meia's Dream: Chest west of central floating platform",
+        "name": "Meia's Dream: Chest left of central platform",
         "nodeId": "meias_dream",
         "address": "5F7E64E",
         "vanillaItem": "Life Vessel",
@@ -2718,7 +2718,7 @@
     },
     {
         "id": 335,
-        "name": "Meia's Dream: Chest beside save teleporter",
+        "name": "Meia's Dream: Chest by checkpoint",
         "nodeId": "meias_dream",
         "address": "5F7E626",
         "vanillaItem": "Gilded Falcon",
@@ -2736,7 +2736,7 @@
     },
     {
         "id": 337,
-        "name": "Elene's Dream: Left chest in jump off Meia area",
+        "name": "Elene's Dream: Jump off Meia area left chest",
         "nodeId": "elenes_dream",
         "address": "D6725A",
         "vanillaItem": "Herbs",
@@ -2745,7 +2745,7 @@
     },
     {
         "id": 338,
-        "name": "Elene's Dream: Right chest in jump off Meia area",
+        "name": "Elene's Dream: Jump off Meia area right chest",
         "nodeId": "elenes_dream",
         "address": "D6726E",
         "vanillaItem": "Herbs",
@@ -2772,7 +2772,7 @@
     },
     {
         "id": 341,
-        "name": "Elene's Dream: Chest on ledge right of waterfalls",
+        "name": "Elene's Dream: Ledge right of waterfalls chest",
         "nodeId": "elenes_dream",
         "address": "D1D1CA",
         "vanillaItem": "Herbs",
@@ -2781,7 +2781,7 @@
     },
     {
         "id": 342,
-        "name": "Elene's Dream: Chest on ledge left of waterfalls",
+        "name": "Elene's Dream: Ledge left of waterfalls chest",
         "nodeId": "elenes_dream",
         "address": "D1D1DE",
         "vanillaItem": "Gilded Falcon",
@@ -2799,7 +2799,7 @@
     },
     {
         "id": 344,
-        "name": "Elene's Dream: Left chest in water and sand passageway",
+        "name": "Elene's Dream: Water and sand passageway left chest",
         "nodeId": "elenes_dream",
         "address": "BD3896",
         "vanillaItem": "Herbs",
@@ -2808,7 +2808,7 @@
     },
     {
         "id": 345,
-        "name": "Elene's Dream: Left chest in fire area with bricks",
+        "name": "Elene's Dream: Fire area with bricks left chest",
         "nodeId": "elenes_dream",
         "address": "CD8916",
         "vanillaItem": "Herbs",
@@ -2817,7 +2817,7 @@
     },
     {
         "id": 346,
-        "name": "Elene's Dream: Right chest in fire area with bricks",
+        "name": "Elene's Dream: Fire area with bricks right chest",
         "nodeId": "elenes_dream",
         "address": "CD892A",
         "vanillaItem": "Herbs",
@@ -2826,7 +2826,7 @@
     },
     {
         "id": 347,
-        "name": "Elene's Dream: Left chest on raised platform in sand room",
+        "name": "Elene's Dream: Sand room platform left chest",
         "nodeId": "elenes_dream",
         "address": "C95D1E",
         "vanillaItem": "Herbs",
@@ -2835,7 +2835,7 @@
     },
     {
         "id": 348,
-        "name": "Elene's Dream: Right chest on raised platform in sand room",
+        "name": "Elene's Dream: Sand room platform right chest",
         "nodeId": "elenes_dream",
         "address": "C95D32",
         "vanillaItem": "30 Gilder",
@@ -2844,7 +2844,7 @@
     },
     {
         "id": 349,
-        "name": "Elene's Dream: Right chest in ice and fire passageway",
+        "name": "Elene's Dream: Ice and fire passageway right chest",
         "nodeId": "elenes_dream",
         "address": "BD36CA",
         "vanillaItem": "Herbs",
@@ -2853,7 +2853,7 @@
     },
     {
         "id": 350,
-        "name": "Elene's Dream: Right chest in fire and water passageway",
+        "name": "Elene's Dream: Fire and water passageway right chest",
         "nodeId": "elenes_dream",
         "address": "BD376A",
         "vanillaItem": "Herbs",
@@ -2862,7 +2862,7 @@
     },
     {
         "id": 351,
-        "name": "Nestus's Dream: Right Chest in statue room before boss",
+        "name": "Nestus's Dream: Statue room right chest",
         "nodeId": "nestuss_dream",
         "address": "1A004D6",
         "vanillaItem": "Life Vessel",
@@ -2871,7 +2871,7 @@
     },
     {
         "id": 352,
-        "name": "Nestus's Dream: Left Chest in statue room before boss",
+        "name": "Nestus's Dream: Statue room left chest",
         "nodeId": "nestuss_dream",
         "address": "1A004C2",
         "vanillaItem": "Gilded Falcon",
@@ -2880,7 +2880,7 @@
     },
     {
         "id": 365,
-        "name": "Naomi's Shop: Item #1 unique",
+        "name": "Naomi's Shop: Item #1 One-time",
         "nodeId": "naomi_shop_unique",
         "address": [],
         "spriteAddress": [],
@@ -2890,7 +2890,7 @@
     },
     {
         "id": 366,
-        "name": "Naomi's Shop: Item #2 unique",
+        "name": "Naomi's Shop: Item #2 One-time",
         "nodeId": "naomi_shop_unique",
         "address": [],
         "spriteAddress": [],
@@ -2900,7 +2900,7 @@
     },
     {
         "id": 367,
-        "name": "Naomi's Shop: Item #3 unique",
+        "name": "Naomi's Shop: Item #3 One-time",
         "nodeId": "naomi_shop_unique",
         "address": [],
         "spriteAddress": [],
@@ -2910,7 +2910,7 @@
     },
     {
         "id": 368,
-        "name": "Lurvy's Shop: Item #1 unique",
+        "name": "Lurvy's Shop: Item #1 One-time",
         "nodeId": "lurvy_shop_unique",
         "address": [],
         "spriteAddress": [],
@@ -2920,7 +2920,7 @@
     },
     {
         "id": 369,
-        "name": "Lurvy's Shop: Item #2 unique",
+        "name": "Lurvy's Shop: Item #2 One-time",
         "nodeId": "lurvy_shop_unique",
         "address": [],
         "spriteAddress": [],
@@ -2930,7 +2930,7 @@
     },
     {
         "id": 370,
-        "name": "Lurvy's Shop: Item #3 unique",
+        "name": "Lurvy's Shop: Item #3 One-time",
         "nodeId": "lurvy_shop_unique",
         "address": [],
         "spriteAddress": [],
@@ -2940,7 +2940,7 @@
     },
     {
         "id": 371,
-        "name": "Lurvy's Shop: Item #4 unique",
+        "name": "Lurvy's Shop: Item #4 One-time",
         "nodeId": "lurvy_shop_unique",
         "address": [],
         "spriteAddress": [],

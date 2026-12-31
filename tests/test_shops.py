@@ -167,7 +167,7 @@ class RestockingShopTests(unittest.TestCase):
         settings = LogicSettings(
             restocking_shop_items="vanilla",
             fixed_item_sources=(
-                ("Merrick's Shop: Item traded for 50 Gilded Falcons (Spirit Wand)", "Spirit Wand"),
+                ("Merrick's Shop: 50 Gilded Falcons (Spirit Wand)", "Spirit Wand"),
                 (source.pretty_name, "Strength Tonic"),
             ),
         )

@@ -215,7 +215,7 @@ def shop_hint_locations(
 # landing sets this bit. Flag(0xD403, 7), bit 7 of MainRAM 0x801DD403.
 # New game sets bit 6 of that byte and leaves this bit clear.
 LURVY_SECRET = 0x067F
-# Lurvy's Shop: Item obtained after repairing Broken Armor.
+# Lurvy's Shop: Broken Armor repair.
 LURVY_REPAIR_ID = 269
 
 

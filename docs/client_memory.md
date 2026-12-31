@@ -156,9 +156,9 @@ A one-time shop purchase sets its flag with opcode `0x05` on the path that has a
 | Source | Id | Map script | FlagOn | When it is set |
 | --- | --- | --- | --- | --- |
 | Lurvy's Shop: Item #5 (Leather Armor) | 266 | 398 B[5] | `0x03F1` | `0x82` returned success. The script begins with `IfFlagOn 0x03F1` and does not offer the item when the bit is set. |
-| Lurvy's Shop: Item #5 replacement when bought once (Life Vessel) | 267 | 398 B[6] | `0x0454` | After the gilder is taken and `0x82` runs. The script does not test `0x82`'s result. Offered only when `0x03F1` is on and `0x0454` is off. |
+| Lurvy's Shop: Item #5, 2nd stock (Life Vessel) | 267 | 398 B[6] | `0x0454` | After the gilder is taken and `0x82` runs. The script does not test `0x82`'s result. Offered only when `0x03F1` is on and `0x0454` is off. |
 | Naomi's Shop: Item #4 (Life Vessel) | 273 | 258 B[5] | `0x02C4` | After the gilder is taken and `0x82` runs. The script does not test `0x82`'s result. Script B[1] activates the shelf entity only while the bit is off. Shop variants 298 and 302 set the same bit on their own purchase. The randomizer keeps Inoa on map 241, whose shop door is 258, and neutralizes later Inoa variant changes. |
-| Lurvy's Shop: Item obtained after repairing Broken Armor (Ancient Armor) | 269 | 398 C[2] | `0x0455` | After `UseItem` consumes Broken Armor (item `0x21`) and `0x82` gives the repaired item (item `0x13`). Nothing else in `DATAS.BIN` reads or writes this bit. |
+| Lurvy's Shop: Broken Armor repair (Ancient Armor) | 269 | 398 C[2] | `0x0455` | After `UseItem` consumes Broken Armor (item `0x21`) and `0x82` gives the repaired item (item `0x13`). Nothing else in `DATAS.BIN` reads or writes this bit. |
 
 King Snow and the three casino second rewards set a normal flag in the script that calls `0x82`. New game does not set these bits. A walk from each script entry finds one `FlagOn` of each bit.
 
@@ -168,10 +168,10 @@ Each casino script skips the give when its reward bit is already on, sets that b
 
 | Source | Id | Map script | FlagOn | Give |
 | --- | --- | --- | --- | --- |
-| Overworld B3: King Snow reward for dying a specified amount of times (Legend Sword) | 55 | 7 B[10] | `0x06FB` | `0x82` at `0x29B52F`, then `FlagOn` at `0x29B54B` |
-| Riverside Casino: 'Wheel of Fortune' second reward (Gilded Falcon) | 57 | 474 B[10] | `0x061C` | `FlagOn` at `0x65FD0B4`, then `0x82` at `0x65FD0C0`. Win test is `0x061A` at `0x65FD0AF`. |
-| Riverside Casino: 'Hit Your Mark' second reward (Gilded Falcon) | 59 | 473 B[9] | `0x0616` | `FlagOn` at `0x65C7A72`, then `0x82` at `0x65C7A7F`. Win test is `0x0614` at `0x65C7A6D`. |
-| Riverside Casino: 'Slime Smash' second reward (Gilded Falcon) | 61 | 472 B[10] | `0x0622` | `FlagOn` at `0x65978EC`, then `0x82` at `0x65978F8`. Win test is `0x0620` at `0x65978E7`. |
+| Overworld B3: King Snow reward (Legend Sword) | 55 | 7 B[10] | `0x06FB` | `0x82` at `0x29B52F`, then `FlagOn` at `0x29B54B` |
+| Riverside Casino: Wheel of Fortune 2nd prize (Gilded Falcon) | 57 | 474 B[10] | `0x061C` | `FlagOn` at `0x65FD0B4`, then `0x82` at `0x65FD0C0`. Win test is `0x061A` at `0x65FD0AF`. |
+| Riverside Casino: Hit Your Mark 2nd prize (Gilded Falcon) | 59 | 473 B[9] | `0x0616` | `FlagOn` at `0x65C7A72`, then `0x82` at `0x65C7A7F`. Win test is `0x0614` at `0x65C7A6D`. |
+| Riverside Casino: Slime Smash 2nd prize (Gilded Falcon) | 61 | 472 B[10] | `0x0622` | `FlagOn` at `0x65978EC`, then `0x82` at `0x65978F8`. Win test is `0x0620` at `0x65978E7`. |
 
 Restocking shelves set no bit in the 2048-flag array. Lurvy items 1–4 (ids 262–265), Lurvy's third Item #5 (Wonder Essence, id 268), and Naomi items 1–3 (ids 270–272) only toggle flags whose bit 15 is set (`0x8384` on map 398, `0x81F4` on map 258). Bit 15 selects the array at `0x801E6378`, and the script clears the bit before it returns control. There is no event code to store, so those sources stay out of the watch table.
 
@@ -207,14 +207,14 @@ A linear walk of a code blob reports `FlagOn 0x05A0` at map 49 address `0xC15FE3
 
 | Source | Id | Map script | FlagOn |
 | --- | --- | --- | --- |
-| Merrick's Shop: Item traded for 15 Gilded Falcons (Life Vessel) | 254 | 134 C[4] | `0x0599` |
-| Merrick's Shop: Item traded for 20 Gilded Falcons (Olga's Ring) | 255 | 134 C[5] | `0x059A` |
-| Merrick's Shop: Item traded for 25 Gilded Falcons (Life Vessel) | 256 | 134 C[9] | `0x059B` |
-| Merrick's Shop: Item traded for 30 Gilded Falcons (Silver Armlet) | 257 | 134 C[6] | `0x059C` |
-| Merrick's Shop: Item traded for 35 Gilded Falcons (Life Vessel) | 258 | 134 C[10] | `0x059D` |
-| Merrick's Shop: Item traded for 40 Gilded Falcons (Recovery Ring) | 259 | 134 C[7] | `0x059E` |
-| Merrick's Shop: Item traded for 45 Gilded Falcons (Life Vessel) | 260 | 134 C[11] | `0x059F` |
-| Merrick's Shop: Item traded for 50 Gilded Falcons (Spirit Wand) | 261 | 134 C[8] | `0x05A0` |
+| Merrick's Shop: 15 Gilded Falcons (Life Vessel) | 254 | 134 C[4] | `0x0599` |
+| Merrick's Shop: 20 Gilded Falcons (Olga's Ring) | 255 | 134 C[5] | `0x059A` |
+| Merrick's Shop: 25 Gilded Falcons (Life Vessel) | 256 | 134 C[9] | `0x059B` |
+| Merrick's Shop: 30 Gilded Falcons (Silver Armlet) | 257 | 134 C[6] | `0x059C` |
+| Merrick's Shop: 35 Gilded Falcons (Life Vessel) | 258 | 134 C[10] | `0x059D` |
+| Merrick's Shop: 40 Gilded Falcons (Recovery Ring) | 259 | 134 C[7] | `0x059E` |
+| Merrick's Shop: 45 Gilded Falcons (Life Vessel) | 260 | 134 C[11] | `0x059F` |
+| Merrick's Shop: 50 Gilded Falcons (Spirit Wand) | 261 | 134 C[8] | `0x05A0` |
 
 ### Event-flag encoding
 
@@ -357,18 +357,18 @@ Named flags, in the order `flags.hpp` declares them. "Set on new game" covers ev
 | `FLAG_BONAIRES_DREAM_CAVE_SCENE_SEEN` | `0x801DD389` | 1 | `0x02A9` | only if dreamsanity is on. Mask `0x02`. Bonaire's Dream (map 42) scene where Sara leads Bonaire through the cave. |
 | `FLAG_BONAIRES_DREAM_BRIDGE_SCENE_SEEN` | `0x801DD389` | 2 | `0x02AA` | only if dreamsanity is on. Mask `0x04`. Bonaire's Dream (map 41) scene on the bridge before the boss door. |
 | `FLAG_OLENS_NIGHTMARE_ENGINE_STARTED` | `0x801DD353` | 0 | `0x00F8` | only if dreamsanity is on. Mask `0x01`. Olen's Nightmare (map 363): Zane has opened the gate and started the engine. |
-| `FLAG_MEIAS_DREAM_PUZZLE_1_SOLVED` | `0x801DD375` | 3 | `0x020B` | only if dreamsanity and `meiaPuzzlesPresolved` are on. Mask `0x08`. Meia's Dream puzzle 1 solved. Set by platform script 441 B[2]. |
-| `FLAG_MEIAS_DREAM_PUZZLE_2_SOLVED` | `0x801DD375` | 4 | `0x020C` | only if dreamsanity and `meiaPuzzlesPresolved` are on. Mask `0x10`. Meia's Dream puzzle 2 solved. Set by platform script 441 B[4]. |
-| `FLAG_MEIAS_DREAM_PUZZLE_3_SOLVED` | `0x801DD375` | 5 | `0x020D` | only if dreamsanity and `meiaPuzzlesPresolved` are on. Mask `0x20`. Meia's Dream puzzle 3 solved. Set by platform script 441 B[3]. |
-| `FLAG_MEIAS_DREAM_PUZZLE_4_SOLVED` | `0x801DD375` | 6 | `0x020E` | only if dreamsanity and `meiaPuzzlesPresolved` are on. Mask `0x40`. Meia's Dream puzzle 4 solved. Set by platform script 441 B[1]. |
-| `FLAG_MEIAS_DREAM_PUZZLE_5_SOLVED` | `0x801DD375` | 7 | `0x020F` | only if dreamsanity and `meiaPuzzlesPresolved` are on. Mask `0x80`. Meia's Dream puzzle 5 solved. Set by platform script 442 B[2]. |
-| `FLAG_MEIAS_DREAM_PUZZLE_6_SOLVED` | `0x801DD376` | 0 | `0x0210` | only if dreamsanity and `meiaPuzzlesPresolved` are on. Mask `0x01`. Meia's Dream puzzle 6 solved. Set by platform script 442 B[5]. |
-| `FLAG_MEIAS_DREAM_DOOR_1_OPEN` | `0x801DD372` | 4 | `0x01F4` | only if dreamsanity and `meiaPuzzlesPresolved` are on. Mask `0x10`. Meia's Dream hub (map 440) door 1 open, leading to puzzle 1. Read by B[1]. |
-| `FLAG_MEIAS_DREAM_DOOR_2_OPEN` | `0x801DD372` | 5 | `0x01F5` | only if dreamsanity and `meiaPuzzlesPresolved` are on. Mask `0x20`. Meia's Dream hub (map 440) door 2 open, leading to puzzle 2. Read by B[2]. |
-| `FLAG_MEIAS_DREAM_DOOR_3_OPEN` | `0x801DD372` | 7 | `0x01F7` | only if dreamsanity and `meiaPuzzlesPresolved` are on. Mask `0x80`. Meia's Dream hub (map 440) door 3 open, leading to puzzle 3. Read by B[3]. |
-| `FLAG_MEIAS_DREAM_DOOR_4_OPEN` | `0x801DD373` | 1 | `0x01F9` | only if dreamsanity and `meiaPuzzlesPresolved` are on. Mask `0x02`. Meia's Dream hub (map 440) door 4 open, leading to puzzle 4. Read by B[4]. |
-| `FLAG_MEIAS_DREAM_DOOR_5_OPEN` | `0x801DD373` | 4 | `0x01FC` | only if dreamsanity and `meiaPuzzlesPresolved` are on. Mask `0x10`. Meia's Dream hub (map 440) door 5 open, leading to puzzle 5. Read by B[5]. |
-| `FLAG_MEIAS_DREAM_DOOR_6_OPEN` | `0x801DD375` | 1 | `0x0209` | only if dreamsanity and `meiaPuzzlesPresolved` are on. Mask `0x02`. Meia's Dream hub (map 440) door 6 open, leading to puzzle 6. Read by B[6]. |
+| `FLAG_MEIAS_DREAM_PUZZLE_1_SOLVED` | `0x801DD375` | 3 | `0x020B` | only if dreamsanity and `skipMeiaPuzzles` are on. Mask `0x08`. Meia's Dream puzzle 1 solved. Set by platform script 441 B[2]. |
+| `FLAG_MEIAS_DREAM_PUZZLE_2_SOLVED` | `0x801DD375` | 4 | `0x020C` | only if dreamsanity and `skipMeiaPuzzles` are on. Mask `0x10`. Meia's Dream puzzle 2 solved. Set by platform script 441 B[4]. |
+| `FLAG_MEIAS_DREAM_PUZZLE_3_SOLVED` | `0x801DD375` | 5 | `0x020D` | only if dreamsanity and `skipMeiaPuzzles` are on. Mask `0x20`. Meia's Dream puzzle 3 solved. Set by platform script 441 B[3]. |
+| `FLAG_MEIAS_DREAM_PUZZLE_4_SOLVED` | `0x801DD375` | 6 | `0x020E` | only if dreamsanity and `skipMeiaPuzzles` are on. Mask `0x40`. Meia's Dream puzzle 4 solved. Set by platform script 441 B[1]. |
+| `FLAG_MEIAS_DREAM_PUZZLE_5_SOLVED` | `0x801DD375` | 7 | `0x020F` | only if dreamsanity and `skipMeiaPuzzles` are on. Mask `0x80`. Meia's Dream puzzle 5 solved. Set by platform script 442 B[2]. |
+| `FLAG_MEIAS_DREAM_PUZZLE_6_SOLVED` | `0x801DD376` | 0 | `0x0210` | only if dreamsanity and `skipMeiaPuzzles` are on. Mask `0x01`. Meia's Dream puzzle 6 solved. Set by platform script 442 B[5]. |
+| `FLAG_MEIAS_DREAM_DOOR_1_OPEN` | `0x801DD372` | 4 | `0x01F4` | only if dreamsanity and `skipMeiaPuzzles` are on. Mask `0x10`. Meia's Dream hub (map 440) door 1 open, leading to puzzle 1. Read by B[1]. |
+| `FLAG_MEIAS_DREAM_DOOR_2_OPEN` | `0x801DD372` | 5 | `0x01F5` | only if dreamsanity and `skipMeiaPuzzles` are on. Mask `0x20`. Meia's Dream hub (map 440) door 2 open, leading to puzzle 2. Read by B[2]. |
+| `FLAG_MEIAS_DREAM_DOOR_3_OPEN` | `0x801DD372` | 7 | `0x01F7` | only if dreamsanity and `skipMeiaPuzzles` are on. Mask `0x80`. Meia's Dream hub (map 440) door 3 open, leading to puzzle 3. Read by B[3]. |
+| `FLAG_MEIAS_DREAM_DOOR_4_OPEN` | `0x801DD373` | 1 | `0x01F9` | only if dreamsanity and `skipMeiaPuzzles` are on. Mask `0x02`. Meia's Dream hub (map 440) door 4 open, leading to puzzle 4. Read by B[4]. |
+| `FLAG_MEIAS_DREAM_DOOR_5_OPEN` | `0x801DD373` | 4 | `0x01FC` | only if dreamsanity and `skipMeiaPuzzles` are on. Mask `0x10`. Meia's Dream hub (map 440) door 5 open, leading to puzzle 5. Read by B[5]. |
+| `FLAG_MEIAS_DREAM_DOOR_6_OPEN` | `0x801DD375` | 1 | `0x0209` | only if dreamsanity and `skipMeiaPuzzles` are on. Mask `0x02`. Meia's Dream hub (map 440) door 6 open, leading to puzzle 6. Read by B[6]. |
 | `FLAG_SPEAKER_HINT_NIRUDE` | `0x801DD33E` | 3 | `0x0053` | no. Mask `0x08`. Miming's hint line dismissed (maps 17 and 439). |
 | `FLAG_SPEAKER_HINT_WILDA` | `0x801DD33E` | 4 | `0x0054` | no. Mask `0x10`. Wilda's hint line dismissed (map 325). |
 | `FLAG_SPEAKER_HINT_COAL_MINE` | `0x801DD33E` | 5 | `0x0055` | no. Mask `0x20`. Zazan's Coal Mine hint line dismissed (map 329). |
@@ -449,26 +449,26 @@ Giles's Dream has no dreamsanity starting flag.
 
 ### Meia's Dream (maps 440, 441, and 442)
 
-Map 440 is the hub. Maps 441 and 442 hold the six puzzle rooms. With dreamsanity on and the presolved option off, every puzzle still has to be solved, and the six door scenes on the hub still play. The presolved option is `meiaPuzzlesPresolved` in the randomizer and `meia_puzzles_presolved` in this world. It does nothing when dreamsanity is off.
+Map 440 is the hub. Maps 441 and 442 hold the six puzzle rooms. With dreamsanity on and the Skip Meia's Puzzles option off, every puzzle still has to be solved, and the six door scenes on the hub still play. The Skip Meia's Puzzles option is `skipMeiaPuzzles` in the randomizer and `skip_meia_puzzles` in this world. It does nothing when dreamsanity is off.
 
 | Event code | Flag | Byte | Bit | Mask | Set on new game | What it controls |
 | --- | --- | --- | --- | --- | --- | --- |
-| `0x020B` | `FLAG_MEIAS_DREAM_PUZZLE_1_SOLVED` | `0x801DD375` | 3 | `0x08` | dreamsanity and `meiaPuzzlesPresolved` | Puzzle 1 solved. Platform script 441 B[2] sets it once Alundra stands on the platform and the statue is gone. Vanilla then clears `FLAG_HUD_ALLOWED` and warps to a flashback on map 309. With dreamsanity on, the platform instead returns control and reloads the same room at the flashback's return spot, keeping `FLAG_HUD_ALLOWED`. This flag makes Meia appear on the hub to open door 2. |
-| `0x020C` | `FLAG_MEIAS_DREAM_PUZZLE_2_SOLVED` | `0x801DD375` | 4 | `0x10` | dreamsanity and `meiaPuzzlesPresolved` | Puzzle 2 solved. Platform script 441 B[4] sets it once Alundra stands on the platform and the statue is gone. Vanilla then clears `FLAG_HUD_ALLOWED` and warps to a flashback on map 309. With dreamsanity on, the platform instead returns control and reloads the same room at the flashback's return spot, keeping `FLAG_HUD_ALLOWED`. This flag makes Meia appear on the hub to open door 3. |
-| `0x020D` | `FLAG_MEIAS_DREAM_PUZZLE_3_SOLVED` | `0x801DD375` | 5 | `0x20` | dreamsanity and `meiaPuzzlesPresolved` | Puzzle 3 solved. Platform script 441 B[3] sets it once Alundra stands on the platform and the statue is gone. Vanilla then clears `FLAG_HUD_ALLOWED` and warps to a flashback on map 309. With dreamsanity on, the platform instead returns control and reloads the same room at the flashback's return spot, keeping `FLAG_HUD_ALLOWED`. This flag makes Meia appear on the hub to open door 4. |
-| `0x020E` | `FLAG_MEIAS_DREAM_PUZZLE_4_SOLVED` | `0x801DD375` | 6 | `0x40` | dreamsanity and `meiaPuzzlesPresolved` | Puzzle 4 solved. Platform script 441 B[1] sets it once Alundra stands on the platform and the statue is gone. Vanilla then clears `FLAG_HUD_ALLOWED` and warps to a flashback on map 309. With dreamsanity on, the platform instead returns control and reloads the same room at the flashback's return spot, keeping `FLAG_HUD_ALLOWED`. This flag makes Meia appear on the hub to open door 5. |
-| `0x020F` | `FLAG_MEIAS_DREAM_PUZZLE_5_SOLVED` | `0x801DD375` | 7 | `0x80` | dreamsanity and `meiaPuzzlesPresolved` | Puzzle 5 solved. Platform script 442 B[2] sets it once Alundra stands on the platform and the statue is gone. Vanilla then clears `FLAG_HUD_ALLOWED` and warps to a flashback on map 308. With dreamsanity on, the platform instead returns control and reloads the same room at the flashback's return spot, keeping `FLAG_HUD_ALLOWED`. This flag makes Meia appear on the hub to open door 6. |
-| `0x0210` | `FLAG_MEIAS_DREAM_PUZZLE_6_SOLVED` | `0x801DD376` | 0 | `0x01` | dreamsanity and `meiaPuzzlesPresolved` | Puzzle 6 solved. Platform script 442 B[5] sets it once Alundra stands on the platform and the statue is gone. Vanilla then clears `FLAG_HUD_ALLOWED` and warps to a flashback on map 310. With dreamsanity on, the platform instead returns control and reloads the same room at the flashback's return spot, keeping `FLAG_HUD_ALLOWED`. This flag makes Spy the Guy appear on the hub. |
-| `0x01F4` | `FLAG_MEIAS_DREAM_DOOR_1_OPEN` | `0x801DD372` | 4 | `0x10` | dreamsanity and `meiaPuzzlesPresolved` | Hub door 1 open. Map 440 B[1] keeps the door shut until this is on. Meia sets it at the end of her door scene. B[1] activates Meia for this door without waiting for a puzzle. |
-| `0x01F5` | `FLAG_MEIAS_DREAM_DOOR_2_OPEN` | `0x801DD372` | 5 | `0x20` | dreamsanity and `meiaPuzzlesPresolved` | Hub door 2 open. Map 440 B[2] keeps the door shut until this is on. Meia sets it at the end of her door scene. B[2] activates Meia for this door when puzzle 1 is solved. |
-| `0x01F7` | `FLAG_MEIAS_DREAM_DOOR_3_OPEN` | `0x801DD372` | 7 | `0x80` | dreamsanity and `meiaPuzzlesPresolved` | Hub door 3 open. Map 440 B[3] keeps the door shut until this is on. Meia sets it at the end of her door scene. B[3] activates Meia for this door when puzzle 2 is solved. |
-| `0x01F9` | `FLAG_MEIAS_DREAM_DOOR_4_OPEN` | `0x801DD373` | 1 | `0x02` | dreamsanity and `meiaPuzzlesPresolved` | Hub door 4 open. Map 440 B[4] keeps the door shut until this is on. Meia sets it at the end of her door scene. B[4] activates Meia for this door when puzzle 3 is solved. |
-| `0x01FC` | `FLAG_MEIAS_DREAM_DOOR_5_OPEN` | `0x801DD373` | 4 | `0x10` | dreamsanity and `meiaPuzzlesPresolved` | Hub door 5 open. Map 440 B[5] keeps the door shut until this is on. Meia sets it at the end of her door scene. B[5] activates Meia for this door when puzzle 4 is solved. |
-| `0x0209` | `FLAG_MEIAS_DREAM_DOOR_6_OPEN` | `0x801DD375` | 1 | `0x02` | dreamsanity and `meiaPuzzlesPresolved` | Hub door 6 open. Map 440 B[6] keeps the door shut until this is on. Meia sets it at the end of her door scene. B[6] activates Meia for this door when puzzle 5 is solved. |
+| `0x020B` | `FLAG_MEIAS_DREAM_PUZZLE_1_SOLVED` | `0x801DD375` | 3 | `0x08` | dreamsanity and `skipMeiaPuzzles` | Puzzle 1 solved. Platform script 441 B[2] sets it once Alundra stands on the platform and the statue is gone. Vanilla then clears `FLAG_HUD_ALLOWED` and warps to a flashback on map 309. With dreamsanity on, the platform instead returns control and reloads the same room at the flashback's return spot, keeping `FLAG_HUD_ALLOWED`. This flag makes Meia appear on the hub to open door 2. |
+| `0x020C` | `FLAG_MEIAS_DREAM_PUZZLE_2_SOLVED` | `0x801DD375` | 4 | `0x10` | dreamsanity and `skipMeiaPuzzles` | Puzzle 2 solved. Platform script 441 B[4] sets it once Alundra stands on the platform and the statue is gone. Vanilla then clears `FLAG_HUD_ALLOWED` and warps to a flashback on map 309. With dreamsanity on, the platform instead returns control and reloads the same room at the flashback's return spot, keeping `FLAG_HUD_ALLOWED`. This flag makes Meia appear on the hub to open door 3. |
+| `0x020D` | `FLAG_MEIAS_DREAM_PUZZLE_3_SOLVED` | `0x801DD375` | 5 | `0x20` | dreamsanity and `skipMeiaPuzzles` | Puzzle 3 solved. Platform script 441 B[3] sets it once Alundra stands on the platform and the statue is gone. Vanilla then clears `FLAG_HUD_ALLOWED` and warps to a flashback on map 309. With dreamsanity on, the platform instead returns control and reloads the same room at the flashback's return spot, keeping `FLAG_HUD_ALLOWED`. This flag makes Meia appear on the hub to open door 4. |
+| `0x020E` | `FLAG_MEIAS_DREAM_PUZZLE_4_SOLVED` | `0x801DD375` | 6 | `0x40` | dreamsanity and `skipMeiaPuzzles` | Puzzle 4 solved. Platform script 441 B[1] sets it once Alundra stands on the platform and the statue is gone. Vanilla then clears `FLAG_HUD_ALLOWED` and warps to a flashback on map 309. With dreamsanity on, the platform instead returns control and reloads the same room at the flashback's return spot, keeping `FLAG_HUD_ALLOWED`. This flag makes Meia appear on the hub to open door 5. |
+| `0x020F` | `FLAG_MEIAS_DREAM_PUZZLE_5_SOLVED` | `0x801DD375` | 7 | `0x80` | dreamsanity and `skipMeiaPuzzles` | Puzzle 5 solved. Platform script 442 B[2] sets it once Alundra stands on the platform and the statue is gone. Vanilla then clears `FLAG_HUD_ALLOWED` and warps to a flashback on map 308. With dreamsanity on, the platform instead returns control and reloads the same room at the flashback's return spot, keeping `FLAG_HUD_ALLOWED`. This flag makes Meia appear on the hub to open door 6. |
+| `0x0210` | `FLAG_MEIAS_DREAM_PUZZLE_6_SOLVED` | `0x801DD376` | 0 | `0x01` | dreamsanity and `skipMeiaPuzzles` | Puzzle 6 solved. Platform script 442 B[5] sets it once Alundra stands on the platform and the statue is gone. Vanilla then clears `FLAG_HUD_ALLOWED` and warps to a flashback on map 310. With dreamsanity on, the platform instead returns control and reloads the same room at the flashback's return spot, keeping `FLAG_HUD_ALLOWED`. This flag makes Spy the Guy appear on the hub. |
+| `0x01F4` | `FLAG_MEIAS_DREAM_DOOR_1_OPEN` | `0x801DD372` | 4 | `0x10` | dreamsanity and `skipMeiaPuzzles` | Hub door 1 open. Map 440 B[1] keeps the door shut until this is on. Meia sets it at the end of her door scene. B[1] activates Meia for this door without waiting for a puzzle. |
+| `0x01F5` | `FLAG_MEIAS_DREAM_DOOR_2_OPEN` | `0x801DD372` | 5 | `0x20` | dreamsanity and `skipMeiaPuzzles` | Hub door 2 open. Map 440 B[2] keeps the door shut until this is on. Meia sets it at the end of her door scene. B[2] activates Meia for this door when puzzle 1 is solved. |
+| `0x01F7` | `FLAG_MEIAS_DREAM_DOOR_3_OPEN` | `0x801DD372` | 7 | `0x80` | dreamsanity and `skipMeiaPuzzles` | Hub door 3 open. Map 440 B[3] keeps the door shut until this is on. Meia sets it at the end of her door scene. B[3] activates Meia for this door when puzzle 2 is solved. |
+| `0x01F9` | `FLAG_MEIAS_DREAM_DOOR_4_OPEN` | `0x801DD373` | 1 | `0x02` | dreamsanity and `skipMeiaPuzzles` | Hub door 4 open. Map 440 B[4] keeps the door shut until this is on. Meia sets it at the end of her door scene. B[4] activates Meia for this door when puzzle 3 is solved. |
+| `0x01FC` | `FLAG_MEIAS_DREAM_DOOR_5_OPEN` | `0x801DD373` | 4 | `0x10` | dreamsanity and `skipMeiaPuzzles` | Hub door 5 open. Map 440 B[5] keeps the door shut until this is on. Meia sets it at the end of her door scene. B[5] activates Meia for this door when puzzle 4 is solved. |
+| `0x0209` | `FLAG_MEIAS_DREAM_DOOR_6_OPEN` | `0x801DD375` | 1 | `0x02` | dreamsanity and `skipMeiaPuzzles` | Hub door 6 open. Map 440 B[6] keeps the door shut until this is on. Meia sets it at the end of her door scene. B[6] activates Meia for this door when puzzle 5 is solved. |
 
 The reload after a skipped flashback matters: in the rooms of puzzles 2 and 6, platforms are gone at the end of the puzzle and come back when the room loads. The hub's opening scene (map 440 B[10], which activates entity `0x12`, C[6]) has no flag and in vanilla plays on every entry through the sign. With dreamsanity on, B[10] no longer activates that entity, but it still moves Alundra to (36, 57).
 
-The door scenes also set these six flags. They are not named in `flags.hpp`, and the presolved option leaves them clear. No script read them on the maps checked for this (41, 42, 44, 47, 123, 241, 248, 308–310, 387, 393, 440–442, and 449). The dream's save room (map 468) was not checked. Their further meaning is **TBD**.
+The door scenes also set these six flags. They are not named in `flags.hpp`, and the Skip Meia's Puzzles option leaves them clear. No script read them on the maps checked for this (41, 42, 44, 47, 123, 241, 248, 308–310, 387, 393, 440–442, and 449). The dream's save room (map 468) was not checked. Their further meaning is **TBD**.
 
 | Event code | Flag | Byte | Bit | Mask | Set on new game | What it controls |
 | --- | --- | --- | --- | --- | --- | --- |

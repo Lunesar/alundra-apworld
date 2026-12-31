@@ -33,13 +33,13 @@ from alundra.placement import build_placement_document, forbid_progression
 
 UNIQUE_IDS = (365, 366, 367, 368, 369, 370, 371)
 UNIQUE_NAMES = (
-    "Naomi's Shop: Item #1 unique",
-    "Naomi's Shop: Item #2 unique",
-    "Naomi's Shop: Item #3 unique",
-    "Lurvy's Shop: Item #1 unique",
-    "Lurvy's Shop: Item #2 unique",
-    "Lurvy's Shop: Item #3 unique",
-    "Lurvy's Shop: Item #4 unique",
+    "Naomi's Shop: Item #1 One-time",
+    "Naomi's Shop: Item #2 One-time",
+    "Naomi's Shop: Item #3 One-time",
+    "Lurvy's Shop: Item #1 One-time",
+    "Lurvy's Shop: Item #2 One-time",
+    "Lurvy's Shop: Item #3 One-time",
+    "Lurvy's Shop: Item #4 One-time",
 )
 
 

@@ -67,7 +67,7 @@ class CheckTests(unittest.TestCase):
             expected,
         )
         lutas = GAME_DATA.source_by_id[1]
-        self.assertEqual(lutas.pretty_name, "Inoa: Chest in Lutas's house (Secret Pass)")
+        self.assertEqual(lutas.pretty_name, "Inoa: Lutas's house chest (Secret Pass)")
         self.assertEqual(lutas.event_code, 0x0680)
         check = next(row for row in LOCATION_CHECKS if row.location_id == lutas.id)
         self.assertEqual((check.name, check.event_code), (lutas.pretty_name, 0x0680))
@@ -85,7 +85,7 @@ class CheckTests(unittest.TestCase):
         # FlagOn bit set by the purchase script. See docs/client_memory.md.
         expected = {
             266: 0x03F1,  # Lurvy's Shop: Item #5 (Leather Armor)
-            267: 0x0454,  # Lurvy's Shop: Item #5 replacement when bought once (Life Vessel)
+            267: 0x0454,  # Lurvy's Shop: Item #5, 2nd stock (Life Vessel)
             269: 0x0455,  # Lurvy's Shop: repair Broken Armor (Ancient Armor)
             273: 0x02C4,  # Naomi's Shop: Item #4 (Life Vessel)
         }
@@ -135,7 +135,7 @@ class CheckTests(unittest.TestCase):
         # records. New game loads map 407, and the chest routine sets that flag.
         expected = {
             33: 0x06D6,  # Overworld C4: Left coast chest (Magic Elixyr)
-            36: 0x06D7,  # Overworld C4: Chest inside forest near the right border
+            36: 0x06D7,  # Overworld C4: Forest chest near right edge
         }
         by_id = {check.location_id: check for check in LOCATION_CHECKS}
         for source_id, code in expected.items():
@@ -644,12 +644,12 @@ class JessTalkTests(unittest.TestCase):
 # Chest id, then the second reward. These event codes are the prize flags.
 # The sign bits are separate, so reading a sign does not report the chest.
 _CASINO_PRIZES = {
-    "slime_smash": ((60, 1569, "Riverside Casino: 'Slime Smash' chest"),
-                    (61, 1570, "Riverside Casino: 'Slime Smash' second reward")),
-    "hit_your_mark": ((58, 1557, "Riverside Casino: 'Hit Your Mark' chest"),
-                      (59, 1558, "Riverside Casino: 'Hit Your Mark' second reward")),
-    "wheel_of_fortune": ((56, 1563, "Riverside Casino: 'Wheel of Fortune' chest"),
-                         (57, 1564, "Riverside Casino: 'Wheel of Fortune' second reward")),
+    "slime_smash": ((60, 1569, "Riverside Casino: Slime Smash chest"),
+                    (61, 1570, "Riverside Casino: Slime Smash 2nd prize")),
+    "hit_your_mark": ((58, 1557, "Riverside Casino: Hit Your Mark chest"),
+                      (59, 1558, "Riverside Casino: Hit Your Mark 2nd prize")),
+    "wheel_of_fortune": ((56, 1563, "Riverside Casino: Wheel of Fortune chest"),
+                         (57, 1564, "Riverside Casino: Wheel of Fortune 2nd prize")),
 }
 
 

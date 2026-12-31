@@ -183,15 +183,15 @@ DEFAULT_DISTRIBUTION: dict[str, int] = {
 }
 
 DEFAULT_FIXED_LOCATIONS: tuple[tuple[str, str], ...] = (
-    ("Merrick's Shop: Item traded for 50 Gilded Falcons (Spirit Wand)", "Spirit Wand"),
+    ("Merrick's Shop: 50 Gilded Falcons (Spirit Wand)", "Spirit Wand"),
 )
 
 DEFAULT_NON_PROGRESSION_LOCATIONS: tuple[str, ...] = (
-    "Riverside Casino: 'Wheel of Fortune' second reward (Gilded Falcon)",
-    "Riverside Casino: 'Hit Your Mark' second reward (Gilded Falcon)",
-    "Riverside Casino: 'Slime Smash' second reward (Gilded Falcon)",
-    "Merrick's Shop: Item traded for 40 Gilded Falcons (Recovery Ring)",
-    "Merrick's Shop: Item traded for 45 Gilded Falcons (Life Vessel)",
+    "Riverside Casino: Wheel of Fortune 2nd prize (Gilded Falcon)",
+    "Riverside Casino: Hit Your Mark 2nd prize (Gilded Falcon)",
+    "Riverside Casino: Slime Smash 2nd prize (Gilded Falcon)",
+    "Merrick's Shop: 40 Gilded Falcons (Recovery Ring)",
+    "Merrick's Shop: 45 Gilded Falcons (Life Vessel)",
 )
 
 DEFEAT_MELZAS = "Defeat Melzas"

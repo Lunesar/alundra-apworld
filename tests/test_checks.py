@@ -417,6 +417,34 @@ class ShopHintTests(unittest.TestCase):
             shop_hint_locations(MAP_LURVY_SHOP, SHOP_HINT_NEXT, bought_first, 0),
             [267],
         )
+        # Item #5's replacement appears on its own shelf even while other
+        # one-time shelves are still unbought.
+        self.assertEqual(
+            shop_hint_locations(
+                MAP_LURVY_SHOP, SHOP_HINT_NEXT, bought_first, 0, shopsanity=True,
+            ),
+            [368, 369, 370, 371, 267],
+        )
+        bought_most = _purchase_flags({368, 369, 371, 266})
+        self.assertEqual(
+            shop_hint_locations(
+                MAP_LURVY_SHOP, SHOP_HINT_NEXT, bought_most, 0, shopsanity=True,
+            ),
+            [370, 267],
+        )
+        self.assertEqual(
+            shop_hint_locations(
+                MAP_LURVY_SHOP, SHOP_HINT_NEXT, bought_most, 0, skip={370, 266}, shopsanity=True,
+            ),
+            [267],
+        )
+        bought_fifth_chain = _purchase_flags({266, 267})
+        self.assertEqual(
+            shop_hint_locations(
+                MAP_LURVY_SHOP, SHOP_HINT_NEXT, bought_fifth_chain, 0, shopsanity=True,
+            ),
+            [368, 369, 370, 371],
+        )
         self.assertEqual(
             shop_hint_locations(MAP_LURVY_SHOP, SHOP_HINT_ALL, bought_first, 0),
             [267],
@@ -449,6 +477,12 @@ class ShopHintTests(unittest.TestCase):
         self.assertEqual(
             shop_hint_locations(MAP_LURVY_SHOP, SHOP_HINT_NEXT, clear, 0, skip={266}),
             [],
+        )
+        self.assertEqual(
+            shop_hint_locations(
+                MAP_LURVY_SHOP, SHOP_HINT_NEXT, clear, 0, skip={266}, shopsanity=True,
+            ),
+            [368, 369, 370, 371],
         )
         self.assertEqual(
             shop_hint_locations(MAP_MERRICK_SHOP, SHOP_HINT_ALL, clear, 0, skip={254, 261}),

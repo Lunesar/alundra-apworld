@@ -150,24 +150,25 @@ def _shop_sequence(location_ids: tuple[int, ...]) -> tuple[LocationCheck, ...]:
     return tuple(_CHECKS_BY_ID[location_id] for location_id in location_ids)
 
 
-# Offer order. Each inner tuple is on the counter together. Later tuples wait
-# until every earlier one is bought. Lurvy's third Item #5 restocks. The armor
-# repair is LURVY_SECRET, below.
-SHOP_CHECK_GROUPS: dict[int, tuple[tuple[int, ...], ...]] = {
-    MAP_LURVY_SHOP: ((266,), (267,)),
+# Offer order per independent shelf. Each inner tuple is one shelf's sequence:
+# later items on a shelf wait until earlier ones on that shelf are bought,
+# independent of the other shelves on the counter. Lurvy's third Item #5
+# restocks. The armor repair is LURVY_SECRET, below.
+SHOP_SHELVES: dict[int, tuple[tuple[int, ...], ...]] = {
+    MAP_LURVY_SHOP: ((266, 267),),
     MAP_NAOMI_SHOP: ((273,),),
-    MAP_MERRICK_SHOP: tuple((location_id,) for location_id in range(254, 262)),
+    MAP_MERRICK_SHOP: (tuple(range(254, 262)),),
 }
 
-SHOPSANITY_CHECK_GROUPS: dict[int, tuple[tuple[int, ...], ...]] = {
-    MAP_LURVY_SHOP: ((368, 369, 370, 371, 266), (267,)),
-    MAP_NAOMI_SHOP: ((365, 366, 367, 273),),
-    MAP_MERRICK_SHOP: SHOP_CHECK_GROUPS[MAP_MERRICK_SHOP],
+SHOPSANITY_SHELVES: dict[int, tuple[tuple[int, ...], ...]] = {
+    MAP_LURVY_SHOP: ((368,), (369,), (370,), (371,), (266, 267)),
+    MAP_NAOMI_SHOP: ((365,), (366,), (367,), (273,)),
+    MAP_MERRICK_SHOP: SHOP_SHELVES[MAP_MERRICK_SHOP],
 }
 
 SHOP_CHECKS: dict[int, tuple[LocationCheck, ...]] = {
-    map_id: _shop_sequence(tuple(location_id for group in groups for location_id in group))
-    for map_id, groups in SHOP_CHECK_GROUPS.items()
+    map_id: _shop_sequence(tuple(location_id for shelf in shelves for location_id in shelf))
+    for map_id, shelves in SHOP_SHELVES.items()
 }
 
 
@@ -184,30 +185,27 @@ def shop_hint_locations(
     A set purchase bit has already been bought. ``skip`` is the server's
     checked set, so a found check is not scouted again. ``all`` returns every
     remaining check in offer order, including shelves that are still behind
-    another purchase. ``next`` returns every remaining check on the counter.
-    A flag byte outside ``flag_bytes`` returns nothing.
+    another purchase. ``next`` returns every remaining check on the counter,
+    advancing each shelf independently. A flag byte outside ``flag_bytes``
+    returns nothing.
     """
-    groups = (SHOPSANITY_CHECK_GROUPS if shopsanity else SHOP_CHECK_GROUPS).get(loaded_map)
-    if groups is None:
+    shelves = (SHOPSANITY_SHELVES if shopsanity else SHOP_SHELVES).get(loaded_map)
+    if shelves is None:
         return []
     report_all = mode != SHOP_HINT_NEXT
     offered: list[int] = []
-    for group in groups:
-        remaining: list[int] = []
-        for location_id in group:
+    for shelf in shelves:
+        for location_id in shelf:
             check = _CHECKS_BY_ID[location_id]
             index = check.byte_index - origin
             if index < 0 or index >= len(flag_bytes):
                 return []
             if flag_bytes[index] & check.mask:
                 continue
-            if location_id in skip:
-                remaining.append(location_id)
-                continue
-            remaining.append(location_id)
-            offered.append(location_id)
-        if remaining and not report_all:
-            return [location_id for location_id in remaining if location_id not in skip]
+            if location_id not in skip:
+                offered.append(location_id)
+            if not report_all:
+                break
     return offered
 
 

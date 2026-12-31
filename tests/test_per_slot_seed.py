@@ -185,8 +185,8 @@ def _disc(seed: int, player: str):
     data[0:4] = b"ALAP"
     data[4:6] = (1).to_bytes(2, "little")
     data[8:12] = seed.to_bytes(4, "little")
-    data[0x0C:0x0C + 5] = b"1.4.9"
-    data[0x1C:0x1C + 6] = b"0.3.11"
+    data[0x0C:0x0C + 5] = b"1.5.0"
+    data[0x1C:0x1C + 5] = b"0.4.0"
     encoded = player.encode()
     data[0x2C:0x2C + len(encoded)] = encoded
     block = parse_slot_block(bytes(data))
